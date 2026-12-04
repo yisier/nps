@@ -1,80 +1,37 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-CN">
 <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title langtag="title-register"></title>
-
-    <!-- Mainly scripts -->
-    <!-- Latest compiled and minified CSS -->
-    <link href="{{.web_base_url}}/static/css/fontawesome.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/solid.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/bootstrap.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/style.css?v={{.version}}" rel="stylesheet">
-
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="{{.web_base_url}}/static/js/jquery-3.4.1.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/bootstrap.min.js?v={{.version}}"></script>
-    <!-- Latest compiled and minified Locales -->
-    <script src="{{.web_base_url}}/static/js/language.js?v={{.version}}" type="text/javascript"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册 · NPS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%232563eb%27%2F%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2722%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2721%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2744%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M24%2023%20L40%2021%20M22.5%2027%20L29.5%2039%20M43%2025%20L36%2039%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%20opacity%3D%27.92%27%2F%3E%3C%2Fsvg%3E">
+<style>
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2937}
+.box{width:100%;max-width:340px;background:#fff;border-radius:14px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+h1{font-size:19px;margin:0 0 16px}
+label{display:block;font-size:12px;color:#374151;margin:10px 0 4px}
+input{width:100%;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:9px;padding:10px 12px;font:inherit}
+button{width:100%;margin-top:18px;background:#2563eb;color:#fff;border:0;border-radius:9px;padding:11px;font:inherit;cursor:pointer}
+.msg{margin-top:10px;font-size:12px;color:#b91c1c;min-height:16px}
+a{color:#2563eb;font-size:12px}
+</style>
 </head>
-
-<body class="gray-bg">
-    <div class="row border-bottom">
-        <nav class="navbar navbar-static-top navbar-right" role="navigation" style="margin: 20px 40px">
-            <div></div>
-            <span class="btn-group dropdown">
-                <button id="languagemenu" class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-globe-asia fa-lg"></i><span></span></button>
-                <ul class="dropdown-menu"></ul>
-            </span>
-        </nav>
-    </div>
-    <div class="middle-box text-center loginscreen   animated fadeInDown">
-        <div>
-            <h1 class="logo-name" langtag="application"></h1>
-        </div>
-        <h3 langtag="info-register"></h3>
-        <p langtag="info-createaccount"></p>
-        <form class="m-t" role="form" onsubmit="return false">
-            <div class="form-group">
-                <input type="text" class="form-control" placeholder="username" name="username" required="" langtag="word-username">
-            </div>
-            <div class="form-group">
-                <input type="password" class="form-control" placeholder="password" name="password" required="" langtag="word-password">
-            </div>
-            <button onclick="register()" type="submit" class="btn btn-primary block full-width m-b" langtag="word-register"></button>
-            <p class="text-muted text-center"><small langtag="info-haveaccount"></small></p>
-            <a class="btn btn-sm btn-white btn-block" href="{{.web_base_url}}/login/index" langtag="word-login"></a>
-        </form>
-    </div>
-    <hr/>
-    <div class="footer">
-        <div class="pull-right">
-            <span langtag="word-readmore"></span> <strong><a href="https://ehang.io/nps" langtag="word-go"></a></strong>
-        </div>
-        <div><strong langtag="word-copyright"></strong> <span langtag="application"></span> &copy; 2018-2019</div>
-    </div>
+<body>
+<form class="box" onsubmit="return reg()">
+  <h1>注册账号</h1>
+  <label>用户名</label><input id="u" required>
+  <label>密码</label><input id="p" type="password" required>
+  <button type="submit">注册</button>
+  <div class="msg" id="m"></div>
+  <div style="text-align:center;margin-top:12px"><a href="{{.web_base_url}}/login/index">返回登录</a></div>
+</form>
 <script>
-    window.nps = { "web_base_url": {{.web_base_url}}, "version": "{{.version}}" }
-    function register() {
-        $.ajax({
-            type: "POST",
-            url: "{{.web_base_url}}/login/register",
-            data: $("form").serializeArray(),
-            success: function (res) {
-                alert(res.msg)
-                if (res.status) {
-                    window.location.href = "{{.web_base_url}}/login/index"
-                }
-            }
-        })
-        return false
-    }
+function reg(){
+  var body=new URLSearchParams(); body.append('username',document.getElementById('u').value); body.append('password',document.getElementById('p').value);
+  fetch("{{.web_base_url}}/login/register",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,credentials:'same-origin'})
+   .then(function(r){return r.json();}).then(function(res){ document.getElementById('m').textContent=res.msg||''; if(res.status) setTimeout(function(){location.href="{{.web_base_url}}/login/index";},600); });
+  return false;
+}
 </script>
 </body>
-
 </html>

@@ -1,197 +1,65 @@
-<div class="row tile">
-    <div class="col-md-12 col-md-auto">
-        <div class="ibox float-e-margins">
-            <h3 class="ibox-title" langtag="page-hostedit"></h3>
-            <div class="ibox-content compact-box">
-                <form class="compact-form">
-                    <input type="hidden" name="id" value="{{.h.Id}}">
-                    <div class="form-section"><i class="fa fa-id-card"></i><span langtag="word-formbasic"></span></div>
-                    <div class="form-group">
-                        <label class="control-label font-bold"><span langtag="word-clientid"></span><span class="text-danger"> *</span></label>
-                        <div class="col-sm-10">
-                            <select class="form-control" name="client_id" placeholder=""
-                                    langtag="word-belongclient" data-required="true"></select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label font-bold" langtag="word-remark"></label>
-                        <div class="col-sm-10">
-                            <input value="{{.h.Remark}}" class="form-control" type="text" name="remark"
-                                   placeholder="remark">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label font-bold"><span langtag="word-host"></span><span class="text-danger"> *</span></label>
-                        <div class="col-sm-10">
-                            <input value="{{.h.Host}}" class="form-control" type="text" name="host" placeholder="" langtag="info-suchashost" data-required="true">
-                        </div>
-                    </div>
-                    <div class="form-group" id="scheme">
-                        <label class="control-label font-bold" langtag="word-scheme"></label>
-                        <div class="col-sm-10">
-                            <select id="scheme_select" class="form-control" name="scheme">
-                                <option {{if eq "all" .h.Scheme}}selected{{end}} value="all" langtag="word-all"></option>
-                                <option {{if eq "http" .h.Scheme}}selected{{end}} value="http" langtag="word-http"></option>
-                                <option {{if eq "https" .h.Scheme}}selected{{end}} value="https" langtag="word-https"></option>
-                            </select>
-                        </div>
-                    </div>
+<div class="card">
+  <div class="cardhead"><h2>编辑域名 #{{.h.Id}}</h2><div class="tools"><button class="btn ghost" type="button" onclick="goBack()">返回</button></div></div>
+  <div class="pad">
+    <form id="f" onsubmit="return false" class="form">
+      <input type="hidden" name="id" value="{{.h.Id}}">
 
-                    <div class="form-section" id="https_section"><i class="fa fa-lock"></i><span langtag="word-formhttps"></span></div>
-                    <div class="form-group" id="AutoHttps">
-                        <label class="control-label font-bold">自动HTTPS（301）</label>
-                        <div class="col-sm-10">
-                            <select class="form-control" name="AutoHttps">
-                                <option {{if eq false .h.AutoHttps}}selected{{end}} value="0" langtag="word-no"></option>
-                                <option {{if eq true .h.AutoHttps}}selected{{end}}  value="1" langtag="word-yes"></option>
-                            </select>
-                        </div>
-                    </div>
+      <label>客户端 ID</label>
+      <input name="client_id" value="{{.h.Client.Id}}">
 
-                    <div class="form-group" id="cert_file">
-                        <label class="control-label font-bold" langtag="word-httpscert"></label>
-                        <div class="col-sm-10">
-                            <textarea rows="4" class="form-control" type="text" name="cert_file_path" id="pemText"
-                                      placeholder="请将证书文件拖拽或将内容复制粘贴到此处，证书文件格式为：xxxx_example.com.pem。
-或者配置证书文件路径。">{{.h.CertFilePath}}</textarea>
-                        </div>
-                    </div>
-                    <div class="form-group" id="key_file">
-                        <label class="control-label font-bold" langtag="word-httpskey"></label>
-                        <div class="col-sm-10">
-                            <textarea rows="4" class="form-control" type="text" name="key_file_path" id="pemKey"
-                                      placeholder="请将私钥文件拖拽或复制粘贴到此处，证书秘钥格式为：xxxx_example.com.key。
-或者配置秘钥文件路径。">{{.h.KeyFilePath}}</textarea>
-                        </div>
-                    </div>
-                    <div class="form-section"><i class="fa fa-exchange-alt"></i><span langtag="word-formforward"></span></div>
-                    <div class="form-group">
-                        <label class="control-label font-bold" langtag="word-urlroute"></label>
-                        <div class="col-sm-10">
-                            <input value="{{.h.Location}}" class="form-control" type="text" name="location"  placeholder="" langtag="info-unrestricted">
-                        </div>
-                    </div>
-                {{if eq true .allow_local_proxy}}
-                    <div class="form-group" id="local_proxy">
-                        <label class="control-label font-bold" langtag="word-proxytolocal"></label>
-                        <div class="col-sm-10">
-                            <select class="form-control" name="local_proxy">
-                                <option {{if eq false .h.Target.LocalProxy}}selected{{end}} value="0" langtag="word-no"></option>
-                                <option {{if eq true .h.Target.LocalProxy}}selected{{end}} value="1" langtag="word-yes"></option>
-                            </select>
-                        </div>
-                    </div>
-                {{end}}
-                    <div class="form-group span-2">
-                        <label class="control-label font-bold"><span langtag="word-target"></span><span class="text-danger"> *</span></label>
-                        <div class="col-sm-10">
-                        <textarea class="form-control" rows="3" type="text" name="target" placeholder="" langtag="info-suchasiplist" data-required="true">{{.h.Target.TargetStr}}</textarea>
-                            <span class="help-block m-b-none" langtag="info-targethost"></span>
+      <label>备注</label>
+      <input name="remark" value="{{.h.Remark}}">
 
-                        </div>
-                    </div>
-                    <div class="form-group span-2" id="header">
-                        <label class="control-label font-bold" langtag="word-requestheader"></label>
-                        <div class="col-sm-10">
-                        <textarea class="form-control" rows="3" type="text" name="header" placeholder="Cache-Control: no-cache">{{.h.HeaderChange}}</textarea>
-                            <span class="help-block m-b-none" langtag="info-header"></span>
-                        </div>
+      <label>域名</label>
+      <input name="host" value="{{.h.Host}}">
 
-                    </div>
-                    <div class="form-group" id="hostchange">
-                        <label class="control-label font-bold" langtag="word-requesthost"></label>
-                        <div class="col-sm-10">
-                            <input value="{{.h.HostChange}}" class="form-control" value="" type="text" name="hostchange" placeholder="" langtag="word-requesthost">
-                        </div>
-                    </div>
-                    <div class="hr-line-dashed"></div>
-                    <div class="form-group form-actions">
-                        <div class="col-sm-4 col-sm-offset-2">
-                            <button class="btn btn-success" type="button" onclick="submitform('edit', '{{.web_base_url}}/index/edithost', $('form').serializeArray())">
-                                <i class="fa fa-fw fa-lg fa-save"></i> <span langtag="word-save"></span>
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+      <label>协议</label>
+      <select name="scheme" id="scheme" onchange="applyScheme()">
+        <option value="all" {{if eq "all" .h.Scheme}}selected{{end}}>all</option>
+        <option value="http" {{if eq "http" .h.Scheme}}selected{{end}}>http</option>
+        <option value="https" {{if eq "https" .h.Scheme}}selected{{end}}>https</option>
+      </select>
+
+      <label id="l_cert">HTTPS 证书</label>
+      <input id="f_cert" name="cert_file_path" value="{{.h.CertFilePath}}">
+
+      <label id="l_key">HTTPS 私钥</label>
+      <input id="f_key" name="key_file_path" value="{{.h.KeyFilePath}}">
+
+      <label>URL 路由</label>
+      <input name="location" value="{{.h.Location}}">
+
+      <label id="l_lp">代理到本地</label>
+      <select id="f_lp" name="local_proxy"><option value="0" {{if eq false .h.Target.LocalProxy}}selected{{end}}>否</option><option value="1" {{if eq true .h.Target.LocalProxy}}selected{{end}}>是</option></select>
+
+      <label>目标地址</label>
+      <textarea name="target" rows="3">{{.h.Target.TargetStr}}</textarea>
+
+      <label>请求头</label>
+      <textarea name="header" rows="2">{{.h.HeaderChange}}</textarea>
+
+      <label>请求 Host</label>
+      <input name="hostchange" value="{{.h.HostChange}}">
+
+      <div class="actions">
+        <button class="btn ok" type="button" onclick="submitform('edit','/index/edithost',serialize(document.getElementById('f')))">保存修改</button>
+        <button class="btn ghost" type="button" onclick="goBack()">取消</button>
+      </div>
+    </form>
+  </div>
 </div>
-
 <script>
-    $(function () {
-        function toggleHttpsFields() {
-            var show = $("#scheme_select").val() == "all" || $("#scheme_select").val() == "https";
-            $("#https_section").toggle(show);
-            $("#cert_file").toggle(show);
-            $("#key_file").toggle(show);
-            $("#AutoHttps").toggle(show);
-        }
-        $("#scheme_select").on("change", toggleHttpsFields);
-        toggleHttpsFields();
-
-
-        const pemText = document.getElementById("pemText");
-        const pemKey = document.getElementById("pemKey");
-
-        // 阻止浏览器默认打开文件的行为
-        document.addEventListener("dragover", function(event) {
-            event.preventDefault();
-        });
-
-        pemText.addEventListener("drop", function(event) {
-            event.preventDefault();
-            const file = event.dataTransfer.files[0];
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                pemText.value = e.target.result;
-                console.log("上传pem")
-                $('#edit_form').data('bootstrapValidator').updateStatus('pemText', 'NOT_VALIDATED');
-                $('#edit_form').data('bootstrapValidator').validateField('pemText');
-            }
-
-            reader.readAsText(file);
-        });
-
-        pemKey.addEventListener("drop", function(event) {
-            event.preventDefault();
-            const file = event.dataTransfer.files[0];
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                pemKey.value = e.target.result;
-                $('#edit_form').data('bootstrapValidator').updateStatus('pemKey', 'NOT_VALIDATED');
-                $('#edit_form').data('bootstrapValidator').validateField('pemKey');
-            }
-
-            reader.readAsText(file);
-        });
-
-
-
-
-        getClientList();
-    })
-
-    function getClientList() {
-        $("select[name='client_id']").empty();
-        $.ajax({
-            type: "POST",
-            url: "{{.web_base_url}}/client/list", // 服务器数据的加载地址
-            data: {order: "asc", offset: 0, limit: 999},
-            dataType: "json",
-            success: function (data) {
-                if (data && data.rows.length > 0) {
-                    for (var i = 0; i < data.rows.length; i++) {
-                        var option = "<option value=\"" + data.rows[i].Id + "\"";
-                        option += ">" + data.rows[i].Id + '-' + data.rows[i].Remark + "</option>"; //动态添加数据
-                        $("select[name='client_id']").append(option);
-                        $("select[name='client_id']").find("option[value='{{.h.Client.Id}}']").attr("selected", true);
-                    }
-                }
-            }
-        });
-    }
-
+var HTTPS_JUST_PROXY = false;
+var ALLOW_LOCAL_PROXY = {{if eq true .allow_local_proxy}}true{{else}}false{{end}};
+function applyScheme(){
+  var showCert = !HTTPS_JUST_PROXY;
+  document.getElementById('l_cert').style.display=showCert?'':'none';
+  document.getElementById('f_cert').style.display=showCert?'':'none';
+  document.getElementById('l_key').style.display=showCert?'':'none';
+  document.getElementById('f_key').style.display=showCert?'':'none';
+  var showLp = ALLOW_LOCAL_PROXY;
+  document.getElementById('l_lp').style.display=showLp?'':'none';
+  document.getElementById('f_lp').style.display=showLp?'':'none';
+}
+applyScheme();
 </script>
