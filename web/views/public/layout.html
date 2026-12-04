@@ -1,170 +1,149 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-CN">
 <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <title langtag="title-admin"></title>
-
-    <!-- Mainly scripts -->
-    <!-- Latest compiled and minified CSS -->
-    <link href="{{.web_base_url}}/static/css/toastr.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/fontawesome.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/solid.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/bootstrap.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/bootstrap-table.min.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/style.css?v={{.version}}" rel="stylesheet">
-    <link href="{{.web_base_url}}/static/css/flatpickr.min.css?v={{.version}}" rel="stylesheet">
-
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="{{.web_base_url}}/static/js/jquery-3.4.1.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/clipboard.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/toastr.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/popper.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/bootstrap.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/bootstrap-table.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/bootstrap-table-locale-all.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/echarts.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/inspinia.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/flatpickr.min.js?v={{.version}}"></script>
-    <script src="{{.web_base_url}}/static/js/flatpickr-l10n-zh.js?v={{.version}}"></script>
-    <!-- Latest compiled and minified Locales -->
-    <script src="{{.web_base_url}}/static/js/language.js?v={{.version}}" type="text/javascript"></script>
-    <script src="{{.web_base_url}}/static/js/page-size.js?v={{.version}}" type="text/javascript"></script>
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%232563eb%27%2F%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2722%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2721%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2744%27%20r%3D%275.5%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M24%2023%20L40%2021%20M22.5%2027%20L29.5%2039%20M43%2025%20L36%2039%27%20stroke%3D%27%23fff%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%20opacity%3D%27.92%27%2F%3E%3C%2Fsvg%3E">
+<title>NPS 控制台</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--fg:#1f2937;--muted:#6b7280;--line:#e5e7eb;--pri:#2563eb;--pri-d:#1d4ed8;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--rad:10px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--pri);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;background:#0f172a;color:#e5e7eb;padding:0 16px;height:52px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;font-weight:700;font-size:16px;color:#fff;white-space:nowrap}.brand .logo{width:22px;height:22px;margin-right:7px;flex:0 0 auto}
+.brand span{font-weight:400;font-size:12px;color:#94a3b8;margin-left:4px}
+nav#nav{display:flex;flex-wrap:wrap;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav#nav::-webkit-scrollbar{display:none}
+nav#nav a{color:#cbd5e1;padding:7px 10px;border-radius:7px;white-space:nowrap;font-size:13px}
+nav#nav a:hover{background:#1e293b;color:#fff}
+nav#nav a.on{background:var(--pri);color:#fff}
+.who{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
+.tag{background:#1e293b;border:1px solid #334155;color:#93c5fd;border-radius:999px;padding:2px 9px}
+.out{color:#fca5a5}
+.burger{display:none;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+main#main{padding:18px;max-width:1180px;margin:0 auto}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 1px 2px rgba(16,24,40,.04);margin-bottom:16px;overflow:hidden}
+.cardhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.cardhead h2{margin:0;font-size:15px;font-weight:600;flex:1;min-width:120px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pad{padding:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;line-height:1}
+.btn:hover{background:var(--pri-d)}
+.btn.ghost{background:#fff;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{background:#f3f4f6}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.warn{background:var(--warn);border-color:var(--warn)}
+.btn.bad{background:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
+input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(37,99,235,.25);border-color:var(--pri)}
+.tablewrap{overflow:auto}
+table.grid{width:100%;border-collapse:collapse;font-size:13px}
+table.grid th,table.grid td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.grid th{background:#f8fafc;color:#475569;font-weight:600;position:sticky;top:0}
+table.grid tr:hover td{background:#f9fbff}
+td.op{text-align:right}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid}
+.badge.on{color:#166534;background:#dcfce7;border-color:#bbf7d0}
+.badge.off{color:#991b1b;background:#fee2e2;border-color:#fecaca}
+.badge.unk{color:#475569;background:#e2e8f0;border-color:#cbd5e1}
+.empty{color:var(--muted);text-align:center;padding:26px}
+.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:10px 14px;color:var(--muted);font-size:13px}
+.pager button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+.pager button:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:14px 16px}
+.stat .k{color:var(--muted);font-size:12px;margin-bottom:6px}
+.stat .v{font-size:22px;font-weight:700;letter-spacing:.5px}
+.stat .v small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
+.kv .k{color:var(--muted)}
+.form{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:start}
+.form label{padding-top:8px;color:#374151;font-size:13px}
+.form .hint{grid-column:2;color:var(--muted);font-size:12px;margin-top:-4px}
+.form .actions{grid-column:2;display:flex;gap:10px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;background:#111827;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;pointer-events:none;transition:.25s;z-index:50;max-width:80vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#15803d}.toast.err{background:#b91c1c}
+.detail td{background:#f8fafc!important;white-space:normal;color:#334155;line-height:1.9}
+code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.chartbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;display:flex;flex-direction:column}
+.chart-title{font-size:13px;color:#475569;font-weight:600;margin-bottom:6px}
+.chart{width:100%;height:220px}
+.chart svg{width:100%;height:100%;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#475569;margin:0 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.chart.pie{height:auto!important;min-height:0}
+.chart svg.piesvg{width:120px;height:120px;flex:0 0 auto}
+.piebox{display:flex;flex-direction:row;align-items:center;gap:14px}
+.pielegend{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px}
+.pielegend .pi{display:flex;align-items:center;gap:6px;min-width:0}
+.pielegend .pi i{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
+.pielegend .pn{color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pielegend .pv{color:#1f2937;font-weight:600;margin-left:auto}
+@media(max-width:760px){nav#nav{display:none;position:absolute;top:52px;left:0;right:0;background:#0f172a;flex-direction:column;padding:8px;max-height:calc(100vh - 52px);overflow:auto}nav#nav.open{display:flex}.burger{display:block}.form{grid-template-columns:1fr}.form label{padding-top:0}.form .hint,.form .actions{grid-column:1}.chartgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:0 10px;gap:8px}.brand span{display:none}main#main{padding:10px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}.stat .k{font-size:11px;margin-bottom:4px}.stat .v{font-size:17px;letter-spacing:0;word-break:break-word}.cardhead{padding:10px 12px}.pad{padding:12px}.kv{grid-template-columns:1fr;gap:2px 0;font-size:14px}.kv .k{margin-top:10px;font-size:12px}.kv .k:first-child{margin-top:0}table.grid th,table.grid td{padding:8px;font-size:12px}.cardhead .tools{width:100%}.tools input{width:100%!important}.pager{padding:8px 12px}}
+</style>
+<script>
+window.NPS_BASE = "{{.web_base_url}}";
+(function(){
+  var t;
+  window.toast=function(msg,ok){ var el=document.getElementById('toast'); if(!el)return; el.textContent=msg||''; el.className='toast show '+(ok?'ok':'err'); clearTimeout(t); t=setTimeout(function(){el.className='toast';},2600); };
+  window.esc=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  window.fmtBytes=function(n){ n=Number(n)||0; if(n<1024) return n.toFixed(0)+' B'; var u=['KB','MB','GB','TB'],i=-1; do{n/=1024;i++;}while(n>=1024&&i<u.length-1); return n.toFixed(2)+' '+u[i]; };
+  window.fmtRate=function(n){ return fmtBytes(n)+'/s'; };
+  window.nps=function(url,data){
+    var body=new URLSearchParams();
+    if(data){ for(var k in data){ var v=data[k]; if(v!==undefined&&v!==null) body.append(k,v); } }
+    return fetch(NPS_BASE+url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,credentials:'same-origin'}).then(function(r){return r.json();});
+  };
+  window.serialize=function(form){ var o={}; new FormData(form).forEach(function(v,k){ if(o[k]===undefined) o[k]=v; else if(Array.isArray(o[k])) o[k].push(v); else o[k]=[o[k],v]; }); return o; };
+  window.goBack=function(){ if(history.length>1&&document.referrer){history.back();} else {location.href=NPS_BASE+'/';} };
+  window.submitform=function(action,url,data){
+    if(action==='start'||action==='stop'||action==='delete'){
+      if(!confirm('确定要执行该操作吗？')) return;
+      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(function(){location.reload();},350); });
+    }else{
+      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(goBack,350); });
+    }
+  };
+  document.addEventListener('DOMContentLoaded',function(){ var b=document.querySelector('.burger'); if(b) b.onclick=function(){ document.getElementById('nav').classList.toggle('open'); }; });
+})();
+</script>
 </head>
-
-<body class="pace-done fixed-nav fixed-nav-basic">
-<div id="wrapper">
-    <nav class="navbar-default navbar-static-side" role="navigation">
-        <div class="sidebar-collapse">
-            <ul class="nav metismenu" id="side-menu">
-                <li class="nav-header">
-                    <div class="dropdown profile-element">
-                    {{if eq true .isAdmin}}
-                        <span><i class="fa fa-user-cog fa-3x"></i></span>
-                        <span class="clear"> <span class="block m-t-xs"><strong class="font-bold" langtag="word-admin"></strong></span>
-                        <span class="text-muted text-xs block" langtag="word-system">
-                    {{else}}
-                        <span><i class="fa fa-user fa-3x"></i></span>
-                        <span class="clear"> <span class="block m-t-xs"><strong class="font-bold">{{.username}}</strong></span>
-                        <span class="text-muted text-xs block" langtag="word-user">
-                    {{end}}
-                        </span>
-                    </div>
-                    <div class="logo-element" langtag="application"></div>
-                </li>
-                <li class="{{if eq "index" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/"><i class="fa fa-tachometer-alt fa-lg"></i>
-                    <span class="nav-label" langtag="word-dashboard"></span></a>
-                </li>
-
-
-
-                <li class="{{if eq "client" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/client/list"><i class="fa fa-desktop fa-lg"></i>
-                    <span class="nav-label" langtag="word-client"></span></a>
-                </li>
-                <li class="{{if eq "host" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/hostlist"><i class="fa fa-globe fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-host"></span></a>
-                </li>
-                <li class="{{if eq "tcp" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/tcp"><i class="fa fa-retweet fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-tcp"></span></a>
-                </li>
-                <li class="{{if eq "udp" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/udp"><i class="fa fa-random fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-udp"></span></a>
-                </li>
-                <li class="{{if eq "http" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/http"><i class="fa fa-server fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-httpproxy"></span></a>
-                </li>
-                <li class="{{if eq "socks5" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/socks5"><i class="fa fa-layer-group fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-socks5"></span></a>
-                </li>
-                <li class="{{if eq "secret" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/secret"><i class="fa fa-low-vision fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-secret"></span></a>
-                </li>
-                <li class="{{if eq "p2p" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/p2p"><i class="fa fa-exchange-alt fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-p2p"></span></a>
-                </li>
-                <li class="{{if eq "file" .menu}}active{{end}}">
-                    <a href="{{.web_base_url}}/index/file"><i class="fa fa-briefcase fa-lg"></i>
-                    <span class="nav-label" langtag="scheme-file"></span></a>
-                </li>
-
-                <li class="{{if eq "global" .menu}}active{{end}}">
-                <a href="{{.web_base_url}}/global/index"><i class="fa fa-cog fa-lg"></i>
-                    <span class="nav-label" langtag="word-globalparam"></span></a>
-                </li>
-
-                <li class="{{if eq "help" .menu}}active{{end}}">
-                    <a href="https://ehang.io/nps/documents" target="_blank"><i class="fa fa-lightbulb fa-lg"></i>
-                    <span class="nav-label" langtag="word-help"></span></a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <div id="page-wrapper" class="gray-bg">
-        <div class="row border-bottom">
-            <nav class="navbar white-bg navbar-fixed-top" role="navigation" style="margin-bottom: 0">
-
-                <div class="navbar-header">
-                    <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i></a>
-                </div>
-                <ul class="nav navbar-top-links navbar-right">
-                    <li>
-                        <span class="m-r-sm text-muted welcome-message"><span langtag="word-welcome"></span>
-                        <a href="https://github.com/yisier/nps" langtag="application"></a></span>
-                    </li>
-                    <li>
-                        <span class="btn-group dropdown">
-                            <button id="languagemenu" class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-globe-asia fa-lg"></i><span></span></button>
-                            <ul class="dropdown-menu"></ul>
-                        </span>
-                    </li>
-                    <li>
-                        <a href="{{.web_base_url}}/login/out">
-                            <i class="fa fa-sign-in-alt"></i><span langtag="word-logout"></span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-
-    {{.LayoutContent}}
-
-        <div class="footer fixed">
-            <div class="float-right">
-                <span langtag="word-readmore"></span> <strong><a href="https://ehang.io/nps" langtag="word-go"></a></strong>
-            </div>
-            <div><strong langtag="word-copyright"></strong> <span langtag="application"></span> &copy; 2018-2020</div>
-        </div>
-    </div>
-</div>
-
+<body>
+<header class="topbar">
+  <a class="brand" href="{{.web_base_url}}/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2563eb"/><circle cx="19" cy="22" r="5.5" fill="#fff"/><circle cx="45" cy="21" r="5.5" fill="#fff"/><circle cx="32" cy="44" r="5.5" fill="#fff"/><path d="M24 23 L40 21 M22.5 27 L29.5 39 M43 25 L36 39" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".92"/></svg>NPS<span>轻量控制台</span></a>
+  <button class="burger" type="button" aria-label="菜单">☰</button>
+  <nav id="nav">
+    <a class="{{if eq "index" .menu}}on{{end}}" href="{{.web_base_url}}/">仪表盘</a>
+    <a class="{{if eq "client" .menu}}on{{end}}" href="{{.web_base_url}}/client/list">客户端</a>
+    <a class="{{if eq "host" .menu}}on{{end}}" href="{{.web_base_url}}/index/hostlist">域名</a>
+    <a class="{{if eq "tcp" .menu}}on{{end}}" href="{{.web_base_url}}/index/tcp">TCP</a>
+    <a class="{{if eq "udp" .menu}}on{{end}}" href="{{.web_base_url}}/index/udp">UDP</a>
+    <a class="{{if eq "http" .menu}}on{{end}}" href="{{.web_base_url}}/index/http">HTTP代理</a>
+    <a class="{{if eq "socks5" .menu}}on{{end}}" href="{{.web_base_url}}/index/socks5">SOCKS5</a>
+    <a class="{{if eq "secret" .menu}}on{{end}}" href="{{.web_base_url}}/index/secret">密钥</a>
+    <a class="{{if eq "p2p" .menu}}on{{end}}" href="{{.web_base_url}}/index/p2p">P2P</a>
+    <a class="{{if eq "file" .menu}}on{{end}}" href="{{.web_base_url}}/index/file">文件</a>
+    <a class="{{if eq "global" .menu}}on{{end}}" href="{{.web_base_url}}/global/index">设置</a>
+    <a class="{{if eq "help" .menu}}on{{end}}" href="{{.web_base_url}}/index/help">帮助</a>
+  </nav>
+  <div class="who">
+    {{if eq true .isAdmin}}<span class="tag">管理员</span>{{else}}<span class="tag">{{.username}}</span>{{end}}
+    <a class="out" href="{{.web_base_url}}/login/out">退出</a>
+  </div>
+</header>
+<main id="main">
+{{.LayoutContent}}
+</main>
+<footer class="foot">NPS 轻量控制台</footer>
+<div id="toast" class="toast"></div>
 </body>
 </html>
-
-<script>
-    window.nps = { "web_base_url": {{.web_base_url}}, "version": "{{.version}}" }
-/*     googleTranslateElementInit()
-    
-     function googleTranslateElementInit() {
-         new google.translate.TranslateElement({
-             layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
-         }, 'wrapper');
-     }
-*/
-</script>
-{{/*<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>*/}}
-
