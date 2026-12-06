@@ -119,9 +119,14 @@ func (s *BaseServer) DealClient(c *conn.Conn, client *file.Client, addr string,
 		return nil
 	}
 
+	// PROXY protocol 版本：TCP 隧道从 task 取；域名隧道（task==nil）从 host 取。
+	// 后者仅在 host 未上传证书（即按 SNI 透传、nps 不解密）时有意义，
+	// 用于向后端补送真实客户端 IP。
 	protoVersion := ""
 	if task != nil {
 		protoVersion = task.ProtoVersion
+	} else if host != nil {
+		protoVersion = host.ProtoVersion
 	}
 
 	link := conn.NewLink(tp, addr, client.Cnf.Crypt, client.Cnf.Compress, c.Conn.RemoteAddr().String(), localProxy, protoVersion)

@@ -408,6 +408,7 @@ func (s *IndexController) AddHost() {
 		h := &file.Host{
 			Host:         host,
 			Target:       &file.Target{TargetStr: target, LocalProxy: s.GetBoolNoErr("local_proxy")},
+			ProtoVersion: s.getEscapeString("proto_version"),
 			HeaderChange: s.getEscapeString("header"),
 			HostChange:   s.getEscapeString("hostchange"),
 			Remark:       s.getEscapeString("remark"),
@@ -486,6 +487,7 @@ func (s *IndexController) EditHost() {
 			}
 			h.Host = host
 			h.Target = &file.Target{TargetStr: target}
+			h.ProtoVersion = s.getEscapeString("proto_version")
 			h.HeaderChange = s.getEscapeString("header")
 			h.HostChange = s.getEscapeString("hostchange")
 			h.Remark = s.getEscapeString("remark")
