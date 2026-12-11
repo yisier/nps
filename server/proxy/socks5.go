@@ -311,12 +311,15 @@ func (s *Sock5ModeServer) handleUDP(c net.Conn) {
 		defer common.BufPoolUdp.Put(b)
 		defer c.Close()
 		for {
-			if err := binary.Read(target, binary.LittleEndian, &l); err != nil || l >= common.PoolSizeUdp || l <= 0 {
+			if err := binary.Read(target, binary.LittleEndian, &l); err != nil {
 				logs.Warn("read len bytes error", err.Error())
 				return
 			}
-			binary.Read(target, binary.LittleEndian, b[:l])
-			if err != nil {
+			if l <= 0 || l >= common.PoolSizeUdp {
+				logs.Warn("invalid udp frame length %d", l)
+				return
+			}
+			if _, err := io.ReadFull(target, b[:l]); err != nil {
 				logs.Warn("read data form client error", err.Error())
 				return
 			}

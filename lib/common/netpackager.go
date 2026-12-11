@@ -5,7 +5,6 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
-	"io/ioutil"
 	"net"
 	"strconv"
 )
@@ -151,16 +150,30 @@ func ReadUDPDatagram(r io.Reader) (*UDPDatagram, error) {
 	default:
 		return nil, errors.New("addr not support")
 	}
+	if hlen > len(b) {
+		return nil, errors.New("addr too long")
+	}
 	dlen := int(header.Rsv)
 	if dlen == 0 { // standard SOCKS5 UDP datagram
-		extra, err := ioutil.ReadAll(r) // we assume no redundant data
+		// Read at most one byte more than the buffer can hold so an oversized
+		// datagram is rejected instead of being silently truncated.
+		extra, err := io.ReadAll(io.LimitReader(r, int64(len(b)-n)+1))
 		if err != nil {
 			return nil, err
 		}
+		if len(extra) > len(b)-n {
+			return nil, errors.New("udp datagram too large")
+		}
 		copy(b[n:], extra)
 		n += len(extra) // total length
+		if n < hlen {
+			return nil, errors.New("udp datagram too short")
+		}
 		dlen = n - hlen // data length
 	} else { // extended feature, for UDP over TCP, using reserved field as data length
+		if hlen+dlen > len(b) {
+			return nil, errors.New("udp datagram too large")
+		}
 		if _, err := io.ReadFull(r, b[n:hlen+dlen]); err != nil {
 			return nil, err
 		}
