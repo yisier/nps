@@ -1,278 +1,68 @@
-<div class="wrapper wrapper-content animated fadeInRight">
-
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="page-clientlist"></h5>
-
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-            <div class="content">
-            {{if eq true .isAdmin}}
-
-                <div class="table-responsive">
-                    <div id="toolbar">
-                        <a href="{{.web_base_url}}/client/add" class="btn btn-primary dim">
-                        <i class="fa fa-fw fa-lg fa-plus"></i> <span langtag="word-add"></span></a>
-                        <a href="#" onclick="batchDelete('{{.web_base_url}}/client/del');return false;" class="btn btn-danger dim">
-                        <i class="fa fa-fw fa-lg fa-trash"></i> <span langtag="word-batchdelete"></span></a>
-                    </div>
-                    <table id="taskList_table" class="table-striped table-hover" data-mobile-responsive="true"></table>
-                </div>
-            </div>
-            {{end}}
-                <div class="ibox-content">
-
-                    <table id="table"></table>
-
-                </div>
-            </div>
-        </div>
+<div class="card">
+  <div class="cardhead">
+    <h2>客户端列表</h2>
+    <div class="tools">
+      <input id="q" placeholder="搜索备注/密钥/地址" style="width:190px" oninput="queueLoad()">
+      {{if eq true .isAdmin}}<a class="btn" href="{{.web_base_url}}/client/add">+ 新增客户端</a>{{end}}
+      <button class="btn ghost" type="button" onclick="load()">刷新</button>
     </div>
+  </div>
+  <div class="tablewrap">
+    <table class="grid" id="grid">
+      <thead><tr>
+        <th>ID</th><th>备注</th><th>版本</th><th>密钥</th><th>地址</th><th>上行</th><th>下行</th><th>速率</th><th>状态</th><th>连接</th><th class="op">操作</th>
+      </tr></thead>
+      <tbody id="body"><tr><td colspan="11" class="empty">加载中…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <span id="total"></span>
+    <button id="prev" type="button" onclick="page(-1)">上一页</button>
+    <button id="next" type="button" onclick="page(1)">下一页</button>
+  </div>
 </div>
-
 <script>
-    /*bootstrap table*/
-    $('#table').bootstrapTable({
-        toolbar: "#toolbar",
-        method: 'post', // 服务器数据的请求方式 get or post
-        url: "{{.web_base_url}}/client/list", // 服务器数据的加载地址
-        contentType: "application/x-www-form-urlencoded",
-        queryParams: function (params) {
-            return {
-                "offset": params.offset,
-                "limit": params.limit,
-                "search": params.search,
-                "sort": params.sort,
-                "order": params.order
-            }
-        },
-        striped: true, // 设置为true会有隔行变色效果
-        search: true,
-        sortName: 'Id', // 默认按 ID 排序
-        sortOrder: 'desc', // 默认倒序，新增的客户端排在最前面
-        showHeader: true,
-        showColumns: true,
-        showRefresh: true,
-        pagination: true,//分页
-        sidePagination: 'server',//服务器端分页
-        pageNumber: 1,
-        pageSize: npsPageSize.get(),//每页条数，优先使用上次选择
-        pageList: npsPageSize.list,//分页步进值
-        onPageChange: function (number, size) { npsPageSize.save(size); },
-        detailView: true,
-        smartDisplay: false, // 始终显示完整的每页条数和分页栏
-        onExpandRow: function () {$('body').setLang ('.detail-view');},
-        onPostBody: function (data) { if ($(this)[0].locale != undefined ) $('body').setLang ('#table'); },
-        detailFormatter: function (index, row, element) {
-            return '<b langtag="word-maxconnections"></b>: ' + row.MaxConn + '&emsp;'
-                + '<b langtag="word-curconnections"></b>: ' + row.NowConn + '&emsp;'
-                + '<b langtag="word-flowlimit"></b>: ' + row.Flow.FlowLimit + 'm&emsp;'
-                + '<b langtag="word-ratelimit"></b>: ' + row.RateLimit + 'KB/s&emsp;'
-                + '<b langtag="word-maxtunnels"></b>: ' + row.MaxTunnelNum + '&emsp;<br/><br/>'
-                + '<b langtag="word-webusername"></b>: ' + row.WebUserName + '&emsp;'
-                + '<b langtag="word-webpassword"></b>: ' + row.WebPassword + '&emsp;'
-                + '<b langtag="word-basicusername"></b>: ' + row.Cnf.U + '&emsp;'
-                + '<b langtag="word-basicpassword"></b>: ' + row.Cnf.P + '&emsp;<br/><br/>'
-                + '<b langtag="word-connectbyconfig"></b>: <span langtag="word-' + row.ConfigConnAllow + '"></span>&emsp;<br/><br/>'
-                + '<b langtag="word-ipwhite"></b>: ' + row.IpWhite + '&emsp;'
-                + '<b langtag="word-ipwhitepass"></b>: ' + row.IpWhitePass + '&emsp;<br/>'
-                + '<b langtag="word-ipwhitelist"></b>: ' + row.IpWhiteList + '&emsp;<br/>'
-                + '<b langtag="word-blackip"></b>: ' + row.BlackIpList + '&emsp;<br/><br/>'
-                + '<b langtag="word-createtime"></b>: ' + row.CreateTime + '&emsp;<br/>'
-                + '<b langtag="word-lastonlinetime"></b>: ' + row.LastOnlineTime + '&emsp;<br/>'
-                + '<b langtag="word-expiretime"></b>: ' + (row.ExpireTime || '<span langtag="info-unrestricted"></span>') + '&emsp;<br/><br/>'
-                + '<b langtag="word-quicklycommand"></b>: <span>' + encodeToBase64(row.Remark +'|'+'{{.ip}}:{{.p}}|' + row.VerifyKey + '|false')   + '</span>&emsp;<button class="copy btn btn-info btn-xs" onclick="copyCommand(this)" data-clipboard-text="">复制</button><br/>'
-                + '<b langtag="word-tlsquicklycommand"></b>: <span>' + encodeToBase64(row.Remark +'|'+'{{.ip}}:{{.tls_p}}|' + row.VerifyKey + '|true')   + '</span>&emsp;<button class="copy btn btn-info btn-xs" onclick="copyCommand(this)" data-clipboard-text="">复制</button><br/>'
-                + '<b langtag="word-commandclient"></b>: ' + "<code>{{.win}} -server={{.ip}}:{{.p}} -vkey=" + row.VerifyKey + " -type=" +{{.bridgeType}} +"</code><button class=\"copy btn btn-info btn-xs\" onclick=\"copyCommand(this)\" data-clipboard-text=\"\">复制</button><br/>"
-                + '<b langtag="word-commandclient-tls"></b>: ' + "<code>{{.win}} -server={{.ip}}:{{.tls_p}} -vkey=" + row.VerifyKey + " -tls_enable=true</code><button class=\"copy btn btn-info btn-xs\" onclick=\"copyCommand(this)\" data-clipboard-text=\"\">复制</button>"
-        },
-        //表格的列
-        columns: [
-            {
-                checkbox: true,
-                align: 'center',
-                valign: 'middle'
-            },
-            {
-                field: 'Id',//域值
-                title: '<span langtag="word-id"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'Remark',//域值
-                title: '<span langtag="word-remark"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'Version',//域值
-                title: '<span langtag="word-version"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'VerifyKey',//域值
-                title: '<span langtag="word-verifykey"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    if (!row.NoStore) {
-                        return value
-                    } else {
-                        return '<span langtag="word-publicvkey"></span>'
-                    }
-                }
-            },
-            {
-                field: 'Addr',//域值
-                title: '<span langtag="word-address"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'LocalAddr',//域值
-                title: '<span langtag="word-localaddr"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'InletFlow',//域值
-                title: '<span langtag="word-inletflow"></span>',//标题
-                halign: 'center',
-                visible: true,//false表示不显示
-                sortable: true,//启用排序
-                formatter: function (value, row, index) {
-                    return changeunit(row.Flow.InletFlow)
-                }
-            },
-            {
-                field: 'ExportFlow',//域值
-                title: '<span langtag="word-exportflow"></span>',//标题
-                halign: 'center',
-                visible: true,//false表示不显示
-                sortable: true,//启用排序
-                formatter: function (value, row, index) {
-                    return changeunit(row.Flow.ExportFlow)
-                }
-            },
-            {
-                field: 'NowRate',//域值
-                title: '<span langtag="word-speed"></span>',//内容
-                halign: 'center',
-                visible: true,//false表示不显示
-                sortable: true,
-                formatter: function (value, row, index) {
-                    return changeunit(row.Rate.NowRate) + "/S"
-                }
-            },
-            {
-                field: 'Status',//域值
-                title: '<span langtag="word-status"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                visible: true,//false表示不显示
-                sortable: true,
-                formatter: function (value, row, index) {
-                    if (value) {
-                        return '<span class="badge badge-primary" langtag="word-open"></span>'
-                    } else {
-                        return '<span class="badge badge-badge" langtag="word-close"></span>'
-                    }
-                }
-            },
-            {
-                field: 'IsConnect',//域值
-                title: '<span langtag="word-connect"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                visible: true,//false表示不显示
-                sortable: true,
-                formatter: function (value, row, index) {
-                    if (value) {
-                        return '<span class="badge badge-primary" langtag="word-online"></span>'
-                    } else {
-                        return '<span class="badge badge-badge" langtag="word-offline"></span>'
-                    }
-                }
-            },
-            {
-                field: 'option',//域值
-                title: '<span langtag="word-option"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    btn_group = '<div class="btn-group">'
-
-                    {{if eq true .isAdmin}}
-                    if (row.Status) {
-                        btn_group += '<a onclick="submitform(\'stop\', \'{{.web_base_url}}/client/changestatus\', {\'id\':' + row.Id
-                        btn_group += ', \'status\': 0})" class="btn btn-outline btn-warning"><i class="fa fa-pause"></i></a>'
-                    } else {
-                        btn_group += '<a onclick="submitform(\'start\', \'{{.web_base_url}}/client/changestatus\', {\'id\':' + row.Id
-                        btn_group += ', \'status\': 1})" class="btn btn-outline btn-primary"><i class="fa fa-play"></i></a>'
-                    }
-                    btn_group += '<a onclick="submitform(\'delete\', \'{{.web_base_url}}/client/del\', {\'id\':' + row.Id
-                    btn_group += '})" class="btn btn-outline btn-danger"><i class="fa fa-trash"></i></a>'
-                    {{end}}
-
-                    btn_group += '<a href="{{.web_base_url}}/client/edit?id=' + row.Id
-                    btn_group += '" class="btn btn-outline btn-success"><i class="fa fa-edit"></i></a></div>'
-                    return btn_group
-                }
-            },
-            {
-                field: 'show',//域值
-                title: '<span langtag="word-show">',//内容
-                align: 'center',
-                halign: 'center',
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    return '<div class="btn-group"><a href="{{.web_base_url}}/index/all?client_id=' + row.Id
-                        + '" class="btn btn-outline btn-primary" langtag="word-tunnel"></a>'
-                        + '<a href="{{.web_base_url}}/index/hostlist?client_id=' + row.Id
-                        + '" class="btn btn-outline btn-success" langtag="word-host"></a></div>'
-                }
-            }
-        ]
-    });
-
-    function encodeToBase64(str){
-        const utf8Str = unescape(encodeURIComponent("nps:"+str));
-        return btoa(utf8Str);
+var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}";
+var ISADMIN = {{if eq true .isAdmin}}true{{else}}false{{end}};
+var LIMIT = 20, offset = 0, total = 0, timer = null;
+function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
+function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
+function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
+function load(){
+  var q=document.getElementById('q').value;
+  nps('/client/list',{offset:offset,limit:LIMIT,search:q}).then(function(r){
+    var rows=r.rows||[]; total=r.total||0;
+    var b=document.getElementById('body');
+    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">暂无数据</td></tr>'; }
+    else{
+      b.innerHTML=rows.map(function(x){
+        var vkey = x.NoStore ? '公共密钥' : esc(x.VerifyKey);
+        var detail='<b>最大连接：</b>'+x.MaxConn+' &nbsp; <b>当前连接：</b>'+x.NowConn+' &nbsp; <b>流量上限：</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>速率限制：</b>'+x.RateLimit+'KB/s &nbsp; <b>最大隧道：</b>'+x.MaxTunnelNum
+          +'<br><b>Web用户：</b>'+esc(x.WebUserName)+' &nbsp; <b>Web密码：</b>'+esc(x.WebPassword)+' &nbsp; <b>Basic用户：</b>'+esc(x.Cnf?x.Cnf.U:'')+' &nbsp; <b>Basic密码：</b>'+esc(x.Cnf?x.Cnf.P:'')
+          +'<br><b>加密：</b>'+(x.Cnf?x.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Cnf?x.Cnf.Compress:'')+' &nbsp; <b>按配置连接：</b>'+(x.ConfigConnAllow?'是':'否')
+          +'<br>启动命令：<code>./npc -server='+esc(NPSIP+':'+NPSTUNNEL)+' -vkey='+esc(x.VerifyKey)+' -type='+esc(BRIDGE)+'</code>';
+        var ops = ISADMIN
+          ? (x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/client/changestatus\',{id:'+x.Id+',status:0})">停用</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/client/changestatus\',{id:'+x.Id+',status:1})">启用</button> ')
+            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/client/del\',{id:'+x.Id+'})">删除</button> '
+          : '';
+        ops += '<a class="btn sm ghost" href="'+NPS_BASE+'/client/edit?id='+x.Id+'">编辑</a> '
+          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/all?client_id='+x.Id+'">隧道</a> '
+          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/hostlist?client_id='+x.Id+'">域名</a> '
+          +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>';
+        return '<tr>'
+          +'<td>'+x.Id+'</td><td>'+esc(x.Remark)+'</td><td>'+esc(x.Version)+'</td><td class="mono">'+vkey+'</td><td class="mono">'+esc(x.Addr)+'</td>'
+          +'<td>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+'</td><td>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)+'</td>'
+          +'<td>'+fmtBytes(x.Rate?x.Rate.NowRate:0)+'/s</td>'
+          +'<td>'+badge(x.Status,'启用','停用')+'</td><td>'+badge(x.IsConnect,'在线','离线')+'</td>'
+          +'<td class="op">'+ops+'</td></tr>'
+          +'<tr class="detail" style="display:none"><td colspan="11">'+detail+'</td></tr>';
+      }).join('');
     }
-
-    function copyCommand(data) {
-        data.setAttribute("data-clipboard-text", data.previousElementSibling.innerHTML)
-    }
-
-    var clipboard = new ClipboardJS('.copy');
-    clipboard.on('success', function (e) {
-        // alert("复制成功"+e.text)
-        toastr.success('复制成功');
-        e.clearSelection();
-    });
-
-    clipboard.on('error', function (e) {
-        // alert("复制失败")
-        toastr.error('复制失败', '提示');
-    });
-
-
+    document.getElementById('total').textContent='共 '+total+' 条';
+    document.getElementById('prev').disabled = offset<=0;
+    document.getElementById('next').disabled = offset+LIMIT>=total;
+  }).catch(function(e){ toast('加载失败：'+e,false); });
+}
+function toggle(btn){ var tr=btn.closest('tr').nextElementSibling; if(tr&&tr.classList.contains('detail')) tr.style.display = tr.style.display==='none'?'table-row':'none'; }
+load();
 </script>

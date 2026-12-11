@@ -1,216 +1,63 @@
-<div class="wrapper wrapper-content animated fadeInRight">
-
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="page-hostlist"></h5>
-
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="content">
-                    <div class="table-responsive">
-                        <div id="toolbar">
-                            <a href="{{.web_base_url}}/index/addhost?vkey={{.task_id}}&client_id={{.client_id}}" class="btn btn-primary dim">
-                            <i class="fa fa-fw fa-lg fa-plus"></i> <span langtag="word-add"></span></a>
-                            <a href="#" onclick="batchDelete('{{.web_base_url}}/index/delhost');return false;" class="btn btn-danger dim">
-                            <i class="fa fa-fw fa-lg fa-trash"></i> <span langtag="word-batchdelete"></span></a>
-                        </div>
-                        <table id="taskList_table" class="table-striped table-hover"
-                               data-mobile-responsive="true"></table>
-                    </div>
-                </div>
-                <div class="ibox-content">
-
-                    <table id="table"></table>
-
-                </div>
-            </div>
-        </div>
+<div class="card">
+  <div class="cardhead">
+    <h2>域名列表</h2>
+    <div class="tools">
+      <input id="q" placeholder="搜索域名/备注" style="width:180px" oninput="queueLoad()">
+      <a class="btn" href="{{.web_base_url}}/index/addhost?client_id={{.client_id}}">+ 新增域名</a>
+      <button class="btn ghost" type="button" onclick="load()">刷新</button>
     </div>
+  </div>
+  <div class="tablewrap">
+    <table class="grid" id="grid">
+      <thead><tr>
+        <th>ID</th><th>客户端</th><th>备注</th><th>域名</th><th>协议</th><th>目标</th><th>路径</th><th>状态</th><th class="op">操作</th>
+      </tr></thead>
+      <tbody id="body"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <span id="total"></span>
+    <button id="prev" type="button" onclick="page(-1)">上一页</button>
+    <button id="next" type="button" onclick="page(1)">下一页</button>
+  </div>
 </div>
-
 <script>
-    /*bootstrap table*/
-    $('#table').bootstrapTable({
-        toolbar: "#toolbar",
-        method: 'post', // 服务器数据的请求方式 get or post
-        url: window.location, // 服务器数据的加载地址
-        queryParams: function (params) {
-            return {
-                "offset": params.offset,
-                "limit": params.limit,
-                "search": params.search,
-                "sort": params.sort,
-                "order": params.order,
-                "client_id": {{if .client_id}}{{.client_id}}{{else}}0{{end}}
-            }
-        },
-        search: true,
-        contentType: "application/x-www-form-urlencoded",
-        striped: true, // 设置为true会有隔行变色效果
-        showHeader: true,
-        showColumns: true,
-        showRefresh: true,
-        pagination: true,//分页
-        sidePagination: 'server',//服务器端分页
-        pageNumber: 1,
-        pageSize: npsPageSize.get(),//每页条数，优先使用上次选择
-        pageList: npsPageSize.list,//分页步进值
-        onPageChange: function (number, size) { npsPageSize.save(size); },
-        detailView: true,
-        smartDisplay: false, // 始终显示完整的每页条数和分页栏
-        onExpandRow: function () {$('body').setLang ('.detail-view');},
-        onPostBody: function (data) { if ($(this)[0].locale != undefined ) $('body').setLang ('#table'); },
-        detailFormatter: function (index, row, element) {
-            return '<b langtag="word-exportflow"></b>: ' + changeunit(row.Flow.ExportFlow) + '&emsp;'
-                    + '<b langtag="word-inletflow"></b>: ' + changeunit(row.Flow.InletFlow) + '&emsp;'
-                    + '<b langtag="word-crypt"></b>: ' + row.Client.Cnf.Crypt + '&emsp;'
-                    + '<b langtag="word-compress"></b>: ' + row.Client.Cnf.Compress + '&emsp;'
-                    + '<b langtag="word-basicusername"></b>: ' + row.Client.Cnf.U + '&emsp;'
-                    + '<b langtag="word-basicpassword"></b>: ' + row.Client.Cnf.P + '&emsp;<br/><br>'
-                    + '<b langtag="word-httpscert"></b>: ' + row.CertFilePath + '&emsp;'
-                    + '<b langtag="word-httpskey"></b>: ' + row.KeyFilePath + '&emsp;<br/><br>'
-                    + '<b langtag="word-requestheader"></b>: ' + row.HeaderChange + '&emsp;<br/><br>'
-                    + '<b langtag="word-requesthost"></b>: ' + row.HostChange + '&emsp;'
-        },
-        //表格的列
-        columns: [
-            {
-                checkbox: true,
-                align: 'center',
-                valign: 'middle'
-            },
-            {
-                field: 'Id',//域值
-                title: '<span langtag="word-id"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'ClientId',//域值
-                title: '<span langtag="word-clientid"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    return row.Client.Id + '-' + row.Client.Remark
-                }
-            },
-            {
-                field: 'Remark',//域值
-                title: '<span langtag="word-remark"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'Client.VerifyKey',//域值
-                title: '<span langtag="word-verifykey"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'Host',//域值
-                title: '<span langtag="word-host"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    return "<a href='http://" + row.Host + '{{.http_proxy_port}}'  + "' target='_blank'>" + row.Host + '{{.http_proxy_port}}' + "</a>"
-                }
-            },
-            {
-                field: 'Scheme',//域值
-                title: '<span langtag="word-scheme"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    return '<span langtag="word-' +value+ '"></span>'
-                }
-            },
-            {
-                field: 'Target',//域值
-                title: '<span langtag="word-target"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    return row.Target.TargetStr
-                }
-            },
-            {
-                field: 'Location',//域值
-                title: '<span langtag="word-location"></span>',//标题
-                halign: 'center',
-                sortable: true,
-                visible: true//false表示不显示
-            },
-            {
-                field: 'IsClose',//域值
-                title: '<span langtag="word-status"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    if (!value) {
-                        return '<span class="badge badge-primary" langtag="word-open"></span>'
-                    } else {
-                        return '<span class="badge badge-badge" langtag="word-close"></span>'
-                    }
-                }
-            },
-            {
-                field: 'IsConnect',//域值
-                title: '<span langtag="word-clientstatus"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                sortable: true,
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    hosturl = ((row.Scheme == 'http' ) ? 'http://' : 'https://') + row.Host + row.Location
-                    if (row.Client.IsConnect) {
-                        return '<a href="' + hosturl + '" target="_blank"><span class="badge badge-primary" langtag="word-online"></span></a>'
-                    } else {
-                        return '<span class="badge badge-badge" langtag="word-offline"></span>'
-                    }
-                }
-            },
-            {
-                field: 'option',//域值
-                title: '<span langtag="word-option"></span>',//内容
-                align: 'center',
-                halign: 'center',
-                visible: true,//false表示不显示
-                formatter: function (value, row, index) {
-                    btn_group = '<div class="btn-group">'
-
-                    if (!row.IsClose) {
-                        btn_group += "<a onclick=\"submitform('stop', '{{.web_base_url}}/index/hoststop', {'id':" + row.Id
-                        btn_group += '})" class="btn btn-outline btn-warning"><i class="fa fa-pause"></i></a>'
-                    } else {
-                        btn_group += "<a onclick=\"submitform('start', '{{.web_base_url}}/index/hoststart', {\'id\':" + row.Id
-                        btn_group += '})" class="btn btn-outline btn-primary"><i class="fa fa-play"></i></a>'
-                    }
-
-                    btn_group += "<a onclick=\"submitform('delete', '{{.web_base_url}}/index/delhost', {'id':" + row.Id
-                    btn_group += '})" class="btn btn-outline btn-danger"><i class="fa fa-trash"></i></a>'
-                    btn_group += '<a href="{{.web_base_url}}/index/edithost?id=' + row.Id
-                    btn_group += '" class="btn btn-outline btn-success"><i class="fa fa-edit"></i></a></div>'
-                    return btn_group
-                }
-            }
-        ]
-    });
+var CID = "{{if .client_id}}{{.client_id}}{{end}}";
+var LIMIT = 20, offset = 0, total = 0, timer = null;
+function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
+function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
+function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
+function load(){
+  nps('/index/hostlist',{offset:offset,limit:LIMIT,client_id:CID,search:document.getElementById('q').value}).then(function(r){
+    var rows=r.rows||[]; total=r.total||0;
+    var b=document.getElementById('body');
+    if(!rows.length){ b.innerHTML='<tr><td colspan="9" class="empty">暂无数据</td></tr>'; }
+    else{
+      b.innerHTML=rows.map(function(x){
+        var scheme=x.Scheme||'all';
+        var url=((scheme==='https')?'https://':'http://')+(x.Host||'')+(x.Location||'');
+        var online=x.Client?x.Client.IsConnect:false;
+        var stat = online ? '<a class="badge on" href="'+esc(url)+'" target="_blank" rel="noopener">在线</a>' : '<span class="badge off">离线</span>';
+        var detail='<b>上行：</b>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+' &nbsp; <b>下行：</b>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)
+          +' &nbsp; <b>加密：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Compress:'')
+          +'<br><b>HTTPS证书：</b>'+esc(x.CertFilePath)+' &nbsp; <b>HTTPS私钥：</b>'+esc(x.KeyFilePath)
+          +'<br><b>请求头：</b>'+esc(x.HeaderChange)+' &nbsp; <b>Host：</b>'+esc(x.HostChange);
+        return '<tr>'
+          +'<td>'+x.Id+'</td><td>'+(x.Client?x.Client.Id:'')+'</td><td>'+esc(x.Remark)+'</td><td class="mono">'+esc(x.Host)+'</td>'
+          +'<td>'+esc(scheme)+'</td><td>'+esc(x.Target?x.Target.TargetStr:'')+'</td><td>'+esc(x.Location)+'</td><td>'+stat+'</td>'
+          +'<td class="op">'
+            +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/edithost?id='+x.Id+'">编辑</a> '
+            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/index/delhost\',{id:'+x.Id+'})">删除</button> '
+            +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>'
+          +'</td></tr>'
+          +'<tr class="detail" style="display:none"><td colspan="9">'+detail+'</td></tr>';
+      }).join('');
+    }
+    document.getElementById('total').textContent='共 '+total+' 条';
+    document.getElementById('prev').disabled = offset<=0;
+    document.getElementById('next').disabled = offset+LIMIT>=total;
+  }).catch(function(e){ toast('加载失败：'+e,false); });
+}
+function toggle(btn){ var tr=btn.closest('tr').nextElementSibling; if(tr&&tr.classList.contains('detail')) tr.style.display = tr.style.display==='none'?'table-row':'none'; }
+load();
 </script>
