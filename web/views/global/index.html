@@ -54,7 +54,7 @@
       <select name="httpAddOriginHeader"><option value="1" {{if eq true .httpAddOriginHeader}}selected{{end}}>是</option><option value="0" {{if eq false .httpAddOriginHeader}}selected{{end}}>否</option></select>
 
       <div class="actions">
-        <button class="btn ok" type="button" onclick="submitform('edit','/global/save',serialize(document.getElementById('f')))">保存设置</button>
+        <button class="btn ok" type="button" onclick="submitform('edit','/global/save',serialize(document.getElementById('f')),'/global/index')">保存设置</button>
       </div>
     </form>
   </div>

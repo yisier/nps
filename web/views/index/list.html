@@ -67,4 +67,5 @@ function load(){
 }
 function toggle(btn){ var tr=btn.closest('tr').nextElementSibling; if(tr&&tr.classList.contains('detail')) tr.style.display = tr.style.display==='none'?'table-row':'none'; }
 load();
+window.addEventListener('pageshow',function(e){ if(e.persisted) load(); });
 </script>

@@ -72,6 +72,14 @@ td.op{text-align:right}
 .detail td{background:#f8fafc!important;white-space:normal;color:#334155;line-height:1.9}
 code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cdetail{margin-top:8px}
+.cdsec{margin-top:6px}
+.cdsec b{font-size:12px;color:#374151}
+.cdlist{margin:3px 0 0;padding-left:0;list-style:none}
+.cdlist li{padding:3px 0;border-bottom:1px dashed var(--line);font-size:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdlist li:last-child{border-bottom:0}
+.muted{color:var(--muted);font-size:12px}
+
 .chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .chartbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;display:flex;flex-direction:column}
 .chart-title{font-size:13px;color:#475569;font-weight:600;margin-bottom:6px}
@@ -105,12 +113,12 @@ window.NPS_BASE = "{{.web_base_url}}";
   };
   window.serialize=function(form){ var o={}; new FormData(form).forEach(function(v,k){ if(o[k]===undefined) o[k]=v; else if(Array.isArray(o[k])) o[k].push(v); else o[k]=[o[k],v]; }); return o; };
   window.goBack=function(){ if(history.length>1&&document.referrer){history.back();} else {location.href=NPS_BASE+'/';} };
-  window.submitform=function(action,url,data){
+  window.submitform=function(action,url,data,next){
     if(action==='start'||action==='stop'||action==='delete'){
       if(!confirm('确定要执行该操作吗？')) return;
       nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(function(){location.reload();},350); });
     }else{
-      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(goBack,350); });
+      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(function(){ if(next){location.href=NPS_BASE+next;} else {goBack();} },350); });
     }
   };
   document.addEventListener('DOMContentLoaded',function(){ var b=document.querySelector('.burger'); if(b) b.onclick=function(){ document.getElementById('nav').classList.toggle('open'); }; });

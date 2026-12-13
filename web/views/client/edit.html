@@ -37,7 +37,7 @@
       <select name="crypt"><option value="0" {{if eq false .c.Cnf.Crypt}}selected{{end}}>否</option><option value="1" {{if eq true .c.Cnf.Crypt}}selected{{end}}>是</option></select>
 
       <div class="actions">
-        <button class="btn ok" type="button" onclick="submitform('edit','/client/edit',serialize(document.getElementById('f')))">保存修改</button>
+        <button class="btn ok" type="button" onclick="submitform('edit','/client/edit',serialize(document.getElementById('f')),'/client/list')">保存修改</button>
         <button class="btn ghost" type="button" onclick="goBack()">取消</button>
       </div>
     </form>

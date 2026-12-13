@@ -25,6 +25,7 @@
 var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}";
 var ISADMIN = {{if eq true .isAdmin}}true{{else}}false{{end}};
 var LIMIT = 20, offset = 0, total = 0, timer = null;
+var MODENAME = {tcp:'TCP',udp:'UDP',httpProxy:'HTTP代理',socks5:'SOCKS5',secret:'密钥',p2p:'P2P',file:'文件',hostServer:'域名'};
 function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
 function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
 function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
@@ -40,7 +41,8 @@ function load(){
         var detail='<b>最大连接：</b>'+x.MaxConn+' &nbsp; <b>当前连接：</b>'+x.NowConn+' &nbsp; <b>流量上限：</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>速率限制：</b>'+x.RateLimit+'KB/s &nbsp; <b>最大隧道：</b>'+x.MaxTunnelNum
           +'<br><b>Web用户：</b>'+esc(x.WebUserName)+' &nbsp; <b>Web密码：</b>'+esc(x.WebPassword)+' &nbsp; <b>Basic用户：</b>'+esc(x.Cnf?x.Cnf.U:'')+' &nbsp; <b>Basic密码：</b>'+esc(x.Cnf?x.Cnf.P:'')
           +'<br><b>加密：</b>'+(x.Cnf?x.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Cnf?x.Cnf.Compress:'')+' &nbsp; <b>按配置连接：</b>'+(x.ConfigConnAllow?'是':'否')
-          +'<br>启动命令：<code>./npc -server='+esc(NPSIP+':'+NPSTUNNEL)+' -vkey='+esc(x.VerifyKey)+' -type='+esc(BRIDGE)+'</code>';
+          +'<br>启动命令：<code>./npc -server='+esc(NPSIP+':'+NPSTUNNEL)+' -vkey='+esc(x.VerifyKey)+' -type='+esc(BRIDGE)+'</code>'
+          +'<div class="cdetail" data-cid="'+x.Id+'" data-loaded="0"><div class="muted">展开后加载该客户端的隧道与域名…</div></div>';
         var ops = ISADMIN
           ? (x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/client/changestatus\',{id:'+x.Id+',status:0})">停用</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/client/changestatus\',{id:'+x.Id+',status:1})">启用</button> ')
             +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/client/del\',{id:'+x.Id+'})">删除</button> '
@@ -63,6 +65,42 @@ function load(){
     document.getElementById('next').disabled = offset+LIMIT>=total;
   }).catch(function(e){ toast('加载失败：'+e,false); });
 }
-function toggle(btn){ var tr=btn.closest('tr').nextElementSibling; if(tr&&tr.classList.contains('detail')) tr.style.display = tr.style.display==='none'?'table-row':'none'; }
+function loadClientDetail(cid, box){
+  if(box.getAttribute('data-loaded')==='1' || box.getAttribute('data-loading')==='1') return;
+  box.setAttribute('data-loading','1');
+  box.innerHTML='<div class="muted">加载隧道/域名中…</div>';
+  var types=['tcp','udp','httpProxy','socks5','secret','p2p','file'];
+  var reqs=types.map(function(t){ return nps('/index/gettunnel',{offset:0,limit:200,type:t,client_id:cid}); });
+  reqs.push(nps('/index/hostlist',{offset:0,limit:200,client_id:cid}));
+  Promise.all(reqs).then(function(res){
+    var tunnels=[];
+    for(var i=0;i<types.length;i++){ (res[i].rows||[]).forEach(function(r){ r.__t=types[i]; tunnels.push(r); }); }
+    var hosts=res[res.length-1].rows||[];
+    var host=location.hostname||NPSIP;
+    function tunRow(r){
+      var mode=r.__t||r.Mode||'';
+      var port = r.Port ? '<a href="http://'+esc(host)+':'+r.Port+'" target="_blank" rel="noopener">'+esc(String(r.Port))+'</a>' : '-';
+      return '<li><span class="badge '+(r.Status?'on':'off')+'">'+(r.Status?'启用':'停用')+'</span><span>'+esc(MODENAME[mode]||mode)+'</span><span>端口 '+port+'</span><span>→ '+esc(r.Target?r.Target.TargetStr:'')+'</span>'+(r.Remark?'<span class="muted">'+esc(r.Remark)+'</span>':'')+'</li>';
+    }
+    function hostRow(h){
+      var on=h.Client?h.Client.IsConnect:false;
+      return '<li><span class="badge '+(on?'on':'off')+'">'+(on?'在线':'离线')+'</span><span>'+esc(h.Host)+'</span><span>'+esc(h.Scheme||'')+'</span><span>→ '+esc(h.Target?h.Target.TargetStr:'')+'</span>'+(h.Remark?'<span class="muted">'+esc(h.Remark)+'</span>':'')+'</li>';
+    }
+    box.innerHTML='<div class="cdsec"><b>隧道（'+tunnels.length+'）</b>'
+      +(tunnels.length?'<ul class="cdlist">'+tunnels.map(tunRow).join('')+'</ul>':'<div class="muted">未配置隧道</div>')
+      +'</div><div class="cdsec"><b>域名（'+hosts.length+'）</b>'
+      +(hosts.length?'<ul class="cdlist">'+hosts.map(hostRow).join('')+'</ul>':'<div class="muted">未配置域名</div>')
+      +'</div>';
+    box.setAttribute('data-loaded','1');
+  }).catch(function(e){ box.innerHTML='<div class="muted">加载失败：'+esc(e)+'</div>'; box.removeAttribute('data-loading'); });
+}
+function toggle(btn){
+  var tr=btn.closest('tr'), d=tr?tr.nextElementSibling:null;
+  if(!d||!d.classList.contains('detail')) return;
+  var open = d.style.display==='none';
+  d.style.display = open ? 'table-row' : 'none';
+  if(open){ var box=d.querySelector('.cdetail'); if(box) loadClientDetail(box.getAttribute('data-cid'), box); }
+}
 load();
+window.addEventListener('pageshow',function(e){ if(e.persisted) load(); });
 </script>
