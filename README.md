@@ -12,7 +12,7 @@
 
 ---
 ## 💰 赞助 / 推荐
-#### 【腾讯云】— [WorkBuddy 全场景 AI 办公工作台](https://curl.qcloud.com/Fw85I52h)
+#### 【腾讯云】— [WorkBuddy - Token Plan 低至28元每月，Hy4，DeepSeek 模型](https://curl.qcloud.com/WmdIseQf)
 
 ####  【NATNPS 云穿透】 — [无需自备服务器，注册即用，免费 3M 带宽 / 2 条隧道](https://natnps.com/register?utm_from=MQ==)
 
