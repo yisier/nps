@@ -293,27 +293,29 @@ func (s *TRPClient) handleChan(src net.Conn) {
 		if lk.ProtoVersion == "V1" || lk.ProtoVersion == "V2" {
 			var addr = targetConn.RemoteAddr()
 			if lk.RemoteAddr != "" {
-				s := strings.Split(lk.RemoteAddr, ":")[1]
-				port, _ := strconv.Atoi(s)
-				addr = &net.TCPAddr{
-					IP:   net.ParseIP(strings.Split(lk.RemoteAddr, ":")[0]),
-					Port: port,
+				// RemoteAddr 形如 1.2.3.4:80 或 [::1]:80，交给标准库解析
+				if a, e := net.ResolveTCPAddr("tcp", lk.RemoteAddr); e == nil {
+					addr = a
 				}
 			}
 
-			var version byte
-
-			if lk.ProtoVersion == "V1" {
-				version = 1
-			} else if lk.ProtoVersion == "V2" {
+			version := byte(1)
+			if lk.ProtoVersion == "V2" {
 				version = 2
 			}
 
+			// 任一端是 v6 就用 TCPv6：v2 允许把 v4 端编码成 v4-mapped
+			srcTCP, srcOK := addr.(*net.TCPAddr)
+			dstTCP, dstOK := targetConn.RemoteAddr().(*net.TCPAddr)
 			transportProtocol := proxyproto.TCPv4
-			if strings.Contains(addr.String(), ".") {
-				transportProtocol = proxyproto.TCPv4
-			} else {
+			if (srcOK && srcTCP.IP.To4() == nil) || (dstOK && dstTCP.IP.To4() == nil) {
 				transportProtocol = proxyproto.TCPv6
+			}
+
+			// V1 要求源和目的同一地址族；跨族无法表达，自动升 V2
+			if version == 1 && srcOK && dstOK && (srcTCP.IP.To4() == nil) != (dstTCP.IP.To4() == nil) {
+				version = 2
+				s.logWarn("proxy protocol v1 cannot carry mixed address families, auto upgrade to v2")
 			}
 
 			header := &proxyproto.Header{

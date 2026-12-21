@@ -187,6 +187,10 @@ type Host struct {
 	Scheme       string //http https all
 	CertFilePath string
 	KeyFilePath  string
+	// ProtoVersion 让域名隧道在「不终止 TLS」（即未上传证书、按 SNI 透传）时，
+	// 也能向后端发送 PROXY protocol 头（v1/v2），从而拿到真实客户端 IP。
+	// 为空表示不发送，与改造前行为完全一致。
+	ProtoVersion string
 	NoStore      bool
 	IsClose      bool
 	AutoHttps    bool // 自动https
