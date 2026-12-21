@@ -22,7 +22,7 @@
 
 ### 下载
 
-从 [releases](https://github.com/yisier/nps/releases) 下载对应平台版本。服务端 `nps` 和客户端 `npc` 是独立的压缩包。
+国内推荐从 [CNB releases](https://cnb.cool/yisier1/nps/-/releases) 下载对应平台版本（同步发布至 [GitHub releases](https://github.com/yisier/nps/releases)）。服务端 `nps` 和客户端 `npc` 是独立的压缩包。
 
 ### 服务端
 

@@ -335,3 +335,23 @@ jobs:
             exit 1
           fi
           gh release edit "$tag" --notes-file release-notes.md
+
+  # ==================== 同步代码与 Release 到 CNB ====================
+  sync_cnb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: [build_assets, build_android, build_windows_gui, build_macos_gui, build_linux_gui]
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync code and release to CNB
+        shell: bash
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: yisier1/nps
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/sync-cnb.sh

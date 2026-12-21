@@ -135,6 +135,84 @@ RestartSec=120
 WantedBy=multi-user.target
 `
 
+const (
+	githubRepo        = "yisier/nps"
+	cnbRepo           = "yisier1/nps"
+	cnbLatestURL      = "https://cnb.cool/" + cnbRepo + "/-/releases/latest/download/latest.json"
+	githubLatestURL   = "https://api.github.com/repos/" + githubRepo + "/releases/latest"
+	cnbDownloadURL    = "https://cnb.cool/" + cnbRepo + "/-/releases/download/%s/%s"
+	githubDownloadURL = "https://github.com/" + githubRepo + "/releases/download/%s/%s"
+)
+
+type releaseAsset struct {
+	Name               string `json:"name"`
+	BrowserDownloadURL string `json:"browser_download_url"`
+}
+
+type release struct {
+	TagName string         `json:"tag_name"`
+	Assets  []releaseAsset `json:"assets"`
+	source  string
+}
+
+// assetURL 返回附件的下载地址，优先使用元数据中的 browser_download_url。
+func (r *release) assetURL(name string) string {
+	for _, a := range r.Assets {
+		if a.Name == name && a.BrowserDownloadURL != "" {
+			return a.BrowserDownloadURL
+		}
+	}
+	if r.source == "github" {
+		return fmt.Sprintf(githubDownloadURL, r.TagName, name)
+	}
+	return fmt.Sprintf(cnbDownloadURL, r.TagName, name)
+}
+
+func fetchRelease(url, source string, githubHeaders bool) (*release, error) {
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "nps-updater")
+	if githubHeaders {
+		req.Header.Set("Accept", "application/vnd.github+json")
+	}
+	resp, err := metadataClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("HTTP %d", resp.StatusCode)
+	}
+	b, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	rl := new(release)
+	if err := json.Unmarshal(b, rl); err != nil {
+		return nil, err
+	}
+	if rl.TagName == "" {
+		return nil, errors.New("无法解析最新版本号")
+	}
+	rl.source = source
+	return rl, nil
+}
+
+// fetchLatestRelease 优先从 CNB 获取最新版本信息，失败时回退到 GitHub。
+func fetchLatestRelease() (*release, error) {
+	rl, cnbErr := fetchRelease(cnbLatestURL, "cnb", false)
+	if cnbErr == nil {
+		return rl, nil
+	}
+	rl, ghErr := fetchRelease(githubLatestURL, "github", true)
+	if ghErr == nil {
+		return rl, nil
+	}
+	return nil, fmt.Errorf("从 CNB 获取版本信息失败: %v；从 GitHub 获取失败: %v", cnbErr, ghErr)
+}
+
 // UpdateNps 检查并替换服务端到最新版本。
 // 返回 updated=true 表示已用新版本替换当前二进制（调用方应重启服务使其生效）；
 // updated=false 且 err=nil 表示当前已是最新版本，未做任何改动。
@@ -161,24 +239,9 @@ func UpdateNps() (updated bool, err error) {
 }
 
 func fetchLatestVersion() (string, error) {
-	resp, err := metadataClient.Get("https://api.github.com/repos/yisier/nps/releases/latest")
+	rl, err := fetchLatestRelease()
 	if err != nil {
 		return "", err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("HTTP %d", resp.StatusCode)
-	}
-	b, err := ioutil.ReadAll(resp.Body)
-	if err != nil {
-		return "", err
-	}
-	rl := new(release)
-	if err := json.Unmarshal(b, rl); err != nil {
-		return "", err
-	}
-	if rl.TagName == "" {
-		return "", errors.New("无法解析最新版本号")
 	}
 	return rl.TagName, nil
 }
@@ -261,10 +324,6 @@ func UpdateNpcNew() bool {
 	return true
 }
 
-type release struct {
-	TagName string `json:"tag_name"`
-}
-
 func downloadLatest(bin string) (string, error) {
 	return downloadAndUnpack(bin, "")
 }
@@ -276,29 +335,14 @@ func downloadLatest2(bin string, path string) (string, error) {
 // downloadAndUnpack fetches the latest release package for the current OS/arch.
 // Releases ship as .tar.gz (see build.assets.sh / release.yml).
 func downloadAndUnpack(bin, unpackPath string) (string, error) {
-	data, err := metadataClient.Get("https://api.github.com/repos/yisier/nps/releases/latest")
+	rl, err := fetchLatestRelease()
 	if err != nil {
 		return "", err
-	}
-	defer data.Body.Close()
-	if data.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("获取版本信息失败: HTTP %d", data.StatusCode)
-	}
-	b, err := ioutil.ReadAll(data.Body)
-	if err != nil {
-		return "", err
-	}
-	rl := new(release)
-	if err := json.Unmarshal(b, rl); err != nil {
-		return "", err
-	}
-	if rl.TagName == "" {
-		return "", errors.New("无法解析最新版本号")
 	}
 	ver := rl.TagName
 	fmt.Println("the latest version is", ver)
 	filename := runtime.GOOS + "_" + runtime.GOARCH + "_" + bin + ".tar.gz"
-	downloadUrl := fmt.Sprintf("https://github.com/yisier/nps/releases/download/%s/%s", ver, filename)
+	downloadUrl := rl.assetURL(filename)
 	fmt.Println("download package from ", downloadUrl)
 	resp, err := http.Get(downloadUrl)
 	if err != nil {

@@ -21,8 +21,11 @@ import (
 
 const (
 	updateRepo     = "yisier/nps"
+	cnbRepo        = "yisier1/nps"
+	cnbLatestURL   = "https://cnb.cool/" + cnbRepo + "/-/releases/latest/download/latest.json"
 	updateAPIURL   = "https://api.github.com/repos/" + updateRepo + "/releases/latest"
 	updateDownBase = "https://github.com/" + updateRepo + "/releases/download"
+	cnbDownBase    = "https://cnb.cool/" + cnbRepo + "/-/releases/download"
 )
 
 // UpdateInfo 版本检查结果，供前端展示
@@ -66,15 +69,29 @@ func compareVersion(a, b string) int {
 	return 0
 }
 
-// fetchLatestRelease 拉取 GitHub 最新 release 信息
+// fetchLatestRelease 优先拉取 CNB 最新 release 元数据，失败时回退到 GitHub
 func fetchLatestRelease() (*ghRelease, error) {
+	rl, cnbErr := fetchReleaseFrom(cnbLatestURL, false)
+	if cnbErr == nil {
+		return rl, nil
+	}
+	rl, ghErr := fetchReleaseFrom(updateAPIURL, true)
+	if ghErr == nil {
+		return rl, nil
+	}
+	return nil, fmt.Errorf("从 CNB 获取版本信息失败: %v；从 GitHub 获取失败: %v", cnbErr, ghErr)
+}
+
+func fetchReleaseFrom(url string, githubHeaders bool) (*ghRelease, error) {
 	client := &http.Client{Timeout: 15 * time.Second}
-	req, err := http.NewRequest(http.MethodGet, updateAPIURL, nil)
+	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("User-Agent", "npc-gui-updater")
+	if githubHeaders {
+		req.Header.Set("Accept", "application/vnd.github+json")
+	}
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err
@@ -91,6 +108,13 @@ func fetchLatestRelease() (*ghRelease, error) {
 		return nil, errors.New("无法解析最新版本号")
 	}
 	return rl, nil
+}
+
+func (rl *ghRelease) assetURL(asset *ghAsset) string {
+	if asset.BrowserDownloadURL != "" {
+		return asset.BrowserDownloadURL
+	}
+	return fmt.Sprintf("%s/%s/%s", cnbDownBase, rl.TagName, asset.Name)
 }
 
 func findAsset(rl *ghRelease, name string) (*ghAsset, error) {
@@ -114,7 +138,7 @@ func (a *App) CheckForUpdate() (*UpdateInfo, error) {
 	assetName := guiAssetName()
 	downloadURL := ""
 	if asset, err := findAsset(rl, assetName); err == nil {
-		downloadURL = asset.BrowserDownloadURL
+		downloadURL = rl.assetURL(asset)
 	}
 
 	return &UpdateInfo{
@@ -145,7 +169,8 @@ func (a *App) DownloadAndInstallUpdate() error {
 		return err
 	}
 
-	slog.Info("开始下载更新包", "url", asset.BrowserDownloadURL)
+	downloadURL := rl.assetURL(asset)
+	slog.Info("开始下载更新包", "url", downloadURL)
 
 	exePath, err := getExecutablePath()
 	if err != nil {
@@ -159,7 +184,7 @@ func (a *App) DownloadAndInstallUpdate() error {
 	}
 
 	zipPath := filepath.Join(tempDir, assetName)
-	if err := downloadFile(asset.BrowserDownloadURL, zipPath); err != nil {
+	if err := downloadFile(downloadURL, zipPath); err != nil {
 		return err
 	}
 
