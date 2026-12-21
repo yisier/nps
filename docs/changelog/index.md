@@ -1,4 +1,15 @@
 ﻿# 更新日志
+- 2026-12-21  v0.26.42
+  - 新增：
+    - Web 管理端重构为 Vue 3 + shadcn-vue，全新响应式界面，支持中英文切换
+    - 域名隧道支持 PROXY Protocol，SNI 透传场景可获取真实客户端 IP [#271](https://github.com/yisier/nps/issues/271)
+    - 发布同步至 CNB，客户端与服务端更新检查优先使用 CNB 镜像
+  - 修复：
+    - 修复 SOCKS5 UDP 缓冲池泄漏、畸形报文崩溃及 PROXY Protocol 在 IPv6/跨地址族下的发送异常
+    - 修复客户端启用/禁用状态重启后未持久化的问题 [#372](https://github.com/yisier/nps/pull/372)
+  - 优化：
+    - 移除 Bootstrap/jQuery 等旧前端依赖，大幅精简静态资源
+
 - 2026-11-19  v0.26.41
   - 优化：
     - GUI 客户端由 Wails 改为 MyGo
