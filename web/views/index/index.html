@@ -1,770 +1,154 @@
-<div class="wrapper wrapper-content">
-    <div class="row">
-        <div class="col-lg-3">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-connectionport"></h5>
-                </div>
-                <div class="ibox-content">
-                    <h1 class="no-margins">{{.p1}}</h1>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-totalclients"></h5>
-                </div>
-                <div class="ibox-content">
-                    <h1 class="no-margins">{{.data.clientCount}}</h1>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                {{/*<span class="label label-primary pull-right">今日</span>*/}}
-                    <h5 langtag="word-onlineclients"></h5>
-                </div>
-                <div class="ibox-content">
-                    <h1 class="no-margins">{{.data.clientOnlineCount}}</h1>
-                {{/*<div class="stat-percent font-bold text-navy">44% <i class="fa fa-level-up"></i></div>*/}}
-                {{/*<small>新访客</small>*/}}
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-tcpconnections"></h5>
-                </div>
-                <div class="ibox-content">
-                    <h1 class="no-margins">{{.data.tcpCount}}</h1>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="stats">
+  <div class="stat"><div class="k">在线客户端</div><div class="v">{{.data.clientOnlineCount}}<small>/ {{.data.clientCount}}</small></div></div>
+  <div class="stat"><div class="k">当前连接数</div><div class="v">{{.data.tcpCount}}</div></div>
+  <div class="stat"><div class="k">域名数量</div><div class="v">{{.data.hostCount}}</div></div>
+  <div class="stat"><div class="k">总上行流量</div><div class="v" id="inflow">—</div></div>
+  <div class="stat"><div class="k">总下行流量</div><div class="v" id="outflow">—</div></div>
+  <div class="stat"><div class="k">服务版本</div><div class="v" style="font-size:16px">{{.data.version}}</div></div>
+</div>
 
-
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-configurationinformation"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content no-padding">
-                    <ul class="list-group">
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-bridgingmode"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.bridgeType}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-httpport"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.httpProxyPort}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-httpsport"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.httpsProxyPort}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-iprestriction"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong langtag="word-{{.data.ipLimit}}"></strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-trafficdatapersistence"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.flowStoreInterval}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-loglevel"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.logLevel}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-p2pport"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.p2pPort}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-serveriP"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.serverIp}}</strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-serverversion"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong>{{.data.version}}</strong>
-                                    <span id="update_check_result" style="display:none;">
-                                        <a id="update_available" class="label label-warning" style="display:none;margin-left:6px;" href="https://github.com/yisier/nps/releases/latest" target="_blank" rel="noopener noreferrer">
-                                            <span langtag="word-newversionavailable"></span> <span id="update_latest_version"></span>
-                                        </a>
-                                        <span id="update_latest" class="label label-success" style="display:none;margin-left:6px;" langtag="word-alreadylatest"></span>
-                                        <span id="update_failed" class="label label-default" style="display:none;margin-left:6px;" langtag="word-updatecheckfailed"></span>
-                                    </span>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-systeminformation"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content no-padding">
-                    <ul class="list-group">
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-cpu"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_cpu"></strong>
-                                </div>
-                            </div>
-                            <div class="progress progress-small">
-                                <div id="overview_cpu_bar" class="progress-bar"></div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-memory"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_memory"></strong>
-                                </div>
-                            </div>
-                            <div class="progress progress-small">
-                                <div id="overview_memory_bar" class="progress-bar"></div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-load"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_load"></strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-tcpconnections_established"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_tcp"></strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-udpconnections_established"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_udp"></strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-outbandwidth"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_send"></strong>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item ">
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <strong langtag="word-inbandwidth"></strong>
-                                </div>
-                                <div class="col-sm-6 text-right">
-                                    <strong id="overview_recv"></strong>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<div class="card">
+  <div class="cardhead"><h2>服务信息</h2></div>
+  <div class="pad">
+    <div class="kv">
+      <div class="k">桥接方式</div><div>{{.data.bridgeType}}</div>
+      <div class="k">HTTP 代理端口</div><div>{{.data.httpProxyPort}}</div>
+      <div class="k">HTTPS 代理端口</div><div>{{.data.httpsProxyPort}}</div>
+      <div class="k">CPU 使用率</div><div>{{.data.cpu}}%</div>
+      <div class="k">内存使用率</div><div>{{.data.virtual_mem}}%</div>
+      <div class="k">系统负载</div><div class="mono" id="loadv">{{.data.load}}</div>
     </div>
+  </div>
+</div>
 
-{{if eq true .system_info_display}}
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-load"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="load" style="height: 300px"></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-cpu"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="cpu" style="height: 300px"></div>
-                </div>
-            </div>
-        </div>
+{{if .data.sys1}}
+<div class="card">
+  <div class="cardhead"><h2>系统监控</h2></div>
+  <div class="pad">
+    <div class="chartgrid">
+      <div class="chartbox"><div class="chart-title">负载</div><div class="chart" id="chartLoad"></div></div>
+      <div class="chartbox"><div class="chart-title">处理器</div><div class="chart" id="chartCpu"></div></div>
+      <div class="chartbox"><div class="chart-title">内存</div><div class="chart" id="chartMem"></div></div>
+      <div class="chartbox"><div class="chart-title">连接数（已建立）</div><div class="chart" id="chartConn"></div></div>
+      <div class="chartbox" style="grid-column:1/-1"><div class="chart-title">带宽</div><div class="chart" id="chartBw"></div></div>
     </div>
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-memory"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="memory" style="height: 300px"></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-connections_established"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="connections" style="height: 300px"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-bandwidth"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="bandwidth" style="height: 300px"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+  </div>
+</div>
 {{end}}
 
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-trafficstatistics"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="flow" style="height: 400px;"></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="ibox float-e-margins">
-                <div class="ibox-title">
-                    <h5 langtag="word-type"></h5>
-                    <div class="ibox-tools">
-                        <a class="collapse-link">
-                            <i class="fa fa-chevron-up"></i>
-                        </a>
-                        <a class="close-link">
-                            <i class="fa fa-times"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="ibox-content">
-                    <div id="counts" style="height:400px;"></div>
-                </div>
-            </div>
-        </div>
-
-
+<div class="card">
+  <div class="cardhead"><h2>流量与类型</h2></div>
+  <div class="pad">
+    <div class="chartgrid">
+      <div class="chartbox"><div class="chart-title">流量统计</div><div class="chart pie" id="chartFlow"></div></div>
+      <div class="chartbox"><div class="chart-title">类型分布</div><div class="chart pie" id="chartCounts"></div></div>
     </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead"><h2>快捷入口</h2></div>
+  <div class="pad tools">
+    <a class="btn" href="{{.web_base_url}}/client/list">客户端管理</a>
+    <a class="btn ghost" href="{{.web_base_url}}/index/hostlist">域名管理</a>
+    <a class="btn ghost" href="{{.web_base_url}}/index/tcp">TCP 隧道</a>
+    <a class="btn ghost" href="{{.web_base_url}}/index/udp">UDP 隧道</a>
+  </div>
 </div>
 
 <script>
-    $("#overview_cpu").text("{{.data.cpu}}%")
-    $("#overview_cpu_bar").width("{{.data.cpu}}%")
-    $("#overview_memory").text("{{.data.virtual_mem}}%")
-    $("#overview_memory_bar").width("{{.data.virtual_mem}}%")
-    $.each( JSON.parse({{.data.load}}), function(i, value) { $("#overview_load").append('&emsp;' + value) });
-    $("#overview_tcp").text("{{.data.tcp}}")
-    $("#overview_udp").text("{{.data.udp}}")
-    $("#overview_send").text(changeunit({{.data.io_send}}) + "/s")
-    $("#overview_recv").text(changeunit({{.data.io_recv}}) + "/s")
-
-	chartdatas['load'] = {
-		tooltip: {
-			trigger: 'axis',
-			formatter: function (params) {
-				var str = params[0].axisValue + '<br/>';
-				for (i in params){
-					str += '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:' + params[i].color + ';"></span>' + params[i].seriesName +': '+ params[i].data +'</br>';
-					}
-				return str;
-			}
-		},
-		grid: {
-			left: '3%',
-			right: '3%',
-			top: '5%',
-			bottom: '3%',
-			containLabel: true
-		},
-		xAxis: {
-			type: 'category',
-			boundaryGap: false,
-			data: ['{{.data.sys1.time}}', '{{.data.sys2.time}}', '{{.data.sys3.time}}', '{{.data.sys4.time}}', '{{.data.sys5.time}}', '{{.data.sys6.time}}', '{{.data.sys7.time}}', '{{.data.sys8.time}}', '{{.data.sys9.time}}', '{{.data.sys10.time}}']
-		},
-		yAxis: {
-			type: 'value'
-		},
-		series: [
-			{
-				name: '',
-				type: 'line',
-				stack: 'load1',
-				smooth: true,
-				data: [{{.data.sys1.load1}}, {{.data.sys2.load1}}, {{.data.sys3.load1}}, {{.data.sys4.load1}}, {{.data.sys5.load1}}, {{.data.sys6.load1}}, {{.data.sys7.load1}}, {{.data.sys8.load1}}, {{.data.sys9.load1}}, {{.data.sys10.load1}}]
-			},
-			{
-				name: '',
-				type: 'line',
-				stack: 'load5',
-				smooth: true,
-				data: [{{.data.sys1.load5}}, {{.data.sys2.load5}}, {{.data.sys3.load5}}, {{.data.sys4.load5}}, {{.data.sys5.load5}}, {{.data.sys6.load5}}, {{.data.sys7.load5}}, {{.data.sys8.load5}}, {{.data.sys9.load5}}, {{.data.sys10.load5}}]
-			},
-			{
-				name: '',
-				type: 'line',
-				stack: 'load15',
-				smooth: true,
-				data: [{{.data.sys1.load15}}, {{.data.sys2.load15}}, {{.data.sys3.load15}}, {{.data.sys4.load15}}, {{.data.sys5.load15}}, {{.data.sys6.load15}}, {{.data.sys7.load15}}, {{.data.sys8.load15}}, {{.data.sys9.load15}}, {{.data.sys10.load15}}]
-			}
-		]
-	};
-
-	chartdatas['cpu'] = {
-		tooltip: {
-			trigger: 'axis',
-			formatter: function (params) {
-				var str = params[0].axisValue + '<br/>';
-				for (i in params){
-					str += '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:' + params[i].color + ';"></span>' + params[i].seriesName +': '+ params[i].data +'%</br>';
-				}
-				return str;
-			}
-		},
-		grid: {
-			left: '3%',
-			right: '3%',
-			top: '5%',
-			bottom: '3%',
-			containLabel: true
-		},
-		xAxis: {
-			type: 'category',
-			boundaryGap: false,
-			data: ['{{.data.sys1.time}}', '{{.data.sys2.time}}', '{{.data.sys3.time}}', '{{.data.sys4.time}}', '{{.data.sys5.time}}', '{{.data.sys6.time}}', '{{.data.sys7.time}}', '{{.data.sys8.time}}', '{{.data.sys9.time}}', '{{.data.sys10.time}}']
-		},
-		yAxis: {
-			type: 'value',
-			axisLabel: {
-				show: true,
-				interval: 'auto',
-				formatter: '{value} %'
-			}
-		},
-		series: [
-			{
-				name: '',
-				type: 'line',
-				stack: 'cpu',
-				smooth: true,
-				data: [{{.data.sys1.cpu}}, {{.data.sys2.cpu}}, {{.data.sys3.cpu}}, {{.data.sys4.cpu}}, {{.data.sys5.cpu}}, {{.data.sys6.cpu}}, {{.data.sys7.cpu}}, {{.data.sys8.cpu}}, {{.data.sys9.cpu}}, {{.data.sys10.cpu}}]
-			}
-		]
-	};
-
-	chartdatas['memory'] = {
-		tooltip: {
-			trigger: 'axis',
-			formatter: function (params) {
-				var str = params[0].axisValue + '<br/>';
-				for (i in params){
-					str += '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:' + params[i].color + ';"></span>' + params[i].seriesName +': '+ params[i].data +'MB</br>';
-				}
-				return str;
-			}
-		},
-		grid: {
-			left: '3%',
-			right: '3%',
-			top: '5%',
-			bottom: '3%',
-			containLabel: true
-		},
-		xAxis: {
-			type: 'category',
-			boundaryGap: false,
-			data: ['{{.data.sys1.time}}', '{{.data.sys2.time}}', '{{.data.sys3.time}}', '{{.data.sys4.time}}', '{{.data.sys5.time}}', '{{.data.sys6.time}}', '{{.data.sys7.time}}', '{{.data.sys8.time}}', '{{.data.sys9.time}}', '{{.data.sys10.time}}']
-			},
-		yAxis: {
-			type: 'value',
-			axisLabel: {
-				show: true,
-				interval: 'auto',
-				formatter: '{value} MB'
-			}
-		},
-		series: [
-			{
-				name: '',
-				type: 'line',
-				stack: 'virtual_mem',
-				smooth: true,
-				data: [{{.data.sys1.virtual_mem}}, {{.data.sys2.virtual_mem}}, {{.data.sys3.virtual_mem}}, {{.data.sys4.virtual_mem}}, {{.data.sys5.virtual_mem}}, {{.data.sys6.virtual_mem}}, {{.data.sys7.virtual_mem}}, {{.data.sys8.virtual_mem}}, {{.data.sys9.virtual_mem}}, {{.data.sys10.virtual_mem}}]
-			},
-			{
-				name: '',
-				type: 'line',
-				stack: 'swap_mem',
-				smooth: true,
-				data: [{{.data.sys1.swap_mem}}, {{.data.sys2.swap_mem}}, {{.data.sys3.swap_mem}}, {{.data.sys4.swap_mem}}, {{.data.sys5.swap_mem}}, {{.data.sys6.swap_mem}}, {{.data.sys7.swap_mem}}, {{.data.sys8.swap_mem}}, {{.data.sys9.swap_mem}}, {{.data.sys10.swap_mem}}]
-			}
-		]
-	};
-
-	chartdatas['connections'] = {
-		tooltip: {
-			trigger: 'axis'
-		},
-		grid: {
-			left: '3%',
-			right: '3%',
-			top: '5%',
-			bottom: '3%',
-			containLabel: true
-		},
-		xAxis: {
-			type: 'category',
-			boundaryGap: false,
-			data: ['{{.data.sys1.time}}', '{{.data.sys2.time}}', '{{.data.sys3.time}}', '{{.data.sys4.time}}', '{{.data.sys5.time}}', '{{.data.sys6.time}}', '{{.data.sys7.time}}', '{{.data.sys8.time}}', '{{.data.sys9.time}}', '{{.data.sys10.time}}']
-		},
-		yAxis: {
-			type: 'value'
-		},
-		series: [
-			{
-				name: '',
-				type: 'line',
-				stack: 'tcp',
-				smooth: true,
-				data: [{{.data.sys1.tcp}}, {{.data.sys2.tcp}}, {{.data.sys3.tcp}}, {{.data.sys4.tcp}}, {{.data.sys5.tcp}}, {{.data.sys6.tcp}}, {{.data.sys7.tcp}}, {{.data.sys8.tcp}}, {{.data.sys9.tcp}}, {{.data.sys10.tcp}}]
-			},
-			{
-				name: '',
-				type: 'line',
-				stack: 'udp',
-				smooth: true,
-				data: [{{.data.sys1.udp}}, {{.data.sys2.udp}}, {{.data.sys3.udp}}, {{.data.sys4.udp}}, {{.data.sys5.udp}}, {{.data.sys6.udp}}, {{.data.sys7.udp}}, {{.data.sys8.udp}}, {{.data.sys9.udp}}, {{.data.sys10.udp}}]
-			}
-		]
-	};
-
-	chartdatas['bandwidth'] = {
-		tooltip: {
-			trigger: 'axis',
-			formatter: function (params) {
-				var str = params[0].axisValue + '<br/>';
-				for (i in params){
-					str += '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:10px;height:10px;background-color:' + params[i].color + ';"></span>' + params[i].seriesName +': '+ changeunit(params[i].data) +'/s</br>';
-				}
-				return str;
-			}
-		},
-		grid: {
-		left: '3%',
-		right: '3%',
-		top: '5%',
-		bottom: '3%',
-		containLabel: true
-		},
-		xAxis: {
-			type: 'category',
-			boundaryGap: false,
-			data: ['{{.data.sys1.time}}', '{{.data.sys2.time}}', '{{.data.sys3.time}}', '{{.data.sys4.time}}', '{{.data.sys5.time}}', '{{.data.sys6.time}}', '{{.data.sys7.time}}', '{{.data.sys8.time}}', '{{.data.sys9.time}}', '{{.data.sys10.time}}']
-		},
-		yAxis: {
-			type: 'value',
-			axisLabel: {
-				show: true,
-				interval: 'auto',
-				formatter: function (params){
-					return changeunit (params);
-				}
-			}
-		},
-		series: [
-			{
-				name: '',
-				type: 'line',
-				stack: 'in',
-				smooth: true,
-				data: [{{.data.sys1.io_recv}}, {{.data.sys2.io_recv}}, {{.data.sys3.io_recv}}, {{.data.sys4.io_recv}}, {{.data.sys5.io_recv}}, {{.data.sys6.io_recv}}, {{.data.sys7.io_recv}}, {{.data.sys8.io_recv}}, {{.data.sys9.io_recv}}, {{.data.sys10.io_recv}}]
-			},
-			{
-				name: '',
-				type: 'line',
-				stack: 'out',
-				smooth: true,
-				data: [{{.data.sys1.io_send}}, {{.data.sys2.io_send}}, {{.data.sys3.io_send}}, {{.data.sys4.io_send}}, {{.data.sys5.io_send}}, {{.data.sys6.io_send}}, {{.data.sys7.io_send}}, {{.data.sys8.io_send}}, {{.data.sys9.io_send}}, {{.data.sys10.io_send}}]
-			}
-		]
-	};
-
-	chartdatas['flow'] = {
-		tooltip: {
-			trigger: 'item',
-			formatter: function (p) {
-				return p.seriesName + '<br>' + p.name + ':' + changeunit(p.data.value);
-			}
-		},
-		legend: {
-			orient: 'vertical',
-			left: 'left',
-			data: ['', '']
-		},
-		series: [
-			{
-				name: '',
-				type: 'pie',
-				radius: '55%',
-				center: ['50%', '60%'],
-				data: [
-					{
-						name: '',
-						value:{{.data.inletFlowCount}}
-					},
-					{
-						name: '',
-						value:{{.data.exportFlowCount}}
-					}
-				],
-				itemStyle: {
-					emphasis: {
-						shadowBlur: 10,
-						shadowOffsetX: 0,
-						shadowColor: 'rgba(0, 0, 0, 0.5)'
-					}
-				}
-			}
-		]
-	};
-
-	chartdatas['counts'] = {
-		tooltip: {
-			trigger: 'item',
-			formatter: '{a} <br/>{b} : {c} ({d}%)'
-		},
-		legend: {
-			orient: 'vertical',
-			left: 'left',
-			data: ['', '', '', '', '', '', '']
-		},
-		series: [
-			{
-				name: '',
-				type: 'pie',
-				radius: '55%',
-				center: ['50%', '60%'],
-				data: [
-					{
-						name: '',
-						value:{{.data.hostCount}}
-					},
-					{
-						name: '',
-						value:{{.data.tcpC}}
-					},
-					{
-						name: '',
-						value:{{.data.udpCount}}
-					},
-					{
-						name: '',
-						value:{{.data.httpProxyCount}}
-					},
-					{
-						name: '',
-						value:{{.data.socks5Count}}
-					},
-					{
-						name: '',
-						value:{{.data.secretCount}}
-					},
-					{
-						name: '',
-						value:{{.data.p2pCount}}
-					}
-				],
-				itemStyle: {
-					emphasis: {
-						shadowBlur: 10,
-						shadowOffsetX: 0,
-						shadowColor: 'rgba(0, 0, 0, 0.5)'
-					}
-				}
-			}
-		]
-	};
-
-    window.addEventListener('resize', () => {
-        for(var key in charts){
-            charts[key].resize();
-        }
+function niceMax(v){ if(!(v>0)) return 1; var p=Math.pow(10,Math.floor(Math.log10(v))); var n=v/p; var f=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10; return f*p; }
+function lineChart(id,cfg){
+  var el=document.getElementById(id); if(!el) return;
+  var W=640,H=cfg.height||220,ml=46,mr=14,mt=14,mb=26,times=cfg.times,series=cfg.series;
+  var all=[]; series.forEach(function(s){s.data.forEach(function(v){if(isFinite(v))all.push(v);});});
+  if(!all.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+  var maxV=Math.max.apply(null,all);
+  var yMax=cfg.max!=null?cfg.max:niceMax(maxV<=0?1:maxV*1.15), yMin=cfg.min!=null?cfg.min:0;
+  if(yMax<=yMin) yMax=yMin+1;
+  var iw=W-ml-mr, ih=H-mt-mb;
+  function X(i){return ml+(times.length<=1?iw/2:i*iw/(times.length-1));}
+  function Y(v){return mt+ih-(v-yMin)/(yMax-yMin)*ih;}
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">';
+  for(var g=0;g<=4;g++){var val=yMin+(yMax-yMin)*g/4,y=Y(val);
+    svg+='<line x1="'+ml+'" y1="'+y+'" x2="'+(W-mr)+'" y2="'+y+'" stroke="#eef2f7" stroke-width="1"/>';
+    svg+='<text x="'+(ml-6)+'" y="'+(y+3)+'" font-size="10" fill="#94a3b8" text-anchor="end">'+cfg.fmt(val)+'</text>';
+  }
+  for(var i=0;i<times.length;i++){ if(i%2!==0&&i!==times.length-1)continue;
+    svg+='<text x="'+X(i)+'" y="'+(H-8)+'" font-size="9" fill="#94a3b8" text-anchor="middle">'+times[i]+'</text>';
+  }
+  series.forEach(function(s){
+    var d=s.data.map(function(v,i){return X(i)+','+Y(v);}).join(' ');
+    svg+='<polyline fill="none" stroke="'+s.color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+d+'"/>';
+    s.data.forEach(function(v,i){ svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="2.4" fill="#fff" stroke="'+s.color+'" stroke-width="2"><title>'+times[i]+'  '+s.name+': '+cfg.fmt(v)+'</title></circle>'; });
+  });
+  svg+='</svg>';
+  var legend='<div class="legend">'+series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+s.name+'</span>';}).join('')+'</div>';
+  el.innerHTML=legend+svg;
+}
+function pieChart(id,items){
+  var el=document.getElementById(id); if(!el) return;
+  var total=items.reduce(function(a,b){return a+b.value;},0);
+  if(total<=0){ el.innerHTML='<div class="empty">暂无数据</div>'; return; }
+  var S=160,cx=80,cy=80,r=62,ir=38,ang=-Math.PI/2;
+  var svg='<svg class="piesvg" viewBox="0 0 '+S+' '+S+'">';
+  var act=items.filter(function(it){return it.value>0;});
+  if(act.length===1){
+    var rr=(r+ir)/2, w=r-ir;
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+act[0].color+'" stroke-width="'+w+'"><title>'+act[0].name+': '+act[0].label+'</title></circle>';
+  }else{
+    act.forEach(function(it){
+      var a2=ang+it.value/total*Math.PI*2,large=(a2-ang)>Math.PI?1:0;
+      var x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+      var ix1=cx+ir*Math.cos(ang),iy1=cy+ir*Math.sin(ang),ix2=cx+ir*Math.cos(a2),iy2=cy+ir*Math.sin(a2);
+      svg+='<path d="M'+x1+','+y1+' A'+r+','+r+' 0 '+large+' 1 '+x2+','+y2+' L'+ix2+','+iy2+' A'+ir+','+ir+' 0 '+large+' 0 '+ix1+','+iy1+' Z" fill="'+it.color+'"><title>'+it.name+': '+it.label+'</title></path>';
+      ang=a2;
     });
-
-    // 异步检查服务端是否有新版本，避免阻塞首页渲染
-    $.ajax({
-        url: "{{.web_base_url}}/index/checkupdate",
-        type: "GET",
-        dataType: "json",
-        success: function (res) {
-            $("#update_check_result").show();
-            if (res.status == 1 && res.has_update) {
-                $("#update_latest_version").text(res.latest_version);
-                $("#update_available").show();
-            } else if (res.status == 1) {
-                $("#update_latest").show();
-            } else {
-                $("#update_failed").attr("title", res.msg || "").show();
-            }
-        },
-        error: function () {
-            $("#update_check_result").show();
-            $("#update_failed").show();
-        }
-    });
+  }
+  svg+='</svg>';
+  var legend='<div class="pielegend">'+items.map(function(it){return '<div class="pi"><i style="background:'+it.color+'"></i><span class="pn">'+it.name+'</span><span class="pv">'+it.label+'</span></div>';}).join('')+'</div>';
+  el.innerHTML='<div class="piebox">'+svg+legend+'</div>';
+}
+(function(){
+  function setBytes(id,val){ var el=document.getElementById(id); if(el) el.textContent=fmtBytes(val); }
+  setBytes('inflow', {{or .data.inletFlowCount 0}});
+  setBytes('outflow', {{or .data.exportFlowCount 0}});
+  var lv=document.getElementById('loadv');
+  if(lv){ var raw=(lv.textContent||'').trim(),s='';
+    try{ var o=JSON.parse(raw); if(o&&o.load1!==undefined) s='1 分钟 '+o.load1+' · 5 分钟 '+o.load5+' · 15 分钟 '+o.load15; }catch(e){}
+    if(!s){ var a=raw.split(/\s+/).filter(Boolean); s=a.length>=3?('1 分钟 '+a[0]+' · 5 分钟 '+a[1]+' · 15 分钟 '+a[2]):raw; }
+    lv.textContent=s;
+  }
+  {{if .data.sys1}}
+  var times=["{{.data.sys1.time}}","{{.data.sys2.time}}","{{.data.sys3.time}}","{{.data.sys4.time}}","{{.data.sys5.time}}","{{.data.sys6.time}}","{{.data.sys7.time}}","{{.data.sys8.time}}","{{.data.sys9.time}}","{{.data.sys10.time}}"];
+  lineChart('chartLoad',{times:times,fmt:function(v){return (+v).toFixed(2);},series:[
+    {name:'平均负载 1',color:'#ee6666',data:[{{or .data.sys1.load1 0}},{{or .data.sys2.load1 0}},{{or .data.sys3.load1 0}},{{or .data.sys4.load1 0}},{{or .data.sys5.load1 0}},{{or .data.sys6.load1 0}},{{or .data.sys7.load1 0}},{{or .data.sys8.load1 0}},{{or .data.sys9.load1 0}},{{or .data.sys10.load1 0}}]},
+    {name:'平均负载 5',color:'#5470c6',data:[{{or .data.sys1.load5 0}},{{or .data.sys2.load5 0}},{{or .data.sys3.load5 0}},{{or .data.sys4.load5 0}},{{or .data.sys5.load5 0}},{{or .data.sys6.load5 0}},{{or .data.sys7.load5 0}},{{or .data.sys8.load5 0}},{{or .data.sys9.load5 0}},{{or .data.sys10.load5 0}}]},
+    {name:'平均负载 15',color:'#73c0de',data:[{{or .data.sys1.load15 0}},{{or .data.sys2.load15 0}},{{or .data.sys3.load15 0}},{{or .data.sys4.load15 0}},{{or .data.sys5.load15 0}},{{or .data.sys6.load15 0}},{{or .data.sys7.load15 0}},{{or .data.sys8.load15 0}},{{or .data.sys9.load15 0}},{{or .data.sys10.load15 0}}]}]});
+  lineChart('chartCpu',{times:times,fmt:function(v){return (+v).toFixed(0)+'%';},series:[
+    {name:'处理器',color:'#ee6666',data:[{{or .data.sys1.cpu 0}},{{or .data.sys2.cpu 0}},{{or .data.sys3.cpu 0}},{{or .data.sys4.cpu 0}},{{or .data.sys5.cpu 0}},{{or .data.sys6.cpu 0}},{{or .data.sys7.cpu 0}},{{or .data.sys8.cpu 0}},{{or .data.sys9.cpu 0}},{{or .data.sys10.cpu 0}}]}]});
+  lineChart('chartMem',{times:times,fmt:function(v){return (+v).toFixed(0)+'%';},series:[
+    {name:'虚拟内存',color:'#5470c6',data:[{{or .data.sys1.virtual_mem 0}},{{or .data.sys2.virtual_mem 0}},{{or .data.sys3.virtual_mem 0}},{{or .data.sys4.virtual_mem 0}},{{or .data.sys5.virtual_mem 0}},{{or .data.sys6.virtual_mem 0}},{{or .data.sys7.virtual_mem 0}},{{or .data.sys8.virtual_mem 0}},{{or .data.sys9.virtual_mem 0}},{{or .data.sys10.virtual_mem 0}}]},
+    {name:'交换分区',color:'#ee6666',data:[{{or .data.sys1.swap_mem 0}},{{or .data.sys2.swap_mem 0}},{{or .data.sys3.swap_mem 0}},{{or .data.sys4.swap_mem 0}},{{or .data.sys5.swap_mem 0}},{{or .data.sys6.swap_mem 0}},{{or .data.sys7.swap_mem 0}},{{or .data.sys8.swap_mem 0}},{{or .data.sys9.swap_mem 0}},{{or .data.sys10.swap_mem 0}}]}]});
+  lineChart('chartConn',{times:times,fmt:function(v){return (+v).toFixed(0);},series:[
+    {name:'TCP',color:'#5470c6',data:[{{or .data.sys1.tcp 0}},{{or .data.sys2.tcp 0}},{{or .data.sys3.tcp 0}},{{or .data.sys4.tcp 0}},{{or .data.sys5.tcp 0}},{{or .data.sys6.tcp 0}},{{or .data.sys7.tcp 0}},{{or .data.sys8.tcp 0}},{{or .data.sys9.tcp 0}},{{or .data.sys10.tcp 0}}]},
+    {name:'UDP',color:'#73c0de',data:[{{or .data.sys1.udp 0}},{{or .data.sys2.udp 0}},{{or .data.sys3.udp 0}},{{or .data.sys4.udp 0}},{{or .data.sys5.udp 0}},{{or .data.sys6.udp 0}},{{or .data.sys7.udp 0}},{{or .data.sys8.udp 0}},{{or .data.sys9.udp 0}},{{or .data.sys10.udp 0}}]}]});
+  lineChart('chartBw',{times:times,fmt:function(v){return fmtBytes(v);},series:[
+    {name:'流入',color:'#5470c6',data:[{{or .data.sys1.io_recv 0}},{{or .data.sys2.io_recv 0}},{{or .data.sys3.io_recv 0}},{{or .data.sys4.io_recv 0}},{{or .data.sys5.io_recv 0}},{{or .data.sys6.io_recv 0}},{{or .data.sys7.io_recv 0}},{{or .data.sys8.io_recv 0}},{{or .data.sys9.io_recv 0}},{{or .data.sys10.io_recv 0}}]},
+    {name:'流出',color:'#91cc75',data:[{{or .data.sys1.io_send 0}},{{or .data.sys2.io_send 0}},{{or .data.sys3.io_send 0}},{{or .data.sys4.io_send 0}},{{or .data.sys5.io_send 0}},{{or .data.sys6.io_send 0}},{{or .data.sys7.io_send 0}},{{or .data.sys8.io_send 0}},{{or .data.sys9.io_send 0}},{{or .data.sys10.io_send 0}}]}]});
+  {{end}}
+  var inflow={{or .data.inletFlowCount 0}}, outflow={{or .data.exportFlowCount 0}};
+  pieChart('chartFlow',[
+    {name:'上行',value:inflow,label:fmtBytes(inflow),color:'#5470c6'},
+    {name:'下行',value:outflow,label:fmtBytes(outflow),color:'#91cc75'}]);
+  var hs={{or .data.hostCount 0}},tc={{or .data.tcpC 0}},ud={{or .data.udpCount 0}},hp={{or .data.httpProxyCount 0}},sk={{or .data.socks5Count 0}},se={{or .data.secretCount 0}},pp={{or .data.p2pCount 0}};
+  pieChart('chartCounts',[
+    {name:'域名',value:hs,label:hs,color:'#5470c6'},
+    {name:'TCP',value:tc,label:tc,color:'#91cc75'},
+    {name:'UDP',value:ud,label:ud,color:'#fac858'},
+    {name:'HTTP代理',value:hp,label:hp,color:'#ee6666'},
+    {name:'SOCKS5',value:sk,label:sk,color:'#73c0de'},
+    {name:'密钥',value:se,label:se,color:'#3ba272'},
+    {name:'P2P',value:pp,label:pp,color:'#9a60b4'}]);
+})();
 </script>
