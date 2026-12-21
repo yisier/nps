@@ -290,50 +290,61 @@ func (s *TRPClient) handleChan(src net.Conn) {
 	} else {
 		s.logTrace("new %s connection with the goal of %s, remote address:%s", lk.ConnType, lk.Host, lk.RemoteAddr)
 
-		if lk.ProtoVersion == "V1" || lk.ProtoVersion == "V2" {
-			var addr = targetConn.RemoteAddr()
-			if lk.RemoteAddr != "" {
-				// RemoteAddr 形如 1.2.3.4:80 或 [::1]:80，交给标准库解析
-				if a, e := net.ResolveTCPAddr("tcp", lk.RemoteAddr); e == nil {
-					addr = a
-				}
-			}
-
-			version := byte(1)
-			if lk.ProtoVersion == "V2" {
-				version = 2
-			}
-
-			// 任一端是 v6 就用 TCPv6：v2 允许把 v4 端编码成 v4-mapped
-			srcTCP, srcOK := addr.(*net.TCPAddr)
-			dstTCP, dstOK := targetConn.RemoteAddr().(*net.TCPAddr)
-			transportProtocol := proxyproto.TCPv4
-			if (srcOK && srcTCP.IP.To4() == nil) || (dstOK && dstTCP.IP.To4() == nil) {
-				transportProtocol = proxyproto.TCPv6
-			}
-
-			// V1 要求源和目的同一地址族；跨族无法表达，自动升 V2
-			if version == 1 && srcOK && dstOK && (srcTCP.IP.To4() == nil) != (dstTCP.IP.To4() == nil) {
-				version = 2
+		if header, upgraded := buildProxyProtocolHeader(lk.ProtoVersion, lk.RemoteAddr, targetConn.RemoteAddr()); header != nil {
+			if upgraded {
 				s.logWarn("proxy protocol v1 cannot carry mixed address families, auto upgrade to v2")
 			}
-
-			header := &proxyproto.Header{
-				Command:           proxyproto.PROXY,
-				SourceAddr:        addr,
-				DestinationAddr:   targetConn.RemoteAddr(),
-				Version:           version,
-				TransportProtocol: transportProtocol,
-			}
-
-			_, err2 := header.WriteTo(targetConn)
-			if err2 != nil {
-				s.logError(err2.Error())
+			if _, err := header.WriteTo(targetConn); err != nil {
+				s.logError(err.Error())
 			}
 		}
 
 		conn.CopyWaitGroup(src, targetConn, lk.Crypt, lk.Compress, nil, nil, false, nil, nil, nil)
 	}
+}
+
+// buildProxyProtocolHeader 根据服务端看到的客户端地址和目标地址构造 PROXY protocol 头。
+// protoVersion 不是 V1/V2 时返回 nil。V1 无法表达跨地址族，会自动升级为 V2，
+// 此时 upgraded 返回 true。
+func buildProxyProtocolHeader(protoVersion, remoteAddr string, dstAddr net.Addr) (header *proxyproto.Header, upgraded bool) {
+	if protoVersion != "V1" && protoVersion != "V2" {
+		return nil, false
+	}
+
+	addr := dstAddr
+	if remoteAddr != "" {
+		// RemoteAddr 形如 1.2.3.4:80 或 [::1]:80，交给标准库解析
+		if a, err := net.ResolveTCPAddr("tcp", remoteAddr); err == nil {
+			addr = a
+		}
+	}
+
+	version := byte(1)
+	if protoVersion == "V2" {
+		version = 2
+	}
+
+	// 任一端是 v6 就用 TCPv6：v2 允许把 v4 端编码成 v4-mapped
+	srcTCP, srcOK := addr.(*net.TCPAddr)
+	dstTCP, dstOK := dstAddr.(*net.TCPAddr)
+	transportProtocol := proxyproto.TCPv4
+	if (srcOK && srcTCP.IP.To4() == nil) || (dstOK && dstTCP.IP.To4() == nil) {
+		transportProtocol = proxyproto.TCPv6
+	}
+
+	// V1 要求源和目的同一地址族；跨族无法表达，自动升 V2
+	if version == 1 && srcOK && dstOK && (srcTCP.IP.To4() == nil) != (dstTCP.IP.To4() == nil) {
+		version = 2
+		upgraded = true
+	}
+
+	return &proxyproto.Header{
+		Command:           proxyproto.PROXY,
+		SourceAddr:        addr,
+		DestinationAddr:   dstAddr,
+		Version:           version,
+		TransportProtocol: transportProtocol,
+	}, upgraded
 }
 
 func (s *TRPClient) handleUdp(serverConn net.Conn) {
