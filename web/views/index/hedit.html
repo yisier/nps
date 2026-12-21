@@ -20,11 +20,14 @@
         <option value="https" {{if eq "https" .h.Scheme}}selected{{end}}>https</option>
       </select>
 
+      <label id="l_autohttps">自动 HTTPS (301)</label>
+      <select id="f_autohttps" name="AutoHttps"><option value="0" {{if eq false .h.AutoHttps}}selected{{end}}>否</option><option value="1" {{if eq true .h.AutoHttps}}selected{{end}}>是</option></select>
+
       <label id="l_cert">HTTPS 证书</label>
-      <input id="f_cert" name="cert_file_path" value="{{.h.CertFilePath}}">
+      <textarea id="f_cert" name="cert_file_path" rows="3" placeholder="证书文件路径，或粘贴证书内容（-----BEGIN...）">{{.h.CertFilePath}}</textarea>
 
       <label id="l_key">HTTPS 私钥</label>
-      <input id="f_key" name="key_file_path" value="{{.h.KeyFilePath}}">
+      <textarea id="f_key" name="key_file_path" rows="3" placeholder="私钥文件路径，或粘贴私钥内容（-----BEGIN...）">{{.h.KeyFilePath}}</textarea>
 
       <label>URL 路由</label>
       <input name="location" value="{{.h.Location}}">
@@ -52,7 +55,10 @@
 var HTTPS_JUST_PROXY = false;
 var ALLOW_LOCAL_PROXY = {{if eq true .allow_local_proxy}}true{{else}}false{{end}};
 function applyScheme(){
-  var showCert = !HTTPS_JUST_PROXY;
+  var scheme=document.getElementById('scheme').value;
+  var showCert = !HTTPS_JUST_PROXY && scheme !== 'http';
+  document.getElementById('l_autohttps').style.display=showCert?'':'none';
+  document.getElementById('f_autohttps').style.display=showCert?'':'none';
   document.getElementById('l_cert').style.display=showCert?'':'none';
   document.getElementById('f_cert').style.display=showCert?'':'none';
   document.getElementById('l_key').style.display=showCert?'':'none';
@@ -62,4 +68,12 @@ function applyScheme(){
   document.getElementById('f_lp').style.display=showLp?'':'none';
 }
 applyScheme();
+['f_cert','f_key'].forEach(function(id){
+  var el=document.getElementById(id); if(!el) return;
+  el.addEventListener('dragover',function(e){ e.preventDefault(); });
+  el.addEventListener('drop',function(e){
+    e.preventDefault(); var f=e.dataTransfer.files[0]; if(!f) return;
+    var r=new FileReader(); r.onload=function(ev){ el.value=ev.target.result; }; r.readAsText(f);
+  });
+});
 </script>

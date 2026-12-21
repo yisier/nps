@@ -4,15 +4,17 @@
     <div class="tools">
       <input id="q" placeholder="搜索域名/备注" style="width:180px" oninput="queueLoad()">
       <a class="btn" href="{{.web_base_url}}/index/addhost?client_id={{.client_id}}">+ 新增域名</a>
+      <button class="btn ghost" type="button" onclick="batchDelete('/index/delhost')">批量删除</button>
       <button class="btn ghost" type="button" onclick="load()">刷新</button>
     </div>
   </div>
   <div class="tablewrap">
     <table class="grid" id="grid">
       <thead><tr>
-        <th>ID</th><th>客户端</th><th>备注</th><th>域名</th><th>协议</th><th>目标</th><th>路径</th><th>状态</th><th class="op">操作</th>
+        <th class="chkcol"><input type="checkbox" onclick="toggleAll(this)" aria-label="全选"></th>
+        <th>ID</th><th>客户端</th><th>备注</th><th>域名</th><th>协议</th><th>目标</th><th>路径</th><th>启用</th><th>在线</th><th class="op">操作</th>
       </tr></thead>
-      <tbody id="body"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+      <tbody id="body"><tr><td colspan="11" class="empty">加载中…</td></tr></tbody>
     </table>
   </div>
   <div class="pager">
@@ -31,26 +33,33 @@ function load(){
   nps('/index/hostlist',{offset:offset,limit:LIMIT,client_id:CID,search:document.getElementById('q').value}).then(function(r){
     var rows=r.rows||[]; total=r.total||0;
     var b=document.getElementById('body');
-    if(!rows.length){ b.innerHTML='<tr><td colspan="9" class="empty">暂无数据</td></tr>'; }
+    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">暂无数据</td></tr>'; }
     else{
       b.innerHTML=rows.map(function(x){
         var scheme=x.Scheme||'all';
         var url=((scheme==='https')?'https://':'http://')+(x.Host||'')+(x.Location||'');
         var online=x.Client?x.Client.IsConnect:false;
-        var stat = online ? '<a class="badge on" href="'+esc(url)+'" target="_blank" rel="noopener">在线</a>' : '<span class="badge off">离线</span>';
+        var stat = x.IsClose
+          ? '<span class="badge off">已停用</span>'
+          : (online ? '<a class="badge on" href="'+esc(url)+'" target="_blank" rel="noopener">在线</a>' : '<span class="badge off">离线</span>');
         var detail='<b>上行：</b>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+' &nbsp; <b>下行：</b>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)
           +' &nbsp; <b>加密：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Compress:'')
-          +'<br><b>HTTPS证书：</b>'+esc(x.CertFilePath)+' &nbsp; <b>HTTPS私钥：</b>'+esc(x.KeyFilePath)
+          +'<br><b>HTTPS证书：</b>'+esc(x.CertFilePath)+' &nbsp; <b>HTTPS私钥：</b>'+esc(x.KeyFilePath)+' &nbsp; <b>自动 HTTPS：</b>'+(x.AutoHttps?'是':'否')
           +'<br><b>请求头：</b>'+esc(x.HeaderChange)+' &nbsp; <b>Host：</b>'+esc(x.HostChange);
         return '<tr>'
+          +'<td class="chkcol"><input type="checkbox" class="rowchk" value="'+x.Id+'"></td>'
           +'<td>'+x.Id+'</td><td>'+(x.Client?x.Client.Id:'')+'</td><td>'+esc(x.Remark)+'</td><td class="mono">'+esc(x.Host)+'</td>'
-          +'<td>'+esc(scheme)+'</td><td>'+esc(x.Target?x.Target.TargetStr:'')+'</td><td>'+esc(x.Location)+'</td><td>'+stat+'</td>'
+          +'<td>'+esc(scheme)+'</td><td>'+esc(x.Target?x.Target.TargetStr:'')+'</td><td>'+esc(x.Location)+'</td>'
+          +'<td>'+badge(!x.IsClose,'启用','停用')+'</td><td>'+stat+'</td>'
           +'<td class="op">'
+            +(x.IsClose
+              ? '<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/index/hoststart\',{id:'+x.Id+'})">启用</button> '
+              : '<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/index/hoststop\',{id:'+x.Id+'})">停用</button> ')
             +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/edithost?id='+x.Id+'">编辑</a> '
             +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/index/delhost\',{id:'+x.Id+'})">删除</button> '
             +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>'
           +'</td></tr>'
-          +'<tr class="detail" style="display:none"><td colspan="9">'+detail+'</td></tr>';
+          +'<tr class="detail" style="display:none"><td colspan="11">'+detail+'</td></tr>';
       }).join('');
     }
     document.getElementById('total').textContent='共 '+total+' 条';

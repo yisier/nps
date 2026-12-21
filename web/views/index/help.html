@@ -1,13 +1,51 @@
 <div class="card">
-  <div class="cardhead"><h2>关于 / 帮助</h2></div>
+  <div class="cardhead"><h2>使用说明</h2></div>
   <div class="pad">
     <div class="kv">
-      <div class="k">控制台</div><div>NPS 轻量控制台（省流量版）</div>
-      <div class="k">特点</div><div>零外部依赖、单请求加载、无图表库/图标字体</div>
+      <div class="k">服务端地址</div><div class="mono">{{.ip}}:{{.p}}</div>
+      <div class="k">连接方式</div><div class="mono">{{.win}} -server={{.ip}}:{{.p}} -vkey=客户端密钥 -type={{.bridgeType}}</div>
       <div class="k">官方文档</div><div><a href="https://ehang.io/nps/documents" target="_blank" rel="noopener">ehang.io/nps/documents</a></div>
     </div>
-    <p style="color:#6b7280;font-size:13px;margin-top:14px">
-      本控制台仅替换了原 web 前端的页面与静态资源，后端 API 与数据完全沿用 nps 自身实现，功能（客户端、隧道、域名、启停、增删改）保持一致。
+    <p class="muted" style="margin-top:12px">
+      先在「客户端」页面新增客户端并记录密钥，在内网机器运行上面的 npc 命令，再在该客户端下添加隧道或域名。下文中的公网 IP（{{.ip}}）由系统自动识别，如在测试环境请自行替换为实际地址。
     </p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead"><h2>域名解析模式</h2></div>
+  <div class="pad">
+    <p><b>适用场景：</b>多个网站共用一台公网服务器，通过不同域名访问内网不同服务。</p>
+    <ul>
+      <li>将 <code>*.example.com</code> 的 A 记录解析到 <code>{{.ip}}</code>。</li>
+      <li>在客户端下添加域名，填写域名（如 <code>a.example.com</code>）和目标地址（如 <code>127.0.0.1:81</code>）。</li>
+      <li>使用 <code>http://a.example.com</code> 或 <code>https://a.example.com</code> 访问，需要 HTTPS 时填写证书和私钥文件路径。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead"><h2>TCP / UDP 隧道</h2></div>
+  <div class="pad">
+    <p><b>TCP：</b>适用于 SSH、远程桌面等。添加 TCP 隧道，填写服务端端口（如 8001）和目标地址（如 <code>10.1.1.10:22</code>），访问 <code>{{.ip}}:8001</code> 即可转发到内网目标，例如：<code>ssh -p 8001 root@{{.ip}}</code>。</p>
+    <p><b>UDP：</b>适用于 DNS、游戏等 UDP 服务。添加 UDP 隧道，填写服务端端口（如 53）和目标地址（如 <code>10.1.1.10:53</code>），将 DNS 指向 <code>{{.ip}}</code> 即可。</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead"><h2>HTTP 代理 / SOCKS5 / 文件服务</h2></div>
+  <div class="pad">
+    <p><b>HTTP 代理：</b>添加 HTTP 代理隧道并填写监听端口（如 8004），在浏览器或客户端中配置 HTTP 代理 <code>{{.ip}}:8004</code> 即可访问内网 HTTP 服务。</p>
+    <p><b>SOCKS5：</b>添加 SOCKS5 隧道并填写监听端口（如 8003），使用支持 SOCKS5 的客户端连接 <code>{{.ip}}:8003</code>，可访问内网 TCP/UDP 资源。</p>
+    <p><b>文件服务：</b>添加文件服务隧道，填写端口、本地路径和可选的剥离前缀，即可通过该端口访问指定目录。</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead"><h2>密钥访问 / P2P</h2></div>
+  <div class="pad">
+    <p><b>密钥访问：</b>添加密钥访问隧道并设置访问密钥，通过隧道详情中的接入命令连接：<code>{{.win}} -server={{.ip}}:{{.p}} -vkey=客户端密钥 -type={{.bridgeType}} -password=隧道密码 -local_type=secret</code>。</p>
+    <p><b>P2P：</b>添加 P2P 隧道并设置访问密码，可使用隧道详情中的服务端/客户端命令在两端点之间建立点对点转发。</p>
+    <p class="muted">服务端开启 TLS 时，在命令中增加 <code>-tls_enable=true</code> 并使用 TLS 端口即可加密连接。</p>
   </div>
 </div>

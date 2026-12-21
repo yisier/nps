@@ -12,6 +12,7 @@
         <option value="socks5" {{if eq "socks5" .t.Mode}}selected{{end}}>SOCKS5</option>
         <option value="secret" {{if eq "secret" .t.Mode}}selected{{end}}>密钥访问</option>
         <option value="p2p" {{if eq "p2p" .t.Mode}}selected{{end}}>P2P</option>
+        <option value="file" {{if eq "file" .t.Mode}}selected{{end}}>文件服务</option>
       </select>
 
       <label>客户端 ID</label>
@@ -41,6 +42,13 @@
       <label id="l_password">访问密钥</label>
       <input id="f_password" name="password" value="{{.t.Password}}">
 
+      <label id="l_proto_version">协议版本</label>
+      <select id="f_proto_version" name="proto_version">
+        <option value="" {{if eq "" .t.ProtoVersion}}selected{{end}}>默认</option>
+        <option value="V1" {{if eq "V1" .t.ProtoVersion}}selected{{end}}>V1</option>
+        <option value="V2" {{if eq "V2" .t.ProtoVersion}}selected{{end}}>V2</option>
+      </select>
+
       <div class="actions">
         <button class="btn ok" type="button" onclick="submitform('edit','/index/edit',serialize(document.getElementById('f')))">保存修改</button>
         <button class="btn ghost" type="button" onclick="goBack()">取消</button>
@@ -52,7 +60,7 @@
 var ALLOW_MULTI_IP = {{if eq true .allow_multi_ip}}true{{else}}false{{end}};
 var ALLOW_LOCAL_PROXY = {{if eq true .allow_local_proxy}}true{{else}}false{{end}};
 var SHOW = {
-  tcp:{port:1,target:1,local_proxy:1},
+  tcp:{port:1,target:1,local_proxy:1,proto_version:1},
   udp:{port:1,target:1,local_proxy:1},
   httpProxy:{port:1},
   socks5:{port:1},
@@ -70,6 +78,7 @@ function applyType(){
   set(m.strip_pre,document.getElementById('l_strip_pre'),document.getElementById('f_strip_pre'));
   set(ALLOW_LOCAL_PROXY&&m.local_proxy,document.getElementById('l_local_proxy'),document.getElementById('f_local_proxy'));
   set(ALLOW_MULTI_IP,document.getElementById('l_server_ip'),document.getElementById('f_server_ip'));
+  set(m.proto_version,document.getElementById('l_proto_version'),document.getElementById('f_proto_version'));
 }
 applyType();
 </script>

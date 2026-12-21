@@ -14,6 +14,9 @@
       {{if eq true .allow_tunnel_num_limit}}<label>最大隧道数</label><input name="max_tunnel" value="{{.c.MaxTunnelNum}}">{{end}}
       {{end}}
 
+      <label>到期时间</label>
+      <input name="expire_time" value="{{.c.ExpireTime}}" placeholder="如 2026-12-31 23:59:59，留空永不过期" autocomplete="off">
+
       <label>Basic 用户名</label>
       <input name="u" value="{{.c.Cnf.U}}">
 
@@ -35,6 +38,18 @@
 
       <label>加密</label>
       <select name="crypt"><option value="0" {{if eq false .c.Cnf.Crypt}}selected{{end}}>否</option><option value="1" {{if eq true .c.Cnf.Crypt}}selected{{end}}>是</option></select>
+
+      <label>IP 白名单</label>
+      <select name="ipwhite"><option value="0" {{if eq false .c.IpWhite}}selected{{end}}>关闭</option><option value="1" {{if eq true .c.IpWhite}}selected{{end}}>开启</option></select>
+
+      <label>白名单授权密码</label>
+      <input name="ipwhitepass" value="{{.c.IpWhitePass}}" placeholder="开启 IP 白名单时填写">
+
+      <label>IP 白名单列表</label>
+      <textarea name="ipwhitelist" rows="3" placeholder="每行一个 IP">{{.IpWhiteList}}</textarea>
+
+      <label>IP 黑名单</label>
+      <textarea name="blackiplist" rows="3" placeholder="每行一个 IP">{{.BlackIpList}}</textarea>
 
       <div class="actions">
         <button class="btn ok" type="button" onclick="submitform('edit','/client/edit',serialize(document.getElementById('f')),'/client/list')">保存修改</button>

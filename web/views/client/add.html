@@ -10,6 +10,9 @@
       {{if eq true .allow_connection_num_limit}}<label>最大连接数</label><input name="max_conn" placeholder="留空不限">{{end}}
       {{if eq true .allow_tunnel_num_limit}}<label>最大隧道数</label><input name="max_tunnel" placeholder="留空不限">{{end}}
 
+      <label>到期时间</label>
+      <input name="expire_time" placeholder="如 2026-12-31 23:59:59，留空永不过期" autocomplete="off">
+
       <label>Basic 用户名</label>
       <input name="u" placeholder="代理认证用户，可空">
 
@@ -32,6 +35,18 @@
 
       <label>加密</label>
       <select name="crypt"><option value="0">否</option><option value="1">是</option></select>
+
+      <label>IP 白名单</label>
+      <select name="ipwhite"><option value="0">关闭</option><option value="1">开启</option></select>
+
+      <label>白名单授权密码</label>
+      <input name="ipwhitepass" placeholder="开启 IP 白名单时填写">
+
+      <label>IP 白名单列表</label>
+      <textarea name="ipwhitelist" rows="3" placeholder="每行一个 IP"></textarea>
+
+      <label>IP 黑名单</label>
+      <textarea name="blackiplist" rows="3" placeholder="每行一个 IP"></textarea>
 
       <div class="actions">
         <button class="btn ok" type="button" onclick="submitform('add','/client/add',serialize(document.getElementById('f')),'/client/list')">创建</button>
