@@ -26,48 +26,49 @@
 <script>
 var CID = "{{if .client_id}}{{.client_id}}{{end}}";
 var LIMIT = 20, offset = 0, total = 0, timer = null;
-function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
+function badge(v,on,off){ return v ? '<span class="badge on">'+esc(on)+'</span>' : '<span class="badge off">'+esc(off)+'</span>'; }
 function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
 function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
 function load(){
   nps('/index/hostlist',{offset:offset,limit:LIMIT,client_id:CID,search:document.getElementById('q').value}).then(function(r){
     var rows=r.rows||[]; total=r.total||0;
     var b=document.getElementById('body');
-    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">暂无数据</td></tr>'; }
+    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">'+esc(_('暂无数据'))+'</td></tr>'; }
     else{
       b.innerHTML=rows.map(function(x){
         var scheme=x.Scheme||'all';
         var url=((scheme==='https')?'https://':'http://')+(x.Host||'')+(x.Location||'');
         var online=x.Client?x.Client.IsConnect:false;
         var stat = x.IsClose
-          ? '<span class="badge off">已停用</span>'
-          : (online ? '<a class="badge on" href="'+esc(url)+'" target="_blank" rel="noopener">在线</a>' : '<span class="badge off">离线</span>');
-        var detail='<b>上行：</b>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+' &nbsp; <b>下行：</b>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)
-          +' &nbsp; <b>加密：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Compress:'')
-          +'<br><b>HTTPS证书：</b>'+esc(x.CertFilePath)+' &nbsp; <b>HTTPS私钥：</b>'+esc(x.KeyFilePath)+' &nbsp; <b>自动 HTTPS：</b>'+(x.AutoHttps?'是':'否')
-          +'<br><b>请求头：</b>'+esc(x.HeaderChange)+' &nbsp; <b>Host：</b>'+esc(x.HostChange);
+          ? '<span class="badge off">'+esc(_('已停用'))+'</span>'
+          : (online ? '<a class="badge on" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(_('在线'))+'</a>' : '<span class="badge off">'+esc(_('离线'))+'</span>');
+        var c = i18nColon();
+        var detail='<b>'+esc(_('上行'))+c+'</b>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+' &nbsp; <b>'+esc(_('下行'))+c+'</b>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)
+          +' &nbsp; <b>'+esc(_('加密'))+c+'</b>'+esc(x.Client&&x.Client.Cnf&&x.Client.Cnf.Crypt?_('是'):_('否'))+' &nbsp; <b>'+esc(_('压缩'))+c+'</b>'+esc(x.Client&&x.Client.Cnf&&x.Client.Cnf.Compress?_('是'):_('否'))
+          +'<br><b>'+esc(_('HTTPS 证书'))+c+'</b>'+esc(x.CertFilePath)+' &nbsp; <b>'+esc(_('HTTPS 私钥'))+c+'</b>'+esc(x.KeyFilePath)+' &nbsp; <b>'+esc(_('自动 HTTPS'))+c+'</b>'+esc(x.AutoHttps?_('是'):_('否'))
+          +'<br><b>'+esc(_('请求头'))+c+'</b>'+esc(x.HeaderChange)+' &nbsp; <b>Host'+c+'</b>'+esc(x.HostChange);
         return '<tr>'
           +'<td class="chkcol"><input type="checkbox" class="rowchk" value="'+x.Id+'"></td>'
           +'<td>'+x.Id+'</td><td>'+(x.Client?x.Client.Id:'')+'</td><td>'+esc(x.Remark)+'</td><td class="mono">'+esc(x.Host)+'</td>'
           +'<td>'+esc(scheme)+'</td><td>'+esc(x.Target?x.Target.TargetStr:'')+'</td><td>'+esc(x.Location)+'</td>'
-          +'<td>'+badge(!x.IsClose,'启用','停用')+'</td><td>'+stat+'</td>'
+          +'<td>'+badge(!x.IsClose,_('已启用'),_('已停用'))+'</td><td>'+stat+'</td>'
           +'<td class="op">'
             +(x.IsClose
-              ? '<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/index/hoststart\',{id:'+x.Id+'})">启用</button> '
-              : '<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/index/hoststop\',{id:'+x.Id+'})">停用</button> ')
-            +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/edithost?id='+x.Id+'">编辑</a> '
-            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/index/delhost\',{id:'+x.Id+'})">删除</button> '
-            +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>'
+              ? '<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/index/hoststart\',{id:'+x.Id+'})">'+esc(_('启用'))+'</button> '
+              : '<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/index/hoststop\',{id:'+x.Id+'})">'+esc(_('停用'))+'</button> ')
+            +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/edithost?id='+x.Id+'">'+esc(_('编辑'))+'</a> '
+            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/index/delhost\',{id:'+x.Id+'})">'+esc(_('删除'))+'</button> '
+            +'<button class="btn sm ghost" type="button" onclick="toggle(this)">'+esc(_('详情'))+'</button>'
           +'</td></tr>'
           +'<tr class="detail" style="display:none"><td colspan="11">'+detail+'</td></tr>';
       }).join('');
     }
-    document.getElementById('total').textContent='共 '+total+' 条';
+    document.getElementById('total').textContent=_('共 {n} 条').replace('{n}', total);
     document.getElementById('prev').disabled = offset<=0;
     document.getElementById('next').disabled = offset+LIMIT>=total;
-  }).catch(function(e){ toast('加载失败：'+e,false); });
+  }).catch(function(e){ toast(_('加载失败：')+e,false); });
 }
 function toggle(btn){ var tr=btn.closest('tr').nextElementSibling; if(tr&&tr.classList.contains('detail')) tr.style.display = tr.style.display==='none'?'table-row':'none'; }
-load();
+i18nReady(load);
 window.addEventListener('pageshow',function(e){ if(e.persisted) load(); });
 </script>

@@ -25,11 +25,14 @@ a{color:#2563eb;font-size:12px}
   <div class="msg" id="m"></div>
   <div style="text-align:center;margin-top:12px"><a href="{{.web_base_url}}/login/index">返回登录</a></div>
 </form>
+<div style="text-align:center"><select id="langsel" onchange="setLang(this.value)" style="display:none;width:auto;padding:4px 8px;border:1px solid #e5e7eb;border-radius:7px;font-size:12px;color:#374151;background:#fff"></select></div>
+<script>window.NPS_BASE = "{{.web_base_url}}";window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";</script>
+<script src="{{.web_base_url}}/static/js/i18n.js?v={{if .version}}{{.version}}{{end}}"></script>
 <script>
 function reg(){
   var body=new URLSearchParams(); body.append('username',document.getElementById('u').value); body.append('password',document.getElementById('p').value);
   fetch("{{.web_base_url}}/login/register",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,credentials:'same-origin'})
-   .then(function(r){return r.json();}).then(function(res){ document.getElementById('m').textContent=res.msg||''; if(res.status) setTimeout(function(){location.href="{{.web_base_url}}/login/index";},600); });
+   .then(function(r){return r.json();}).then(function(res){ document.getElementById('m').textContent=tr(res.msg)||''; if(res.status) setTimeout(function(){location.href="{{.web_base_url}}/login/index";},600); });
   return false;
 }
 </script>

@@ -1,0 +1,2416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+
+	<application>NPS</application>
+
+	<default>en-US</default>
+
+	<languages>
+		<zh-CN>简体中文</zh-CN>
+		<en-US>English</en-US>
+	</languages>
+
+	<lang id="title-admin">
+		<zh-CN>NPS - 管理</zh-CN>
+		<en-US>NPS Admin</en-US>
+	</lang>
+	<lang id="title-login">
+		<zh-CN>NPS - 登录</zh-CN>
+		<en-US>NPS login</en-US>
+	</lang>
+	<lang id="title-register">
+		<zh-CN>NPS - 注册</zh-CN>
+		<en-US>NPS Register</en-US>
+	</lang>
+
+	<lang id="scheme-host">
+		<zh-CN>域名解析</zh-CN>
+		<en-US>Host</en-US>
+	</lang>
+	<lang id="scheme-tcp">
+		<zh-CN>TCP 隧道</zh-CN>
+		<en-US>TCP</en-US>
+	</lang>
+	<lang id="scheme-udp">
+		<zh-CN>UDP 隧道</zh-CN>
+		<en-US>UDP</en-US>
+	</lang>
+	<lang id="scheme-httpproxy">
+		<zh-CN>HTTP 代理</zh-CN>
+		<en-US>HTTP proxy</en-US>
+	</lang>
+	<lang id="scheme-socks5">
+		<zh-CN>SOCKS 代理</zh-CN>
+		<en-US>SOCKS 5</en-US>
+	</lang>
+	<lang id="scheme-secret">
+		<zh-CN>私密代理</zh-CN>
+		<en-US>Secret</en-US>
+	</lang>
+	<lang id="scheme-p2p">
+		<zh-CN>P2P 连接</zh-CN>
+		<en-US>P2P</en-US>
+	</lang>
+	<lang id="scheme-file">
+		<zh-CN>文件访问</zh-CN>
+		<en-US>File server</en-US>
+	</lang>
+
+	<lang id="page-clientlist">
+		<zh-CN>客户端列表</zh-CN>
+		<en-US>Client list</en-US>
+	</lang>
+	<lang id="page-clientadd">
+		<zh-CN>新增客户端</zh-CN>
+		<en-US>Add client</en-US>
+	</lang>
+	<lang id="page-clientedit">
+		<zh-CN>编辑客户端</zh-CN>
+		<en-US>Edit client</en-US>
+	</lang>
+	<lang id="page-hostlist">
+		<zh-CN>主机列表</zh-CN>
+		<en-US>Host list</en-US>
+	</lang>
+	<lang id="page-hostadd">
+		<zh-CN>新增主机</zh-CN>
+		<en-US>Add host</en-US>
+	</lang>
+	<lang id="page-hostedit">
+		<zh-CN>编辑主机</zh-CN>
+		<en-US>Edit host</en-US>
+	</lang>
+	<lang id="page-listclientid">
+		<zh-CN>隧道列表 - 客户端 ID: </zh-CN>
+		<en-US>Tunnels list - Client ID: </en-US>
+	</lang>
+	<lang id="page-listtcp">
+		<zh-CN>TCP 隧道列表</zh-CN>
+		<en-US>TCP list</en-US>
+	</lang>
+	<lang id="page-listudp">
+		<zh-CN>UDP 隧道列表</zh-CN>
+		<en-US>UDP list</en-US>
+	</lang>
+	<lang id="page-listhttpproxy">
+		<zh-CN>HTTP 代理列表</zh-CN>
+		<en-US>HTTP proxy list</en-US>
+	</lang>
+	<lang id="page-listsocks5">
+		<zh-CN>SOCKS 代理列表</zh-CN>
+		<en-US>SOCKS 5 list</en-US>
+	</lang>
+	<lang id="page-listsecret">
+		<zh-CN>私密代理列表</zh-CN>
+		<en-US>Secret list</en-US>
+	</lang>
+	<lang id="page-listp2p">
+		<zh-CN>P2P 连接列表</zh-CN>
+		<en-US>P2P list</en-US>
+	</lang>
+	<lang id="page-listfileserver">
+		<zh-CN>文件代理列表</zh-CN>
+		<en-US>File server list</en-US>
+	</lang>
+	<lang id="page-add">
+		<zh-CN>新增</zh-CN>
+		<en-US>Add</en-US>
+	</lang>
+	<lang id="page-edit">
+		<zh-CN>编辑</zh-CN>
+		<en-US>Edit</en-US>
+	</lang>
+
+	<lang id="word-address">
+		<zh-CN>出口地址</zh-CN>
+		<en-US>Client egress address</en-US>
+	</lang>
+	<lang id="word-localaddr">
+		<zh-CN>内网地址</zh-CN>
+		<en-US>LAN address</en-US>
+	</lang>
+	<lang id="word-add">
+		<zh-CN>新增</zh-CN>
+		<en-US>Add</en-US>
+	</lang>
+	<lang id="word-admin">
+		<zh-CN>管理员</zh-CN>
+		<en-US>Admin</en-US>
+	</lang>
+	<lang id="word-all">
+		<zh-CN>所有</zh-CN>
+		<en-US>All</en-US>
+	</lang>
+	<lang id="word-bandwidth">
+		<zh-CN>带宽</zh-CN>
+		<en-US>Bandwidth</en-US>
+	</lang>
+	<lang id="word-basicpassword">
+		<zh-CN>Basic 认证密码</zh-CN>
+		<en-US>Basic authentication password</en-US>
+	</lang>
+	<lang id="word-basicusername">
+		<zh-CN>Basic 认证用户名</zh-CN>
+		<en-US>Basic authentication username</en-US>
+	</lang>
+	<lang id="word-ishttp">
+		<zh-CN>是否为HTTP</zh-CN>
+		<en-US>Is HTTP</en-US>
+	</lang>
+	<lang id="word-bridgingmode">
+		<zh-CN>桥接模式</zh-CN>
+		<en-US>Bridging mode</en-US>
+	</lang>
+	<lang id="word-clientid">
+		<zh-CN>客户端 ID</zh-CN>
+		<en-US>Client ID</en-US>
+	</lang>
+	<lang id="word-clientstatus">
+		<zh-CN>客户端状态</zh-CN>
+		<en-US>Client status</en-US>
+	</lang>
+	<lang id="word-client">
+		<zh-CN>客户端</zh-CN>
+		<en-US>Client</en-US>
+	</lang>
+	<lang id="word-close">
+		<zh-CN>关闭</zh-CN>
+		<en-US>Close</en-US>
+	</lang>
+	<lang id="word-commandaccessp2ps">
+		<zh-CN>访问端命令 (SOCKS 5)</zh-CN>
+		<en-US>Access command (SOCKS 5)</en-US>
+	</lang>
+	<lang id="word-commandaccessp2pt">
+		<zh-CN>访问端命令 (透明代理)</zh-CN>
+		<en-US>Access command (Transparent proxy)</en-US>
+	</lang>
+	<lang id="word-commandaccessp2p">
+		<zh-CN>访问端命令 (TCP)</zh-CN>
+		<en-US>Access command (TCP)</en-US>
+	</lang>
+	<lang id="word-commandaccess">
+		<zh-CN>访问端命令</zh-CN>
+		<en-US>Access command</en-US>
+	</lang>
+	<lang id="word-commandaccess-tls">
+		<zh-CN>访问端命令 (TLS)</zh-CN>
+		<en-US>Access command (TLS)</en-US>
+	</lang>
+	<lang id="word-commandaccessp2p-tls">
+		<zh-CN>访问端命令 (TCP / TLS)</zh-CN>
+		<en-US>Access command (TCP / TLS)</en-US>
+	</lang>
+	<lang id="word-commandaccessp2ps-tls">
+		<zh-CN>访问端命令 (SOCKS 5 / TLS)</zh-CN>
+		<en-US>Access command (SOCKS 5 / TLS)</en-US>
+	</lang>
+	<lang id="word-commandaccessp2pt-tls">
+		<zh-CN>访问端命令 (透明代理 / TLS)</zh-CN>
+		<en-US>Access command (Transparent proxy / TLS)</en-US>
+	</lang>
+	<lang id="word-protoversion">
+		<zh-CN>Proxy Protocol Version</zh-CN>
+		<en-US>Proxy Protocol Version</en-US>
+	</lang>
+
+	<lang id="word-quicklycommand">
+		<zh-CN>快捷启动命令</zh-CN>
+		<en-US>Quickly command</en-US>
+	</lang>
+	<lang id="word-tlsquicklycommand">
+		<zh-CN>TLS快捷启动命令</zh-CN>
+		<en-US>TLS Quickly command</en-US>
+	</lang>
+
+	<lang id="word-commandclient">
+		<zh-CN>客户端命令</zh-CN>
+		<en-US>Command</en-US>
+	</lang>
+	<lang id="word-commandclient-tls">
+		<zh-CN>TLS 启动命令</zh-CN>
+		<en-US>TLS Command</en-US>
+	</lang>
+
+
+
+	<lang id="word-compress">
+		<zh-CN>压缩</zh-CN>
+		<en-US>Compress</en-US>
+	</lang>
+	<lang id="word-configurationinformation">
+		<zh-CN>配置信息</zh-CN>
+		<en-US>Configuration information</en-US>
+	</lang>
+	<lang id="word-connectbyconfig">
+		<zh-CN>允许客户端通过配置文件连接</zh-CN>
+		<en-US>Allow client connect by config file</en-US>
+	</lang>
+	<lang id="word-connectionport">
+		<zh-CN>客户端连接端口</zh-CN>
+		<en-US>Client connection port</en-US>
+	</lang>
+	<lang id="word-connections_established">
+		<zh-CN>连接数 (已建立)</zh-CN>
+		<en-US>Connections (establish)</en-US>
+	</lang>
+	<lang id="word-connect">
+		<zh-CN>连接</zh-CN>
+		<en-US>Connect</en-US>
+	</lang>
+	<lang id="word-copyright">
+		<zh-CN>版权所有</zh-CN>
+		<en-US>Copyright</en-US>
+	</lang>
+	<lang id="word-cpu">
+		<zh-CN>处理器</zh-CN>
+		<en-US>CPU</en-US>
+	</lang>
+	<lang id="word-crypt">
+		<zh-CN>加密</zh-CN>
+		<en-US>Crypt</en-US>
+	</lang>
+	<lang id="word-curconnections">
+		<zh-CN>当前连接数</zh-CN>
+		<en-US>Current connections</en-US>
+	</lang>
+	<lang id="word-dashboard">
+		<zh-CN>仪表盘</zh-CN>
+		<en-US>Dashboard</en-US>
+	</lang>
+	<lang id="word-globalparam">
+		<zh-CN>全局参数</zh-CN>
+		<en-US>Global Params</en-US>
+	</lang>
+	<lang id="word-exportflow">
+		<zh-CN>出口流量</zh-CN>
+		<en-US>Export Flow</en-US>
+	</lang>
+	<lang id="word-false">
+		<zh-CN>否</zh-CN>
+		<en-US>Flase</en-US>
+	</lang>
+	<lang id="word-flowlimit">
+		<zh-CN>流量限制</zh-CN>
+		<en-US>Flow limit</en-US>
+	</lang>
+	<lang id="word-go">
+		<zh-CN>进入</zh-CN>
+		<en-US>go</en-US>
+	</lang>
+	<lang id="word-help">
+		<zh-CN>使用说明</zh-CN>
+		<en-US>Manual</en-US>
+	</lang>
+	<lang id="word-host">
+		<zh-CN>主机</zh-CN>
+		<en-US>Host</en-US>
+	</lang>
+	<lang id="word-http">HTTP
+	</lang>
+	<lang id="word-httpport">
+		<zh-CN>HTTP 端口</zh-CN>
+		<en-US>HTTP port</en-US>
+	</lang>
+	<lang id="word-httpscert">
+		<zh-CN>HTTPS 证书（或证书路径）</zh-CN>
+		<en-US>HTTPS cert</en-US>
+	</lang>
+	<lang id="word-https">HTTPS
+	</lang>
+	<lang id="word-httpskey">
+		<zh-CN>HTTPS 密钥（或秘钥路径）</zh-CN>
+		<en-US>HTTPS key</en-US>
+	</lang>
+	<lang id="word-httpsport">
+		<zh-CN>HTTPS 端口</zh-CN>
+		<en-US>HTTPS port</en-US>
+	</lang>
+	<lang id="word-identificationkey">
+		<zh-CN>唯一标识密钥</zh-CN>
+		<en-US>Unique identification  Key</en-US>
+	</lang>
+	<lang id="word-id">ID
+	</lang>
+	<lang id="word-inbandwidth">
+		<zh-CN>流入带宽</zh-CN>
+		<en-US>In</en-US>
+	</lang>
+	<lang id="word-inletflow">
+		<zh-CN>入口流量</zh-CN>
+		<en-US>Inlet Flow</en-US>
+	</lang>
+	<lang id="word-iprestriction">
+		<zh-CN>IP 限制</zh-CN>
+		<en-US>IP restriction</en-US>
+	</lang>
+	<lang id="word-load">
+		<zh-CN>负载</zh-CN>
+		<en-US>Load</en-US>
+	</lang>
+	<lang id="word-localpath">
+		<zh-CN>本地路径</zh-CN>
+		<en-US>Local path</en-US>
+	</lang>
+	<lang id="word-location">
+		<zh-CN>位置</zh-CN>
+		<en-US>Location</en-US>
+	</lang>
+	<lang id="word-login">
+		<zh-CN>登录</zh-CN>
+		<en-US>Login</en-US>
+	</lang>
+	<lang id="word-loglevel">
+		<zh-CN>日志级别</zh-CN>
+		<en-US>Log level</en-US>
+	</lang>
+	<lang id="word-logout">
+		<zh-CN>退出</zh-CN>
+		<en-US>Logout</en-US>
+	</lang>
+	<lang id="word-maxconnections">
+		<zh-CN>最大连接数</zh-CN>
+		<en-US>Maximum connections</en-US>
+	</lang>
+	<lang id="word-maxtunnels">
+		<zh-CN>最大隧道数</zh-CN>
+		<en-US>Maximum tunnels</en-US>
+	</lang>
+	<lang id="word-memory">
+		<zh-CN>内存</zh-CN>
+		<en-US>Memory</en-US>
+	</lang>
+	<lang id="word-no">
+		<zh-CN>否</zh-CN>
+		<en-US>No</en-US>
+	</lang>
+	<lang id="word-offline">
+		<zh-CN>离线</zh-CN>
+		<en-US>Offline</en-US>
+	</lang>
+	<lang id="word-onlineclients">
+		<zh-CN>在线客户端</zh-CN>
+		<en-US>Online clients</en-US>
+	</lang>
+	<lang id="word-online">
+		<zh-CN>在线</zh-CN>
+		<en-US>Online</en-US>
+	</lang>
+	<lang id="word-open">
+		<zh-CN>开放</zh-CN>
+		<en-US>Open</en-US>
+	</lang>
+	<lang id="word-option">
+		<zh-CN>选项</zh-CN>
+		<en-US>option</en-US>
+	</lang>
+	<lang id="word-outbandwidth">
+		<zh-CN>流出带宽</zh-CN>
+		<en-US>Out</en-US>
+	</lang>
+	<lang id="word-p2pport">
+		<zh-CN>P2P 端口</zh-CN>
+		<en-US>P2P port</en-US>
+	</lang>
+	<lang id="word-password">
+		<zh-CN>密码</zh-CN>
+		<en-US>Password</en-US>
+	</lang>
+	<lang id="word-captcha">
+		<zh-CN>验证码</zh-CN>
+		<en-US>Captcha</en-US>
+	</lang>
+	<lang id="word-port">
+		<zh-CN>端口</zh-CN>
+		<en-US>Port</en-US>
+	</lang>
+
+	<lang id="word-accessaddress">
+		<zh-CN>访问地址</zh-CN>
+		<en-US>Access address</en-US>
+	</lang>
+
+	<lang id="word-proxytolocal">
+		<zh-CN>代理到服务器本地</zh-CN>
+		<en-US>Proxy to server local</en-US>
+	</lang>
+	<lang id="word-publicvkey">
+		<zh-CN>公钥</zh-CN>
+		<en-US>Public vkey</en-US>
+	</lang>
+	<lang id="word-ratelimit">
+		<zh-CN>带宽限制</zh-CN>
+		<en-US>Rate limit</en-US>
+	</lang>
+	<lang id="word-readmore">
+		<zh-CN>更多说明</zh-CN>
+		<en-US>Read more</en-US>
+	</lang>
+	<lang id="word-register">
+		<zh-CN>注册</zh-CN>
+		<en-US>Register</en-US>
+	</lang>
+	<lang id="word-remark">
+		<zh-CN>备注</zh-CN>
+		<en-US>Remark</en-US>
+	</lang>
+	<lang id="word-requestheader">
+		<zh-CN>请求头部信息修改</zh-CN>
+		<en-US>Header modify</en-US>
+	</lang>
+	<lang id="word-requesthost">
+		<zh-CN>请求主机信息修改</zh-CN>
+		<en-US>Host modify</en-US>
+	</lang>
+	<lang id="word-runstatus">
+		<zh-CN>运行状态</zh-CN>
+		<en-US>Run status</en-US>
+	</lang>
+	<lang id="word-save">
+		<zh-CN>保存</zh-CN>
+		<en-US>Save</en-US>
+	</lang>
+	<lang id="word-scheme">
+		<zh-CN>模式</zh-CN>
+		<en-US>Scheme</en-US>
+	</lang>
+	<lang id="word-serverip">
+		<zh-CN>服务端 IP</zh-CN>
+		<en-US>Server IP</en-US>
+	</lang>
+	<lang id="word-serveriP">
+		<zh-CN>服务端 IP</zh-CN>
+		<en-US>Server IP</en-US>
+	</lang>
+	<lang id="word-serverport">
+		<zh-CN>服务端端口(留空自动生成)</zh-CN>
+		<en-US>Server Port</en-US>
+	</lang>
+	<lang id="word-serverversion">
+		<zh-CN>服务端版本</zh-CN>
+		<en-US>Server version</en-US>
+	</lang>
+	<lang id="word-show">
+		<zh-CN>查看</zh-CN>
+		<en-US>Show</en-US>
+	</lang>
+	<lang id="word-speed">
+		<zh-CN>网速</zh-CN>
+		<en-US>Speed</en-US>
+	</lang>
+	<lang id="word-status">
+		<zh-CN>状态</zh-CN>
+		<en-US>Status</en-US>
+	</lang>
+	<lang id="word-stripprefix">
+		<zh-CN>访问前缀</zh-CN>
+		<en-US>Strip prefix</en-US>
+	</lang>
+	<lang id="word-swapmemory">
+		<zh-CN>交换空间</zh-CN>
+		<en-US>Swap memory</en-US>
+	</lang>
+	<lang id="word-systeminformation">
+		<zh-CN>系统信息</zh-CN>
+		<en-US>System information</en-US>
+	</lang>
+	<lang id="word-system">
+		<zh-CN>系统</zh-CN>
+		<en-US>System</en-US>
+	</lang>
+	<lang id="word-target">
+		<zh-CN>目标 (IP:端口)</zh-CN>
+		<en-US>Target (IP:Port)</en-US>
+	</lang>
+	<lang id="word-tcpconnections_established">
+		<zh-CN>TCP 连接 (已建立)</zh-CN>
+		<en-US>TCP connections (establish)</en-US>
+	</lang>
+	<lang id="word-tcpconnections">
+		<zh-CN>当前TCP连接数</zh-CN>
+		<en-US>TCP connections</en-US>
+	</lang>
+	<lang id="word-totalclients">
+		<zh-CN>客户端总数</zh-CN>
+		<en-US>Total clients</en-US>
+	</lang>
+	<lang id="word-trafficdatapersistence">
+		<zh-CN>流量数据持久化</zh-CN>
+		<en-US>Traffic data persistence</en-US>
+	</lang>
+	<lang id="word-trafficstatistics">
+		<zh-CN>流量统计</zh-CN>
+		<en-US>Traffic statistics</en-US>
+	</lang>
+	<lang id="word-true">
+		<zh-CN>是</zh-CN>
+		<en-US>True</en-US>
+	</lang>
+	<lang id="word-tunnel">
+		<zh-CN>隧道</zh-CN>
+		<en-US>Tunnel</en-US>
+	</lang>
+	<lang id="word-type">
+		<zh-CN>连接类型</zh-CN>
+		<en-US>Connect type</en-US>
+	</lang>
+	<lang id="word-udpconnections_established">
+		<zh-CN>UDP 连接 (已建立)</zh-CN>
+		<en-US>UDP connections (establish)</en-US>
+	</lang>
+	<lang id="word-unit">
+		<zh-CN>单位</zh-CN>
+		<en-US>Flow limit</en-US>
+	</lang>
+	<lang id="word-urlroute">
+		<zh-CN>URL 路由</zh-CN>
+		<en-US>Url router</en-US>
+	</lang>
+	<lang id="word-usecase">
+		<zh-CN>使用场景</zh-CN>
+		<en-US>Use Case</en-US>
+	</lang>
+	<lang id="word-username">
+		<zh-CN>用户名</zh-CN>
+		<en-US>Username</en-US>
+	</lang>
+	<lang id="word-user">
+		<zh-CN>用户</zh-CN>
+		<en-US>User</en-US>
+	</lang>
+	<lang id="word-verifykey">
+		<zh-CN>唯一验证密钥</zh-CN>
+		<en-US>Unique verify Key</en-US>
+	</lang>
+	<lang id="word-version">
+		<zh-CN>版本</zh-CN>
+		<en-US>Version</en-US>
+	</lang>
+	<lang id="word-newversionavailable">
+		<zh-CN>发现新版本</zh-CN>
+		<en-US>New version available</en-US>
+	</lang>
+	<lang id="word-alreadylatest">
+		<zh-CN>已是最新版本</zh-CN>
+		<en-US>Up to date</en-US>
+	</lang>
+	<lang id="word-updatecheckfailed">
+		<zh-CN>检查更新失败</zh-CN>
+		<en-US>Update check failed</en-US>
+	</lang>
+	<lang id="word-virtualmemory">
+		<zh-CN>虚拟内存</zh-CN>
+		<en-US>Virtual memory</en-US>
+	</lang>
+	<lang id="word-webpassword">
+		<zh-CN>Web登陆密码</zh-CN>
+		<en-US>Password of Web login</en-US>
+	</lang>
+	<lang id="word-webusername">
+		<zh-CN>Web登陆用户名</zh-CN>
+		<en-US>Username of Web login</en-US>
+	</lang>
+	<lang id="word-welcome">
+		<zh-CN>欢迎使用</zh-CN>
+		<en-US>Welcome to use</en-US>
+	</lang>
+	<lang id="word-yes">
+		<zh-CN>是</zh-CN>
+		<en-US>Yes</en-US>
+	</lang>
+	<lang id="word-">
+	</lang>
+
+
+	<lang id="word-globalparam">
+		<zh-CN>全局参数</zh-CN>
+		<en-US>global Param</en-US>
+	</lang>
+
+	<lang id="info-autogenerated">
+		<zh-CN>唯一值，不填将自动生成</zh-CN>
+		<en-US>Unique, non-filling will be generated automatically</en-US>
+	</lang>
+
+	<lang id="info-ipwhitepass">
+		<zh-CN>IP授权密码，不在IP白名单的访问将被跳转到IP授权页面，输入正确的授权密码，即可完成添加IP。</zh-CN>
+		<en-US>IP White Password, access that is not in the IP white list will be redirected to the IP authorization page, enter the correct authorization password, and you can complete the addition of IP.</en-US>
+	</lang>
+
+	<lang id="info-casefile">
+		<zh-CN>通提供一个公网可访问的本地文件服务，此模式仅客户端使用配置文件模式方可启动。</zh-CN>
+		<en-US>Provide a local file service accessible to the public network, which can only be started by the client using the profile mode.</en-US>
+	</lang>
+	<lang id="info-casehttpproxy">
+		<zh-CN>将公网服务器1.1.1.1的8004端口作为HTTP代理，访问内网网站。</zh-CN>
+		<en-US>Use port 8004 of public server 1.1.1.1 as HTTP proxy to visit intranet site.</en-US>
+	</lang>
+	<lang id="info-casep2p">
+		<zh-CN>流量不经过公网服务器，受nat类型影响较大，不能保证100%成功，支持大部分nat类型。</zh-CN>
+		<en-US>The traffic does not pass through the public network server, which is greatly affected by the NAT type, and cannot guarantee 100% success. Most NAT types are supported. A client is also required to provide a port for access to the access side.</en-US>
+	</lang>
+	<lang id="info-casesecret">
+		<zh-CN>无需新增端口,实现访问内网服务器10.1.50.2的22端口,可防止其他人连接。还需要一个客户端作为访问端提供一个端口进行访问。</zh-CN>
+		<en-US>There is no need to add a new port to access port 22 of intranet server 10.1.50.2, which can prevent other people from connecting. A client is also required to provide a port for access to the access side.</en-US>
+	</lang>
+	<lang id="info-casesocks5">
+		<zh-CN>将公网服务器1.1.1.1的8003端口作为SOCKS5代理，访问内网任意设备或者资源。</zh-CN>
+		<en-US>Use port 8003 of public server 1.1.1.1 as Socks5 proxy to access any device or resource in the Intranet.</en-US>
+	</lang>
+	<lang id="info-casetcp">
+		<zh-CN>通过公网服务器1.1.1.1的8001端口，连接内网机器10.1.50.101的22端口，实现SSH连接。</zh-CN>
+		<en-US>Connect port 8001 of public server 1.1.1.1 to port 22 of Intranet machine 10.1.50.101 to realize SSH connection.</en-US>
+	</lang>
+	<lang id="info-caseudp">
+		<zh-CN>通过公网服务器1.1.1.1的53端口，访问内网机器10.1.50.101的53端口，使用DNS服务。</zh-CN>
+		<en-US>Through port 53 of public server 1.1.1.1, access port 53 of Intranet machine 10.1.50.101, and use DNS service.</en-US>
+	</lang>
+	<lang id="info-createaccount">
+		<zh-CN>创建账号以进行管理</zh-CN>
+		<en-US>Create account to see it in action.</en-US>
+	</lang>
+	<lang id="info-haveaccount">
+		<zh-CN>已经有帐号了？</zh-CN>
+		<en-US>Already have an account?</en-US>
+	</lang>
+	<lang id="info-header">
+		<zh-CN>冒号分割，多个头部请填写多行</zh-CN>
+		<en-US>Colon separated, multiple lines please fill in</en-US>
+	</lang>
+	<lang id="info-identificationkey">
+		<zh-CN>P2P连接和私密代理模式需要</zh-CN>
+		<en-US>When P2P or Secret</en-US>
+	</lang>
+	<lang id="info-feature1">
+		<zh-CN>协议支持全面，兼容几乎所有常用协议，例如tcp、udp、http(s)、socks5、p2p、http代理...</zh-CN>
+		<en-US>Comprehensive protocol support, compatible with almost all commonly used protocols, such as tcp, udp, http(s), socks5, p2p, http proxy ...</en-US>
+	</lang>
+	<lang id="info-feature2">
+		<zh-CN>全平台兼容(linux、windows、macos、群辉等)，支持一键安装为系统服务</zh-CN>
+		<en-US>Full platform compatibility (linux, windows, macos, Qunhui, etc.), support installation as a system service simply.</en-US>
+	</lang>
+	<lang id="info-feature3">
+		<zh-CN>控制全面，同时支持服务端和客户端控制</zh-CN>
+		<en-US>Comprehensive control, both client and server control are allowed.</en-US>
+	</lang>
+	<lang id="info-feature4">
+		<zh-CN>https集成，支持将后端代理和web服务转成https，同时支持多证书</zh-CN>
+		<en-US>Https integration, support to convert backend proxy and web services to https, and support multiple certificates.</en-US>
+	</lang>
+	<lang id="info-feature5">
+		<zh-CN>操作简单，只需简单的配置即可在web ui上完成其余操作</zh-CN>
+		<en-US>Just simple configuration on web ui can complete most requirements.</en-US>
+	</lang>
+	<lang id="info-feature6">
+		<zh-CN>展示信息全面，流量、系统信息、即时带宽、客户端版本等</zh-CN>
+		<en-US>Complete information display, such as traffic, system information, real-time bandwidth, client version, etc.</en-US>
+	</lang>
+	<lang id="info-feature7">
+		<zh-CN>扩展功能强大，该有的都有了（缓存、压缩、加密、流量限制、带宽限制、端口复用等等）</zh-CN>
+		<en-US>Powerful extension functions, everything is available (cache, compression, encryption, traffic limit, bandwidth limit, port reuse, etc.)</en-US>
+	</lang>
+	<lang id="info-feature8">
+		<zh-CN>域名解析具备自定义header、404页面配置、host修改、站点保护、URL路由、泛解析等功能</zh-CN>
+		<en-US>Domain name resolution has functions such as custom headers, 404 page configuration, host modification, site protection, URL routing, and pan-resolution.</en-US>
+	</lang>
+	<lang id="info-feature9">
+		<zh-CN>服务端支持多用户和用户注册功能</zh-CN>
+		<en-US>Multi-user and user registration support on server.</en-US>
+	</lang>
+	<lang id="info-noaccount">
+		<zh-CN>还没有有帐号？</zh-CN>
+		<en-US>Do not have an account?</en-US>
+	</lang>
+	<lang id="info-onlyproxy">
+		<zh-CN>仅限Socks5、Web、HTTP转发代理</zh-CN>
+		<en-US>Only socks5 , web, HTTP forward proxy</en-US>
+	</lang>
+	<lang id="info-register">
+		<zh-CN>注册到 NPS</zh-CN>
+		<en-US>Register to NPS</en-US>
+	</lang>
+	<lang id="info-suchashost">
+		<zh-CN>例如 a.proxy.com</zh-CN>
+		<en-US>such as a.proxy.com</en-US>
+	</lang>
+	<lang id="info-suchasip">
+		<zh-CN>例如 0.0.0.0</zh-CN>
+		<en-US>such as 0.0.0.0</en-US>
+	</lang>
+	<lang id="info-suchasiplist">
+		<zh-CN>例如&#10;10.1.50.203:80&#10;10.1.50.202:80</zh-CN>
+		<en-US>such as&#10;10.1.50.203:80&#10;10.1.50.202:80</en-US>
+	</lang>
+	<lang id="info-suchaslocalpath">
+		<zh-CN>例如 /tmp</zh-CN>
+		<en-US>such as /tmp</en-US>
+	</lang>
+	<lang id="info-suchasport">
+		<zh-CN>例如 8024</zh-CN>
+		<en-US>such as 8024</en-US>
+	</lang>
+	<lang id="info-suchasstripprefix">
+		<zh-CN>例如 static</zh-CN>
+		<en-US>such as static</en-US>
+	</lang>
+	<lang id="info-tagline">
+		<zh-CN>一款轻量级、高性能、功能强大的内网穿透代理服务器</zh-CN>
+		<en-US>A lightweight, high-performance, powerful intranet reverse proxy server</en-US>
+	</lang>
+	<lang id="info-targethost">
+		<zh-CN>分行填写多个目标可实现负载均衡</zh-CN>
+		<en-US>Line break if load balancing</en-US>
+	</lang>
+	<lang id="info-targettunnel">
+		<zh-CN>代理到本地可以只填写端口号，只有TCP模式支持负载均衡</zh-CN>
+		<en-US>Can only fill in ports if it is local machine proxy, only tcp supports load balancing</en-US>
+	</lang>
+	<lang id="info-unrestricted">
+		<zh-CN>留空表示不受限制</zh-CN>
+		<en-US>Empty means to be unrestricted</en-US>
+	</lang>
+
+	<lang id="info-input-whitepass">
+		<zh-CN>留空表示不跳转IP授权页面</zh-CN>
+		<en-US>Empty means not to jump to the IP authorization page</en-US>
+	</lang>
+
+
+
+	<lang id="word-blackiplist">
+		<zh-CN>IP黑名单（防暴力破解）</zh-CN>
+		<en-US>IP Black List</en-US>
+	</lang>
+
+
+	<lang id="word-globalblackiplist">
+		<zh-CN>全局IP黑名单（防暴力破解）</zh-CN>
+		<en-US>Global IP Black List</en-US>
+	</lang>
+
+	<lang id="word-serverurl">
+		<zh-CN>服务地址</zh-CN>
+		<en-US>Server</en-US>
+	</lang>
+
+	<lang id="info-servertips">
+		<zh-CN>客户端命令地址显示、隧道访问显示</zh-CN>
+		<en-US>Server URL, Tunnel Access</en-US>
+	</lang>
+
+	<lang id="info-suchasblackiplist">
+		<zh-CN>例如&#10;10.1.50.203&#10;10.1.50.202</zh-CN>
+		<en-US>such as&#10;10.1.50.203&#10;10.1.50.202</en-US>
+	</lang>
+
+
+	<lang id="info-descblackiplist">
+		<zh-CN>一行一个，IPV4,不支持范围匹配</zh-CN>
+		<en-US>IPV4</en-US>
+	</lang>
+
+	<lang id="word-blackip">
+		<zh-CN>IP黑名单</zh-CN>
+		<en-US>IP Black List</en-US>
+	</lang>
+
+	<lang id="word-createtime">
+		<zh-CN>创建时间</zh-CN>
+		<en-US>Create Time</en-US>
+	</lang>
+
+	<lang id="word-lastonlinetime">
+		<zh-CN>上次在线时间</zh-CN>
+		<en-US>Last Online Time</en-US>
+	</lang>
+
+	<lang id="word-expiretime">
+		<zh-CN>到期时间</zh-CN>
+		<en-US>Expire Time</en-US>
+	</lang>
+
+	<lang id="info-expiretime">
+		<zh-CN>留空表示永不过期，到期后将自动暂停客户端</zh-CN>
+		<en-US>Leave blank for no expiration. The client will be paused automatically when expired.</en-US>
+	</lang>
+
+	<lang id="word-ipwhite">
+		<zh-CN>启用IP白名单</zh-CN>
+		<en-US> Enable IP White </en-US>
+	</lang>
+
+	<lang id="word-ipwhitepass">
+		<zh-CN>IP白名单授权密码</zh-CN>
+		<en-US>IP White Password </en-US>
+	</lang>
+
+	<lang id="word-ipwhitelist">
+		<zh-CN>IP白名单</zh-CN>
+		<en-US>IP White List </en-US>
+	</lang>
+
+	<lang id="word-batchdelete">
+		<zh-CN>删除</zh-CN>
+		<en-US>Batch Delete</en-US>
+	</lang>
+
+	<confirm>
+		<lang id="delete">
+			<zh-CN>你确定你要删除它吗？</zh-CN>
+			<en-US>Are you sure you want to delete it?</en-US>
+		</lang>
+		<lang id="start">
+			<zh-CN>你确定你要启动它吗？</zh-CN>
+			<en-US>Are you sure you want to start it?</en-US>
+		</lang>
+		<lang id="stop">
+			<zh-CN>你确定你要停止它吗？</zh-CN>
+			<en-US>Are you sure you want to stop it?</en-US>
+		</lang>
+		<lang id="copy">
+			<zh-CN>你确定要复制它吗？</zh-CN>
+			<en-US>Are you sure you want to copy it?</en-US>
+		</lang>
+		<lang id="noselected">
+			<zh-CN>请先选择要删除的项目！</zh-CN>
+			<en-US>Please select items to delete!</en-US>
+		</lang>
+	</confirm>
+
+	<reply>
+		<lang id="adderrortheclientcannotbefound">
+			<zh-CN>添加错误，找不到客户端</zh-CN>
+			<en-US>Add error, the client can not be found</en-US>
+		</lang>
+		<lang id="addfailhosthasexist">
+			<zh-CN>添加失败，主机已存在</zh-CN>
+			<en-US>Add fail, host has exist</en-US>
+		</lang>
+		<lang id="addsuccess">
+			<zh-CN>添加成功</zh-CN>
+			<en-US>Add success</en-US>
+		</lang>
+		<lang id="deleteerror">
+			<zh-CN>删除出错</zh-CN>
+			<en-US>Delete error</en-US>
+		</lang>
+		<lang id="deletesuccess">
+			<zh-CN>删除成功</zh-CN>
+			<en-US>Delete success</en-US>
+		</lang>
+		<lang id="hosthasexist">
+			<zh-CN>主机已存在</zh-CN>
+			<en-US>Host has exist</en-US>
+		</lang>
+		<lang id="modifiederrortheclientisnotexist">
+			<zh-CN>修改出错，客户端不存在</zh-CN>
+			<en-US>Modified error, the client is not exist</en-US>
+		</lang>
+		<lang id="modifiedfail">
+			<zh-CN>修改失败</zh-CN>
+			<en-US>Modified fail</en-US>
+		</lang>
+		<lang id="modifiedsuccess">
+			<zh-CN>修改成功</zh-CN>
+			<en-US>Modified success</en-US>
+		</lang>
+		<lang id="savesuccess">
+			<zh-CN>保存成功</zh-CN>
+			<en-US>Save success</en-US>
+		</lang>
+		<lang id="starterror">
+			<zh-CN>启动出错</zh-CN>
+			<en-US>Start error</en-US>
+		</lang>
+		<lang id="startsuccess">
+			<zh-CN>启动成功</zh-CN>
+			<en-US>Start success</en-US>
+		</lang>
+		<lang id="stoperror">
+			<zh-CN>停止出错</zh-CN>
+			<en-US>Stop error</en-US>
+		</lang>
+		<lang id="stopsuccess">
+			<zh-CN>停止成功</zh-CN>
+			<en-US>Stop success</en-US>
+		</lang>
+		<lang id="Thenumberoftunnelsexceedsthelimit">
+			<zh-CN>隧道数量超过限制</zh-CN>
+			<en-US>The number of tunnels exceeds the limit</en-US>
+		</lang>
+		<lang id="theportcannotbeopenedbecauseitmayhasbeenoccupiedorisnolongerallowed">
+			<zh-CN>无法打开端口，因为它可能已被占用或不再被允许。</zh-CN>
+			<en-US>The port cannot be opened because it may has been occupied or is no longer allowed.</en-US>
+		</lang>
+		<lang id="vkeyduplicatepleasereset">
+			<zh-CN>唯一验证密钥重复，请重新设置</zh-CN>
+			<en-US>Unique verify key duplicate, please reset</en-US>
+		</lang>
+		<lang id="webloginusernameduplicatepleasereset">
+			<zh-CN>Web登陆用户名重复，请重新设置</zh-CN>
+			<en-US>Web login username duplicate, please reset</en-US>
+		</lang>
+	</reply>
+
+	<charts>
+		<lang id="load">
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>平均负载 1</zh-CN>
+						<en-US>Load avg 1</en-US>
+					</name>
+				</array>
+				<array id="1">
+					<name>
+						<zh-CN>平均负载 5</zh-CN>
+						<en-US>Load avg 5</en-US>
+					</name>
+				</array>
+				<array id="2">
+					<name>
+						<zh-CN>平均负载 15</zh-CN>
+						<en-US>Load avg 15</en-US>
+					</name>
+				</array>
+			</series>
+		</lang>
+		<lang id="cpu">
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>处理器</zh-CN>
+						<en-US>CPU</en-US>
+					</name>
+				</array>
+			</series>
+		</lang>
+		<lang id="memory">
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>虚拟内存</zh-CN>
+						<en-US>Virtual memory</en-US>
+					</name>
+				</array>
+				<array id="1">
+					<name>
+						<zh-CN>交换空间</zh-CN>
+						<en-US>Swap memory</en-US>
+					</name>
+				</array>
+			</series>
+		</lang>
+		<lang id="connections">
+			<series>
+				<array id="0">
+					<name>TCP</name>
+				</array>
+				<array id="1">
+					<name>UDP</name>
+				</array>
+			</series>
+		</lang>
+		<lang id="bandwidth">
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>入口</zh-CN>
+						<en-US>In</en-US>
+					</name>
+				</array>
+				<array id="1">
+					<name>
+						<zh-CN>出口</zh-CN>
+						<en-US>Out</en-US>
+					</name>
+				</array>
+			</series>
+		</lang>
+		<lang id="flow">
+			<legend>
+				<data>
+					<array id="0">
+						<zh-CN>出口</zh-CN>
+						<en-US>Out</en-US>
+					</array>
+					<array id="1">
+						<zh-CN>入口</zh-CN>
+						<en-US>In</en-US>
+					</array>
+				</data>
+			</legend>
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>流量统计</zh-CN>
+						<en-US>Traffic</en-US>
+					</name>
+					<data>
+						<array id="0">
+							<name>
+								<zh-CN>入口</zh-CN>
+								<en-US>In</en-US>
+							</name>
+						</array>
+						<array id="1">
+							<name>
+								<zh-CN>出口</zh-CN>
+								<en-US>Out</en-US>
+							</name>
+						</array>
+					</data>
+				</array>
+			</series>
+		</lang>
+		<lang id="counts">
+			<legend>
+				<data>
+					<array id="0">
+						<zh-CN>域名转发</zh-CN>
+						<en-US>HOST</en-US>
+					</array>
+					<array id="1">
+						<zh-CN>TCP 隧道</zh-CN>
+						<en-US>TCP</en-US>
+					</array>
+					<array id="2">
+						<zh-CN>UDP 隧道</zh-CN>
+						<en-US>UDP</en-US>
+					</array>
+					<array id="3">
+						<zh-CN>HTTP 代理</zh-CN>
+						<en-US>HTTP</en-US>
+					</array>
+					<array id="4">
+						<zh-CN>SOCKS 代理</zh-CN>
+						<en-US>SOCKS 5</en-US>
+					</array>
+					<array id="5">
+						<zh-CN>私密代理</zh-CN>
+						<en-US>Secret</en-US>
+					</array>
+					<array id="6">
+						<zh-CN>P2P 连接</zh-CN>
+						<en-US>P2P</en-US>
+					</array>
+				</data>
+			</legend>
+			<series>
+				<array id="0">
+					<name>
+						<zh-CN>协议类型</zh-CN>
+						<en-US>Tcheme type</en-US>
+					</name>
+					<data>
+						<array id="0">
+							<name>
+								<zh-CN>域名转发</zh-CN>
+								<en-US>HOST</en-US>
+							</name>
+						</array>
+						<array id="1">
+							<name>
+								<zh-CN>TCP 隧道</zh-CN>
+								<en-US>TCP</en-US>
+							</name>
+						</array>
+						<array id="2">
+							<name>
+								<zh-CN>UDP 隧道</zh-CN>
+								<en-US>UDP</en-US>
+							</name>
+						</array>
+						<array id="3">
+							<name>
+								<zh-CN>HTTP 代理</zh-CN>
+								<en-US>HTTP</en-US>
+							</name>
+						</array>
+						<array id="4">
+							<name>
+								<zh-CN>SOCKS 代理</zh-CN>
+								<en-US>SOCKS 5</en-US>
+							</name>
+						</array>
+						<array id="5">
+							<name>
+								<zh-CN>私密代理</zh-CN>
+								<en-US>Secret</en-US>
+							</name>
+						</array>
+						<array id="6">
+							<name>
+								<zh-CN>P2P 连接</zh-CN>
+								<en-US>P2P</en-US>
+							</name>
+						</array>
+					</data>
+				</array>
+			</series>
+		</lang>
+
+
+	</charts>
+
+	<lang id="info-globalparamsdesc">
+		<zh-CN>集中管理可热更新的服务端参数，保存后立即生效，无需重启</zh-CN>
+		<en-US>Manage hot-reloadable server settings. Changes take effect immediately after saving, no restart required.</en-US>
+	</lang>
+	<lang id="info-applyimmediately">
+		<zh-CN>保存后立即生效，无需重启</zh-CN>
+		<en-US>Takes effect immediately after saving, no restart required</en-US>
+	</lang>
+	<lang id="word-basicsettings">
+		<zh-CN>基础设置</zh-CN>
+		<en-US>Basic settings</en-US>
+	</lang>
+	<lang id="word-securitysettings">
+		<zh-CN>安全设置</zh-CN>
+		<en-US>Security</en-US>
+	</lang>
+	<lang id="word-clientsettings">
+		<zh-CN>客户端能力</zh-CN>
+		<en-US>Client capabilities</en-US>
+	</lang>
+	<lang id="word-loginsettings">
+		<zh-CN>登录与账号</zh-CN>
+		<en-US>Login &amp; accounts</en-US>
+	</lang>
+	<lang id="word-displaysettings">
+		<zh-CN>展示与高级</zh-CN>
+		<en-US>Display &amp; advanced</en-US>
+	</lang>
+	<lang id="word-iplimit">
+		<zh-CN>IP 校验</zh-CN>
+		<en-US>IP verification</en-US>
+	</lang>
+	<lang id="info-iplimittips">
+		<zh-CN>开启后，客户端必须完成 IP 授权后才能建立隧道</zh-CN>
+		<en-US>When enabled, clients must complete IP authorization before tunnels can be created</en-US>
+	</lang>
+	<lang id="word-allowports">
+		<zh-CN>允许端口</zh-CN>
+		<en-US>Allowed ports</en-US>
+	</lang>
+	<lang id="info-allowportstips">
+		<zh-CN>例如 9001-9009,10001；留空表示不限制</zh-CN>
+		<en-US>e.g. 9001-9009,10001; leave empty for no restriction</en-US>
+	</lang>
+	<lang id="word-showhttpport">
+		<zh-CN>显示 HTTP 代理端口</zh-CN>
+		<en-US>Show HTTP proxy port</en-US>
+	</lang>
+	<lang id="info-showhttptips">
+		<zh-CN>在管理面板中展示 HTTP 代理端口</zh-CN>
+		<en-US>Show the HTTP proxy port in the admin panel</en-US>
+	</lang>
+	<lang id="word-allowflowlimit">
+		<zh-CN>允许流量限制</zh-CN>
+		<en-US>Allow flow limit</en-US>
+	</lang>
+	<lang id="info-allowflowlimittips">
+		<zh-CN>在客户端编辑页开放流量上限设置</zh-CN>
+		<en-US>Allow setting a flow limit on the client edit page</en-US>
+	</lang>
+	<lang id="word-allowratelimit">
+		<zh-CN>允许限速</zh-CN>
+		<en-US>Allow rate limit</en-US>
+	</lang>
+	<lang id="info-allowratelimittips">
+		<zh-CN>在客户端编辑页开放限速设置</zh-CN>
+		<en-US>Allow setting a rate limit on the client edit page</en-US>
+	</lang>
+	<lang id="word-allowconnlimit">
+		<zh-CN>允许连接数限制</zh-CN>
+		<en-US>Allow connection limit</en-US>
+	</lang>
+	<lang id="info-allowconnlimittips">
+		<zh-CN>在客户端编辑页开放最大连接数设置</zh-CN>
+		<en-US>Allow setting max connections on the client edit page</en-US>
+	</lang>
+	<lang id="word-allowtunnellimit">
+		<zh-CN>允许隧道数限制</zh-CN>
+		<en-US>Allow tunnel limit</en-US>
+	</lang>
+	<lang id="info-allowtunnellimittips">
+		<zh-CN>在客户端编辑页开放最大隧道数设置</zh-CN>
+		<en-US>Allow setting max tunnels on the client edit page</en-US>
+	</lang>
+	<lang id="word-allowmultiip">
+		<zh-CN>一隧道多 IP</zh-CN>
+		<en-US>Multiple IPs per tunnel</en-US>
+	</lang>
+	<lang id="info-allowmultiipstips">
+		<zh-CN>允许为单个隧道配置多个服务端 IP</zh-CN>
+		<en-US>Allow multiple server IPs for one tunnel</en-US>
+	</lang>
+	<lang id="word-allowlocalproxy">
+		<zh-CN>允许本地代理</zh-CN>
+		<en-US>Allow local proxy</en-US>
+	</lang>
+	<lang id="info-allowlocalproxytips">
+		<zh-CN>允许隧道直接使用服务端本地代理</zh-CN>
+		<en-US>Allow tunnels to use the local proxy on the server</en-US>
+	</lang>
+	<lang id="word-allowuserlogin">
+		<zh-CN>客户端账号登录</zh-CN>
+		<en-US>Client account login</en-US>
+	</lang>
+	<lang id="info-allowuserlogintips">
+		<zh-CN>允许客户端使用自己的账号登录管理面板</zh-CN>
+		<en-US>Allow clients to log in to the admin panel with their own accounts</en-US>
+	</lang>
+	<lang id="word-allowuserregister">
+		<zh-CN>允许注册</zh-CN>
+		<en-US>Allow registration</en-US>
+	</lang>
+	<lang id="info-allowuserregistertips">
+		<zh-CN>允许在登录页注册新账号</zh-CN>
+		<en-US>Allow registering new accounts on the login page</en-US>
+	</lang>
+	<lang id="word-allowuserchangeusername">
+		<zh-CN>允许修改用户名</zh-CN>
+		<en-US>Allow username change</en-US>
+	</lang>
+	<lang id="info-allowuserchangeusernametips">
+		<zh-CN>允许客户端修改自己的登录用户名</zh-CN>
+		<en-US>Allow clients to change their own login username</en-US>
+	</lang>
+	<lang id="info-captchatips">
+		<zh-CN>登录时需要输入图形验证码</zh-CN>
+		<en-US>Require a captcha when logging in</en-US>
+	</lang>
+	<lang id="word-systeminfo">
+		<zh-CN>系统监控图表</zh-CN>
+		<en-US>System info charts</en-US>
+	</lang>
+	<lang id="info-systeminfotips">
+		<zh-CN>在仪表盘展示 CPU、内存、负载等图表</zh-CN>
+		<en-US>Show CPU, memory and load charts on the dashboard</en-US>
+	</lang>
+	<lang id="word-addoriginheader">
+		<zh-CN>注入真实 IP 头</zh-CN>
+		<en-US>Add real IP headers</en-US>
+	</lang>
+	<lang id="info-addoriginheadertips">
+		<zh-CN>转发请求时写入 X-Forwarded-For 和 X-Real-IP</zh-CN>
+		<en-US>Set X-Forwarded-For and X-Real-IP when forwarding requests</en-US>
+	</lang>
+	<lang id="info-requiredfields">
+		<zh-CN>请填写必填项</zh-CN>
+		<en-US>Please fill in the required fields</en-US>
+	</lang>
+	<lang id="word-formbasic">
+		<zh-CN>基础信息</zh-CN>
+		<en-US>Basic info</en-US>
+	</lang>
+	<lang id="word-formauth">
+		<zh-CN>认证与登录</zh-CN>
+		<en-US>Authentication</en-US>
+	</lang>
+	<lang id="word-formaccess">
+		<zh-CN>访问控制</zh-CN>
+		<en-US>Access control</en-US>
+	</lang>
+	<lang id="word-formother">
+		<zh-CN>其他</zh-CN>
+		<en-US>Other</en-US>
+	</lang>
+	<lang id="word-formconnection">
+		<zh-CN>连接设置</zh-CN>
+		<en-US>Connection</en-US>
+	</lang>
+	<lang id="word-formadvanced">
+		<zh-CN>高级设置</zh-CN>
+		<en-US>Advanced</en-US>
+	</lang>
+	<lang id="word-formhttps">
+		<zh-CN>HTTPS 设置</zh-CN>
+		<en-US>HTTPS</en-US>
+	</lang>
+	<lang id="word-formforward">
+		<zh-CN>转发设置</zh-CN>
+		<en-US>Forwarding</en-US>
+	</lang>
+	<lang id="word-belongclient">
+		<zh-CN>所属客户端</zh-CN>
+		<en-US>Client</en-US>
+	</lang>
+	<lang id="ui-001">
+		<zh-CN>NPS 控制台</zh-CN>
+		<en-US>NPS Console</en-US>
+	</lang>
+	<lang id="ui-002">
+		<zh-CN>NPS 轻量控制台</zh-CN>
+		<en-US>NPS Lite Console</en-US>
+	</lang>
+	<lang id="ui-003">
+		<zh-CN>轻量控制台</zh-CN>
+		<en-US>Lite Console</en-US>
+	</lang>
+	<lang id="ui-004">
+		<zh-CN>轻量后台 · 省流量版</zh-CN>
+		<en-US>Lite admin · low bandwidth</en-US>
+	</lang>
+	<lang id="ui-005">
+		<zh-CN>仪表盘</zh-CN>
+		<en-US>Dashboard</en-US>
+	</lang>
+	<lang id="ui-006">
+		<zh-CN>客户端</zh-CN>
+		<en-US>Client</en-US>
+	</lang>
+	<lang id="ui-007">
+		<zh-CN>域名</zh-CN>
+		<en-US>Domains</en-US>
+	</lang>
+	<lang id="ui-008">
+		<zh-CN>HTTP代理</zh-CN>
+		<en-US>HTTP proxy</en-US>
+	</lang>
+	<lang id="ui-009">
+		<zh-CN>密钥</zh-CN>
+		<en-US>Secret</en-US>
+	</lang>
+	<lang id="ui-010">
+		<zh-CN>文件</zh-CN>
+		<en-US>File</en-US>
+	</lang>
+	<lang id="ui-011">
+		<zh-CN>设置</zh-CN>
+		<en-US>Settings</en-US>
+	</lang>
+	<lang id="ui-012">
+		<zh-CN>帮助</zh-CN>
+		<en-US>Help</en-US>
+	</lang>
+	<lang id="ui-013">
+		<zh-CN>管理员</zh-CN>
+		<en-US>Admin</en-US>
+	</lang>
+	<lang id="ui-014">
+		<zh-CN>退出</zh-CN>
+		<en-US>Logout</en-US>
+	</lang>
+	<lang id="ui-015">
+		<zh-CN>菜单</zh-CN>
+		<en-US>Menu</en-US>
+	</lang>
+	<lang id="ui-016">
+		<zh-CN>全选</zh-CN>
+		<en-US>Select all</en-US>
+	</lang>
+	<lang id="ui-017">
+		<zh-CN>操作</zh-CN>
+		<en-US>Actions</en-US>
+	</lang>
+	<lang id="ui-018">
+		<zh-CN>刷新</zh-CN>
+		<en-US>Refresh</en-US>
+	</lang>
+	<lang id="ui-019">
+		<zh-CN>批量删除</zh-CN>
+		<en-US>Batch delete</en-US>
+	</lang>
+	<lang id="ui-020">
+		<zh-CN>返回</zh-CN>
+		<en-US>Back</en-US>
+	</lang>
+	<lang id="ui-021">
+		<zh-CN>取消</zh-CN>
+		<en-US>Cancel</en-US>
+	</lang>
+	<lang id="ui-022">
+		<zh-CN>保存</zh-CN>
+		<en-US>Save</en-US>
+	</lang>
+	<lang id="ui-023">
+		<zh-CN>保存修改</zh-CN>
+		<en-US>Save changes</en-US>
+	</lang>
+	<lang id="ui-024">
+		<zh-CN>保存设置</zh-CN>
+		<en-US>Save settings</en-US>
+	</lang>
+	<lang id="ui-025">
+		<zh-CN>创建</zh-CN>
+		<en-US>Create</en-US>
+	</lang>
+	<lang id="ui-026">
+		<zh-CN>重新加载</zh-CN>
+		<en-US>Reload</en-US>
+	</lang>
+	<lang id="ui-027">
+		<zh-CN>默认</zh-CN>
+		<en-US>Default</en-US>
+	</lang>
+	<lang id="ui-028">
+		<zh-CN>可选</zh-CN>
+		<en-US>Optional</en-US>
+	</lang>
+	<lang id="ui-029">
+		<zh-CN>类型</zh-CN>
+		<en-US>Type</en-US>
+	</lang>
+	<lang id="ui-030">
+		<zh-CN>协议</zh-CN>
+		<en-US>Protocol</en-US>
+	</lang>
+	<lang id="ui-031">
+		<zh-CN>端口</zh-CN>
+		<en-US>Port</en-US>
+	</lang>
+	<lang id="ui-032">
+		<zh-CN>速率</zh-CN>
+		<en-US>Rate</en-US>
+	</lang>
+	<lang id="ui-033">
+		<zh-CN>上行</zh-CN>
+		<en-US>Upload</en-US>
+	</lang>
+	<lang id="ui-034">
+		<zh-CN>下行</zh-CN>
+		<en-US>Download</en-US>
+	</lang>
+	<lang id="ui-035">
+		<zh-CN>状态</zh-CN>
+		<en-US>Status</en-US>
+	</lang>
+	<lang id="ui-036">
+		<zh-CN>运行</zh-CN>
+		<en-US>Running</en-US>
+	</lang>
+	<lang id="ui-037">
+		<zh-CN>已停止</zh-CN>
+		<en-US>Stopped</en-US>
+	</lang>
+	<lang id="ui-038">
+		<zh-CN>停止</zh-CN>
+		<en-US>Stop</en-US>
+	</lang>
+	<lang id="ui-039">
+		<zh-CN>启动</zh-CN>
+		<en-US>Start</en-US>
+	</lang>
+	<lang id="ui-040">
+		<zh-CN>启用</zh-CN>
+		<en-US>Enable</en-US>
+	</lang>
+	<lang id="ui-041">
+		<zh-CN>停用</zh-CN>
+		<en-US>Disable</en-US>
+	</lang>
+	<lang id="ui-042">
+		<zh-CN>已启用</zh-CN>
+		<en-US>Enabled</en-US>
+	</lang>
+	<lang id="ui-043">
+		<zh-CN>已停用</zh-CN>
+		<en-US>Disabled</en-US>
+	</lang>
+	<lang id="ui-044">
+		<zh-CN>在线</zh-CN>
+		<en-US>Online</en-US>
+	</lang>
+	<lang id="ui-045">
+		<zh-CN>离线</zh-CN>
+		<en-US>Offline</en-US>
+	</lang>
+	<lang id="ui-046">
+		<zh-CN>是</zh-CN>
+		<en-US>Yes</en-US>
+	</lang>
+	<lang id="ui-047">
+		<zh-CN>否</zh-CN>
+		<en-US>No</en-US>
+	</lang>
+	<lang id="ui-048">
+		<zh-CN>开启</zh-CN>
+		<en-US>On</en-US>
+	</lang>
+	<lang id="ui-049">
+		<zh-CN>关闭</zh-CN>
+		<en-US>Off</en-US>
+	</lang>
+	<lang id="ui-050">
+		<zh-CN>加密</zh-CN>
+		<en-US>Encrypt</en-US>
+	</lang>
+	<lang id="ui-051">
+		<zh-CN>压缩</zh-CN>
+		<en-US>Compress</en-US>
+	</lang>
+	<lang id="ui-052">
+		<zh-CN>连接</zh-CN>
+		<en-US>Connection</en-US>
+	</lang>
+	<lang id="ui-053">
+		<zh-CN>地址</zh-CN>
+		<en-US>Address</en-US>
+	</lang>
+	<lang id="ui-054">
+		<zh-CN>本地地址</zh-CN>
+		<en-US>LAN address</en-US>
+	</lang>
+	<lang id="ui-055">
+		<zh-CN>目标</zh-CN>
+		<en-US>Target</en-US>
+	</lang>
+	<lang id="ui-056">
+		<zh-CN>目标地址</zh-CN>
+		<en-US>Target</en-US>
+	</lang>
+	<lang id="ui-057">
+		<zh-CN>路径</zh-CN>
+		<en-US>Path</en-US>
+	</lang>
+	<lang id="ui-058">
+		<zh-CN>协议版本</zh-CN>
+		<en-US>Protocol version</en-US>
+	</lang>
+	<lang id="ui-059">
+		<zh-CN>编辑</zh-CN>
+		<en-US>Edit</en-US>
+	</lang>
+	<lang id="ui-060">
+		<zh-CN>删除</zh-CN>
+		<en-US>Delete</en-US>
+	</lang>
+	<lang id="ui-061">
+		<zh-CN>复制</zh-CN>
+		<en-US>Copy</en-US>
+	</lang>
+	<lang id="ui-062">
+		<zh-CN>详情</zh-CN>
+		<en-US>Details</en-US>
+	</lang>
+	<lang id="ui-063">
+		<zh-CN>复制成功</zh-CN>
+		<en-US>Copied</en-US>
+	</lang>
+	<lang id="ui-064">
+		<zh-CN>复制失败</zh-CN>
+		<en-US>Copy failed</en-US>
+	</lang>
+	<lang id="ui-065">
+		<zh-CN>已复制</zh-CN>
+		<en-US>Copied</en-US>
+	</lang>
+	<lang id="ui-066">
+		<zh-CN>失败</zh-CN>
+		<en-US>Failed</en-US>
+	</lang>
+	<lang id="ui-067">
+		<zh-CN>加载中…</zh-CN>
+		<en-US>Loading…</en-US>
+	</lang>
+	<lang id="ui-068">
+		<zh-CN>暂无数据</zh-CN>
+		<en-US>No data</en-US>
+	</lang>
+	<lang id="ui-069">
+		<zh-CN>加载失败：</zh-CN>
+		<en-US>Load failed: </en-US>
+	</lang>
+	<lang id="ui-070">
+		<zh-CN>复制失败：</zh-CN>
+		<en-US>Copy failed: </en-US>
+	</lang>
+	<lang id="ui-071">
+		<zh-CN>共 {n} 条</zh-CN>
+		<en-US>{n} items</en-US>
+	</lang>
+	<lang id="ui-072">
+		<zh-CN>上一页</zh-CN>
+		<en-US>Previous</en-US>
+	</lang>
+	<lang id="ui-073">
+		<zh-CN>下一页</zh-CN>
+		<en-US>Next</en-US>
+	</lang>
+	<lang id="ui-074">
+		<zh-CN>确定要执行该操作吗？</zh-CN>
+		<en-US>Are you sure you want to perform this operation?</en-US>
+	</lang>
+	<lang id="ui-075">
+		<zh-CN>确定要复制该隧道吗？</zh-CN>
+		<en-US>Are you sure you want to copy this tunnel?</en-US>
+	</lang>
+	<lang id="ui-076">
+		<zh-CN>确定删除选中的 {n} 项吗？</zh-CN>
+		<en-US>Are you sure you want to delete the {n} selected items?</en-US>
+	</lang>
+	<lang id="ui-077">
+		<zh-CN>请先勾选要删除的项</zh-CN>
+		<en-US>Please select items to delete first</en-US>
+	</lang>
+	<lang id="ui-078">
+		<zh-CN>已删除 {n} 项</zh-CN>
+		<en-US>Deleted {n} items</en-US>
+	</lang>
+	<lang id="ui-079">
+		<zh-CN>已删除 {ok} 项，失败 {fail} 项</zh-CN>
+		<en-US>Deleted {ok} items, failed {fail} items</en-US>
+	</lang>
+	<lang id="ui-080">
+		<zh-CN>+ 新增</zh-CN>
+		<en-US>+ Add</en-US>
+	</lang>
+	<lang id="ui-081">
+		<zh-CN>+ 新增客户端</zh-CN>
+		<en-US>+ Add client</en-US>
+	</lang>
+	<lang id="ui-082">
+		<zh-CN>+ 新增域名</zh-CN>
+		<en-US>+ Add domain</en-US>
+	</lang>
+	<lang id="ui-083">
+		<zh-CN>新增客户端</zh-CN>
+		<en-US>Add client</en-US>
+	</lang>
+	<lang id="ui-084">
+		<zh-CN>新增隧道</zh-CN>
+		<en-US>Add tunnel</en-US>
+	</lang>
+	<lang id="ui-085">
+		<zh-CN>新增域名</zh-CN>
+		<en-US>Add domain</en-US>
+	</lang>
+	<lang id="ui-086">
+		<zh-CN>编辑客户端</zh-CN>
+		<en-US>Edit client</en-US>
+	</lang>
+	<lang id="ui-087">
+		<zh-CN>编辑隧道</zh-CN>
+		<en-US>Edit tunnel</en-US>
+	</lang>
+	<lang id="ui-088">
+		<zh-CN>编辑域名</zh-CN>
+		<en-US>Edit domain</en-US>
+	</lang>
+	<lang id="ui-089">
+		<zh-CN>客户端列表</zh-CN>
+		<en-US>Client list</en-US>
+	</lang>
+	<lang id="ui-090">
+		<zh-CN>域名列表</zh-CN>
+		<en-US>Domain list</en-US>
+	</lang>
+	<lang id="ui-091">
+		<zh-CN>备注</zh-CN>
+		<en-US>Remark</en-US>
+	</lang>
+	<lang id="ui-092">
+		<zh-CN>版本</zh-CN>
+		<en-US>Version</en-US>
+	</lang>
+	<lang id="ui-093">
+		<zh-CN>到期时间</zh-CN>
+		<en-US>Expire time</en-US>
+	</lang>
+	<lang id="ui-094">
+		<zh-CN>流量上限 (M)</zh-CN>
+		<en-US>Flow limit (M)</en-US>
+	</lang>
+	<lang id="ui-095">
+		<zh-CN>速率限制 (KB/s)</zh-CN>
+		<en-US>Rate limit (KB/s)</en-US>
+	</lang>
+	<lang id="ui-096">
+		<zh-CN>最大连接数</zh-CN>
+		<en-US>Max connections</en-US>
+	</lang>
+	<lang id="ui-097">
+		<zh-CN>最大隧道数</zh-CN>
+		<en-US>Max tunnels</en-US>
+	</lang>
+	<lang id="ui-098">
+		<zh-CN>最大连接</zh-CN>
+		<en-US>Max connections</en-US>
+	</lang>
+	<lang id="ui-099">
+		<zh-CN>最大隧道</zh-CN>
+		<en-US>Max tunnels</en-US>
+	</lang>
+	<lang id="ui-100">
+		<zh-CN>当前连接</zh-CN>
+		<en-US>Current connections</en-US>
+	</lang>
+	<lang id="ui-101">
+		<zh-CN>流量上限</zh-CN>
+		<en-US>Flow limit</en-US>
+	</lang>
+	<lang id="ui-102">
+		<zh-CN>速率限制</zh-CN>
+		<en-US>Rate limit</en-US>
+	</lang>
+	<lang id="ui-103">
+		<zh-CN>留空不限</zh-CN>
+		<en-US>Leave empty for unlimited</en-US>
+	</lang>
+	<lang id="ui-104">
+		<zh-CN>留空自动生成</zh-CN>
+		<en-US>Leave empty to auto-generate</en-US>
+	</lang>
+	<lang id="ui-105">
+		<zh-CN>如 2026-12-31 23:59:59，留空永不过期</zh-CN>
+		<en-US>e.g. 2026-12-31 23:59:59, leave empty for never expires</en-US>
+	</lang>
+	<lang id="ui-106">
+		<zh-CN>如：家里 NAS</zh-CN>
+		<en-US>e.g. Home NAS</en-US>
+	</lang>
+	<lang id="ui-107">
+		<zh-CN>连接密钥</zh-CN>
+		<en-US>Verify key</en-US>
+	</lang>
+	<lang id="ui-108">
+		<zh-CN>Web 用户名</zh-CN>
+		<en-US>Web username</en-US>
+	</lang>
+	<lang id="ui-109">
+		<zh-CN>Web 密码</zh-CN>
+		<en-US>Web password</en-US>
+	</lang>
+	<lang id="ui-110">
+		<zh-CN>子账号登录名</zh-CN>
+		<en-US>Sub-account login name</en-US>
+	</lang>
+	<lang id="ui-111">
+		<zh-CN>子账号密码</zh-CN>
+		<en-US>Sub-account password</en-US>
+	</lang>
+	<lang id="ui-112">
+		<zh-CN>Basic 用户名</zh-CN>
+		<en-US>Basic username</en-US>
+	</lang>
+	<lang id="ui-113">
+		<zh-CN>Basic 密码</zh-CN>
+		<en-US>Basic password</en-US>
+	</lang>
+	<lang id="ui-114">
+		<zh-CN>代理认证用户，可空</zh-CN>
+		<en-US>Proxy auth username, optional</en-US>
+	</lang>
+	<lang id="ui-115">
+		<zh-CN>代理认证密码，可空</zh-CN>
+		<en-US>Proxy auth password, optional</en-US>
+	</lang>
+	<lang id="ui-116">
+		<zh-CN>按配置连接</zh-CN>
+		<en-US>Allow config connection</en-US>
+	</lang>
+	<lang id="ui-117">
+		<zh-CN>IP 白名单</zh-CN>
+		<en-US>IP whitelist</en-US>
+	</lang>
+	<lang id="ui-118">
+		<zh-CN>IP 白名单列表</zh-CN>
+		<en-US>IP whitelist entries</en-US>
+	</lang>
+	<lang id="ui-119">
+		<zh-CN>IP 黑名单</zh-CN>
+		<en-US>IP blacklist</en-US>
+	</lang>
+	<lang id="ui-120">
+		<zh-CN>白名单授权密码</zh-CN>
+		<en-US>Whitelist authorization password</en-US>
+	</lang>
+	<lang id="ui-121">
+		<zh-CN>开启 IP 白名单时填写</zh-CN>
+		<en-US>Required when IP whitelist is on</en-US>
+	</lang>
+	<lang id="ui-122">
+		<zh-CN>白名单列表</zh-CN>
+		<en-US>Whitelist entries</en-US>
+	</lang>
+	<lang id="ui-123">
+		<zh-CN>黑名单列表</zh-CN>
+		<en-US>Blacklist entries</en-US>
+	</lang>
+	<lang id="ui-124">
+		<zh-CN>每行一个 IP</zh-CN>
+		<en-US>One IP per line</en-US>
+	</lang>
+	<lang id="ui-125">
+		<zh-CN>不限</zh-CN>
+		<en-US>Never</en-US>
+	</lang>
+	<lang id="ui-126">
+		<zh-CN>公共密钥</zh-CN>
+		<en-US>Public key</en-US>
+	</lang>
+	<lang id="ui-127">
+		<zh-CN>展开后加载该客户端的隧道与域名…</zh-CN>
+		<en-US>Expand to load tunnels and domains for this client…</en-US>
+	</lang>
+	<lang id="ui-128">
+		<zh-CN>加载隧道/域名中…</zh-CN>
+		<en-US>Loading tunnels/domains…</en-US>
+	</lang>
+	<lang id="ui-129">
+		<zh-CN>未配置隧道</zh-CN>
+		<en-US>No tunnels configured</en-US>
+	</lang>
+	<lang id="ui-130">
+		<zh-CN>未配置域名</zh-CN>
+		<en-US>No domains configured</en-US>
+	</lang>
+	<lang id="ui-131">
+		<zh-CN>搜索备注/密钥/地址</zh-CN>
+		<en-US>Search remark/key/address</en-US>
+	</lang>
+	<lang id="ui-132">
+		<zh-CN>搜索备注/端口</zh-CN>
+		<en-US>Search remark/port</en-US>
+	</lang>
+	<lang id="ui-133">
+		<zh-CN>搜索域名/备注</zh-CN>
+		<en-US>Search domain/remark</en-US>
+	</lang>
+	<lang id="ui-134">
+		<zh-CN>创建时间</zh-CN>
+		<en-US>Created at</en-US>
+	</lang>
+	<lang id="ui-135">
+		<zh-CN>最后在线</zh-CN>
+		<en-US>Last online</en-US>
+	</lang>
+	<lang id="ui-136">
+		<zh-CN>快速命令</zh-CN>
+		<en-US>Quick command</en-US>
+	</lang>
+	<lang id="ui-137">
+		<zh-CN>TLS 快速命令</zh-CN>
+		<en-US>TLS quick command</en-US>
+	</lang>
+	<lang id="ui-138">
+		<zh-CN>客户端命令</zh-CN>
+		<en-US>Client command</en-US>
+	</lang>
+	<lang id="ui-139">
+		<zh-CN>客户端命令 (TLS)</zh-CN>
+		<en-US>Client command (TLS)</en-US>
+	</lang>
+	<lang id="ui-140">
+		<zh-CN>服务端端口</zh-CN>
+		<en-US>Server port</en-US>
+	</lang>
+	<lang id="ui-141">
+		<zh-CN>监听 IP</zh-CN>
+		<en-US>Listen IP</en-US>
+	</lang>
+	<lang id="ui-142">
+		<zh-CN>例如 9001</zh-CN>
+		<en-US>e.g. 9001</en-US>
+	</lang>
+	<lang id="ui-143">
+		<zh-CN>例如 127.0.0.1:8080，可多行</zh-CN>
+		<en-US>e.g. 127.0.0.1:8080, multiple lines allowed</en-US>
+	</lang>
+	<lang id="ui-144">
+		<zh-CN>所属客户端 ID</zh-CN>
+		<en-US>Client ID</en-US>
+	</lang>
+	<lang id="ui-145">
+		<zh-CN>代理到本地</zh-CN>
+		<en-US>Proxy to local</en-US>
+	</lang>
+	<lang id="ui-146">
+		<zh-CN>文件服务</zh-CN>
+		<en-US>File server</en-US>
+	</lang>
+	<lang id="ui-147">
+		<zh-CN>文件服务根目录</zh-CN>
+		<en-US>File server root directory</en-US>
+	</lang>
+	<lang id="ui-148">
+		<zh-CN>剥离前缀</zh-CN>
+		<en-US>Strip prefix</en-US>
+	</lang>
+	<lang id="ui-149">
+		<zh-CN>例如 /static</zh-CN>
+		<en-US>e.g. /static</en-US>
+	</lang>
+	<lang id="ui-150">
+		<zh-CN>访问密钥</zh-CN>
+		<en-US>Access key</en-US>
+	</lang>
+	<lang id="ui-151">
+		<zh-CN>密钥访问</zh-CN>
+		<en-US>Secret access</en-US>
+	</lang>
+	<lang id="ui-152">
+		<zh-CN>密钥访问/P2P 用</zh-CN>
+		<en-US>For secret access/P2P</en-US>
+	</lang>
+	<lang id="ui-153">
+		<zh-CN>HTTP 代理</zh-CN>
+		<en-US>HTTP proxy</en-US>
+	</lang>
+	<lang id="ui-154">
+		<zh-CN>本地路径</zh-CN>
+		<en-US>Local path</en-US>
+	</lang>
+	<lang id="ui-155">
+		<zh-CN>HTTPS 证书</zh-CN>
+		<en-US>HTTPS certificate</en-US>
+	</lang>
+	<lang id="ui-156">
+		<zh-CN>HTTPS 私钥</zh-CN>
+		<en-US>HTTPS private key</en-US>
+	</lang>
+	<lang id="ui-157">
+		<zh-CN>证书文件路径，或粘贴证书内容（-----BEGIN...）</zh-CN>
+		<en-US>Certificate file path, or paste certificate content (-----BEGIN...)</en-US>
+	</lang>
+	<lang id="ui-158">
+		<zh-CN>私钥文件路径，或粘贴私钥内容（-----BEGIN...）</zh-CN>
+		<en-US>Private key file path, or paste private key content (-----BEGIN...)</en-US>
+	</lang>
+	<lang id="ui-159">
+		<zh-CN>自动 HTTPS (301)</zh-CN>
+		<en-US>Auto HTTPS (301)</en-US>
+	</lang>
+	<lang id="ui-160">
+		<zh-CN>自动 HTTPS</zh-CN>
+		<en-US>Auto HTTPS</en-US>
+	</lang>
+	<lang id="ui-161">
+		<zh-CN>URL 路由</zh-CN>
+		<en-US>URL route</en-US>
+	</lang>
+	<lang id="ui-162">
+		<zh-CN>例如 / 或 /api</zh-CN>
+		<en-US>e.g. / or /api</en-US>
+	</lang>
+	<lang id="ui-163">
+		<zh-CN>请求头</zh-CN>
+		<en-US>Request headers</en-US>
+	</lang>
+	<lang id="ui-164">
+		<zh-CN>每行一个，如 Cache-Control: no-cache</zh-CN>
+		<en-US>One per line, e.g. Cache-Control: no-cache</en-US>
+	</lang>
+	<lang id="ui-165">
+		<zh-CN>请求 Host</zh-CN>
+		<en-US>Request Host</en-US>
+	</lang>
+	<lang id="ui-166">
+		<zh-CN>在客户端下添加域名，填写域名（如 a.example.com）和目标地址（如 127.0.0.1:81）。</zh-CN>
+		<en-US>Add a domain under the client with the domain (e.g. a.example.com) and target (e.g. 127.0.0.1:81).</en-US>
+	</lang>
+	<lang id="ui-167">
+		<zh-CN>例如 app.example.com</zh-CN>
+		<en-US>e.g. app.example.com</en-US>
+	</lang>
+	<lang id="ui-168">
+		<zh-CN>域名管理</zh-CN>
+		<en-US>Domain management</en-US>
+	</lang>
+	<lang id="ui-169">
+		<zh-CN>域名数量</zh-CN>
+		<en-US>Domains</en-US>
+	</lang>
+	<lang id="ui-170">
+		<zh-CN>全局设置</zh-CN>
+		<en-US>Global settings</en-US>
+	</lang>
+	<lang id="ui-171">
+		<zh-CN>黑名单 IP</zh-CN>
+		<en-US>Blacklist IPs</en-US>
+	</lang>
+	<lang id="ui-172">
+		<zh-CN>例如 9001-9009,10001</zh-CN>
+		<en-US>e.g. 9001-9009,10001</en-US>
+	</lang>
+	<lang id="ui-173">
+		<zh-CN>用于生成客户端命令，可空</zh-CN>
+		<en-US>Used to build client commands, optional</en-US>
+	</lang>
+	<lang id="ui-174">
+		<zh-CN>服务端地址</zh-CN>
+		<en-US>Server address</en-US>
+	</lang>
+	<lang id="ui-175">
+		<zh-CN>IP 限制</zh-CN>
+		<en-US>IP restriction</en-US>
+	</lang>
+	<lang id="ui-176">
+		<zh-CN>显示 HTTP 代理端口</zh-CN>
+		<en-US>Show HTTP proxy port</en-US>
+	</lang>
+	<lang id="ui-177">
+		<zh-CN>允许流量限制</zh-CN>
+		<en-US>Allow flow limit</en-US>
+	</lang>
+	<lang id="ui-178">
+		<zh-CN>允许速率限制</zh-CN>
+		<en-US>Allow rate limit</en-US>
+	</lang>
+	<lang id="ui-179">
+		<zh-CN>允许连接数限制</zh-CN>
+		<en-US>Allow connection limit</en-US>
+	</lang>
+	<lang id="ui-180">
+		<zh-CN>允许隧道数限制</zh-CN>
+		<en-US>Allow tunnel limit</en-US>
+	</lang>
+	<lang id="ui-181">
+		<zh-CN>允许多 IP</zh-CN>
+		<en-US>Allow multiple IPs</en-US>
+	</lang>
+	<lang id="ui-182">
+		<zh-CN>允许本地代理</zh-CN>
+		<en-US>Allow local proxy</en-US>
+	</lang>
+	<lang id="ui-183">
+		<zh-CN>允许子账号登录</zh-CN>
+		<en-US>Allow client login</en-US>
+	</lang>
+	<lang id="ui-184">
+		<zh-CN>允许注册</zh-CN>
+		<en-US>Allow registration</en-US>
+	</lang>
+	<lang id="ui-185">
+		<zh-CN>允许改用户名</zh-CN>
+		<en-US>Allow username change</en-US>
+	</lang>
+	<lang id="ui-186">
+		<zh-CN>登录验证码</zh-CN>
+		<en-US>Login captcha</en-US>
+	</lang>
+	<lang id="ui-187">
+		<zh-CN>显示系统信息</zh-CN>
+		<en-US>System info charts</en-US>
+	</lang>
+	<lang id="ui-188">
+		<zh-CN>附加来源 IP 头</zh-CN>
+		<en-US>Add real IP headers</en-US>
+	</lang>
+	<lang id="ui-189">
+		<zh-CN>CPU 使用率</zh-CN>
+		<en-US>CPU usage</en-US>
+	</lang>
+	<lang id="ui-190">
+		<zh-CN>内存使用率</zh-CN>
+		<en-US>Memory usage</en-US>
+	</lang>
+	<lang id="ui-191">
+		<zh-CN>系统负载</zh-CN>
+		<en-US>System load</en-US>
+	</lang>
+	<lang id="ui-192">
+		<zh-CN>在线客户端</zh-CN>
+		<en-US>Online clients</en-US>
+	</lang>
+	<lang id="ui-193">
+		<zh-CN>当前连接数</zh-CN>
+		<en-US>Current connections</en-US>
+	</lang>
+	<lang id="ui-194">
+		<zh-CN>总上行流量</zh-CN>
+		<en-US>Total upload</en-US>
+	</lang>
+	<lang id="ui-195">
+		<zh-CN>总下行流量</zh-CN>
+		<en-US>Total download</en-US>
+	</lang>
+	<lang id="ui-196">
+		<zh-CN>服务版本</zh-CN>
+		<en-US>Version</en-US>
+	</lang>
+	<lang id="ui-197">
+		<zh-CN>服务信息</zh-CN>
+		<en-US>Server info</en-US>
+	</lang>
+	<lang id="ui-198">
+		<zh-CN>桥接方式</zh-CN>
+		<en-US>Bridge mode</en-US>
+	</lang>
+	<lang id="ui-199">
+		<zh-CN>HTTP 代理端口</zh-CN>
+		<en-US>HTTP proxy port</en-US>
+	</lang>
+	<lang id="ui-200">
+		<zh-CN>HTTPS 代理端口</zh-CN>
+		<en-US>HTTPS proxy port</en-US>
+	</lang>
+	<lang id="ui-201">
+		<zh-CN>系统监控</zh-CN>
+		<en-US>System monitor</en-US>
+	</lang>
+	<lang id="ui-202">
+		<zh-CN>负载</zh-CN>
+		<en-US>Load</en-US>
+	</lang>
+	<lang id="ui-203">
+		<zh-CN>处理器</zh-CN>
+		<en-US>CPU</en-US>
+	</lang>
+	<lang id="ui-204">
+		<zh-CN>内存</zh-CN>
+		<en-US>Memory</en-US>
+	</lang>
+	<lang id="ui-205">
+		<zh-CN>连接数（已建立）</zh-CN>
+		<en-US>Connections (established)</en-US>
+	</lang>
+	<lang id="ui-206">
+		<zh-CN>带宽</zh-CN>
+		<en-US>Bandwidth</en-US>
+	</lang>
+	<lang id="ui-207">
+		<zh-CN>流量与类型</zh-CN>
+		<en-US>Traffic &amp; types</en-US>
+	</lang>
+	<lang id="ui-208">
+		<zh-CN>流量统计</zh-CN>
+		<en-US>Traffic statistics</en-US>
+	</lang>
+	<lang id="ui-209">
+		<zh-CN>类型分布</zh-CN>
+		<en-US>Type distribution</en-US>
+	</lang>
+	<lang id="ui-210">
+		<zh-CN>快捷入口</zh-CN>
+		<en-US>Quick actions</en-US>
+	</lang>
+	<lang id="ui-211">
+		<zh-CN>客户端管理</zh-CN>
+		<en-US>Clients</en-US>
+	</lang>
+	<lang id="ui-212">
+		<zh-CN>TCP 隧道</zh-CN>
+		<en-US>TCP tunnels</en-US>
+	</lang>
+	<lang id="ui-213">
+		<zh-CN>UDP 隧道</zh-CN>
+		<en-US>UDP tunnels</en-US>
+	</lang>
+	<lang id="ui-214">
+		<zh-CN>1 分钟</zh-CN>
+		<en-US>1 min</en-US>
+	</lang>
+	<lang id="ui-215">
+		<zh-CN>5 分钟</zh-CN>
+		<en-US>5 min</en-US>
+	</lang>
+	<lang id="ui-216">
+		<zh-CN>15 分钟</zh-CN>
+		<en-US>15 min</en-US>
+	</lang>
+	<lang id="ui-217">
+		<zh-CN>平均负载 1</zh-CN>
+		<en-US>Load avg 1</en-US>
+	</lang>
+	<lang id="ui-218">
+		<zh-CN>平均负载 5</zh-CN>
+		<en-US>Load avg 5</en-US>
+	</lang>
+	<lang id="ui-219">
+		<zh-CN>平均负载 15</zh-CN>
+		<en-US>Load avg 15</en-US>
+	</lang>
+	<lang id="ui-220">
+		<zh-CN>交换分区</zh-CN>
+		<en-US>Swap</en-US>
+	</lang>
+	<lang id="ui-221">
+		<zh-CN>流入</zh-CN>
+		<en-US>In</en-US>
+	</lang>
+	<lang id="ui-222">
+		<zh-CN>流出</zh-CN>
+		<en-US>Out</en-US>
+	</lang>
+	<lang id="ui-223">
+		<zh-CN>虚拟内存</zh-CN>
+		<en-US>Virtual memory</en-US>
+	</lang>
+	<lang id="ui-224">
+		<zh-CN>登录 · NPS</zh-CN>
+		<en-US>NPS login</en-US>
+	</lang>
+	<lang id="ui-225">
+		<zh-CN>注册 · NPS</zh-CN>
+		<en-US>NPS register</en-US>
+	</lang>
+	<lang id="ui-226">
+		<zh-CN>用户名</zh-CN>
+		<en-US>Username</en-US>
+	</lang>
+	<lang id="ui-227">
+		<zh-CN>密码</zh-CN>
+		<en-US>Password</en-US>
+	</lang>
+	<lang id="ui-228">
+		<zh-CN>验证码</zh-CN>
+		<en-US>Captcha</en-US>
+	</lang>
+	<lang id="ui-229">
+		<zh-CN>请输入验证码</zh-CN>
+		<en-US>Enter captcha</en-US>
+	</lang>
+	<lang id="ui-230">
+		<zh-CN>登 录</zh-CN>
+		<en-US>Login</en-US>
+	</lang>
+	<lang id="ui-231">
+		<zh-CN>注册</zh-CN>
+		<en-US>Register</en-US>
+	</lang>
+	<lang id="ui-232">
+		<zh-CN>注册账号</zh-CN>
+		<en-US>Register account</en-US>
+	</lang>
+	<lang id="ui-233">
+		<zh-CN>返回登录</zh-CN>
+		<en-US>Back to login</en-US>
+	</lang>
+	<lang id="ui-234">
+		<zh-CN>登录失败</zh-CN>
+		<en-US>Login failed</en-US>
+	</lang>
+	<lang id="ui-235">
+		<zh-CN>网络错误，请重试</zh-CN>
+		<en-US>Network error, please retry</en-US>
+	</lang>
+	<lang id="ui-236">
+		<zh-CN>出错了</zh-CN>
+		<en-US>Error</en-US>
+	</lang>
+	<lang id="ui-237">
+		<zh-CN>请求的资源不存在或操作失败。</zh-CN>
+		<en-US>The requested resource does not exist or the operation failed.</en-US>
+	</lang>
+	<lang id="ui-238">
+		<zh-CN>返回首页</zh-CN>
+		<en-US>Back to home</en-US>
+	</lang>
+	<lang id="ui-239">
+		<zh-CN>使用说明</zh-CN>
+		<en-US>Help</en-US>
+	</lang>
+	<lang id="ui-240">
+		<zh-CN>官方文档</zh-CN>
+		<en-US>Official docs</en-US>
+	</lang>
+	<lang id="ui-241">
+		<zh-CN>连接方式</zh-CN>
+		<en-US>Connect command</en-US>
+	</lang>
+	<lang id="ui-242">
+		<zh-CN>域名解析模式</zh-CN>
+		<en-US>Domain resolution mode</en-US>
+	</lang>
+	<lang id="ui-243">
+		<zh-CN>HTTP 代理 / SOCKS5 / 文件服务</zh-CN>
+		<en-US>HTTP proxy / SOCKS5 / File server</en-US>
+	</lang>
+	<lang id="ui-244">
+		<zh-CN>TCP / UDP 隧道</zh-CN>
+		<en-US>TCP / UDP tunnels</en-US>
+	</lang>
+	<lang id="ui-245">
+		<zh-CN>密钥访问 / P2P</zh-CN>
+		<en-US>Secret access / P2P</en-US>
+	</lang>
+	<lang id="ui-246">
+		<zh-CN>适用场景：多个网站共用一台公网服务器，通过不同域名访问内网不同服务。</zh-CN>
+		<en-US>Use case: multiple websites share one public server and access different intranet services by domain.</en-US>
+	</lang>
+	<lang id="ui-247">
+		<zh-CN>将泛域名（例如 *.example.com）的 A 记录解析到服务器 IP。</zh-CN>
+		<en-US>Point the wildcard domain (e.g. *.example.com) A record to the server IP.</en-US>
+	</lang>
+	<lang id="ui-248">
+		<zh-CN>使用 http://a.example.com 或 https://a.example.com 访问，需要 HTTPS 时填写证书和私钥文件路径。</zh-CN>
+		<en-US>Visit http://a.example.com or https://a.example.com; for HTTPS fill in the certificate and private key paths.</en-US>
+	</lang>
+	<lang id="ui-249">
+		<zh-CN>TCP：适用于 SSH、远程桌面等。添加 TCP 隧道，填写服务端端口（如 8001）和目标地址（如 10.1.1.10:22），访问服务器对应端口即可转发到内网目标。</zh-CN>
+		<en-US>TCP: for SSH, remote desktop, etc. Add a TCP tunnel with server port (e.g. 8001) and target (e.g. 10.1.1.10:22); connect to that server port to reach the intranet target.</en-US>
+	</lang>
+	<lang id="ui-250">
+		<zh-CN>UDP：适用于 DNS、游戏等 UDP 服务。添加 UDP 隧道，填写服务端端口（如 53）和目标地址（如 10.1.1.10:53），将 DNS 指向服务器 IP 即可。</zh-CN>
+		<en-US>UDP: for DNS, games, etc. Add a UDP tunnel with server port (e.g. 53) and target (e.g. 10.1.1.10:53), then point DNS to the server IP.</en-US>
+	</lang>
+	<lang id="ui-251">
+		<zh-CN>HTTP 代理：添加 HTTP 代理隧道并填写监听端口（如 8004），在浏览器或客户端中配置 HTTP 代理为服务器 IP 和该端口即可访问内网 HTTP 服务。</zh-CN>
+		<en-US>HTTP proxy: add an HTTP proxy tunnel with a listen port (e.g. 8004), then set the HTTP proxy to the server IP and port in your browser or client.</en-US>
+	</lang>
+	<lang id="ui-252">
+		<zh-CN>SOCKS5：添加 SOCKS5 隧道并填写监听端口（如 8003），使用支持 SOCKS5 的客户端连接服务器 IP 和该端口，可访问内网 TCP/UDP 资源。</zh-CN>
+		<en-US>SOCKS5: add a SOCKS5 tunnel with a listen port (e.g. 8003), then connect a SOCKS5 client to the server IP and port to access intranet TCP/UDP resources.</en-US>
+	</lang>
+	<lang id="ui-253">
+		<zh-CN>文件服务：添加文件服务隧道，填写端口、本地路径和可选的剥离前缀，即可通过该端口访问指定目录。</zh-CN>
+		<en-US>File server: add a file server tunnel with port, local path and optional strip prefix to serve the directory on that port.</en-US>
+	</lang>
+	<lang id="ui-254">
+		<zh-CN>密钥访问：添加密钥访问隧道并设置访问密钥，通过隧道详情中的接入命令连接：</zh-CN>
+		<en-US>Secret access: add a secret access tunnel and set its password, then connect with the access command shown in tunnel details:</en-US>
+	</lang>
+	<lang id="ui-255">
+		<zh-CN>P2P：添加 P2P 隧道并设置访问密码，可使用隧道详情中的服务端/客户端命令在两端点之间建立点对点转发。</zh-CN>
+		<en-US>P2P: add a P2P tunnel with a password, then use the server/client commands in tunnel details to forward between the two endpoints.</en-US>
+	</lang>
+	<lang id="ui-256">
+		<zh-CN>服务端开启 TLS 时，在命令中增加 -tls_enable=true 并使用 TLS 端口即可加密连接。</zh-CN>
+		<en-US>When server TLS is enabled, add -tls_enable=true to the command and use the TLS port for an encrypted connection.</en-US>
+	</lang>
+	<lang id="ui-257">
+		<zh-CN>先在「客户端」页面新增客户端并记录密钥，在内网机器运行上面的 npc 命令，再在该客户端下添加隧道或域名。下文中的公网 IP 由系统自动识别，如在测试环境请自行替换为实际地址。</zh-CN>
+		<en-US>First add a client on the Clients page and note its key, run the npc command above on the intranet machine, then add tunnels or domains under that client. The public IP below is detected automatically; replace it with the real address in test environments.</en-US>
+	</lang>
+	<lang id="ui-258">
+		<zh-CN>隧道列表 - 客户端 ID:</zh-CN>
+		<en-US>Tunnel list - Client ID:</en-US>
+	</lang>
+	<lang id="ui-259">
+		<zh-CN>TCP 隧道列表</zh-CN>
+		<en-US>TCP tunnels</en-US>
+	</lang>
+	<lang id="ui-260">
+		<zh-CN>UDP 隧道列表</zh-CN>
+		<en-US>UDP tunnels</en-US>
+	</lang>
+	<lang id="ui-261">
+		<zh-CN>HTTP 代理列表</zh-CN>
+		<en-US>HTTP proxy tunnels</en-US>
+	</lang>
+	<lang id="ui-262">
+		<zh-CN>SOCKS5 列表</zh-CN>
+		<en-US>SOCKS5 tunnels</en-US>
+	</lang>
+	<lang id="ui-263">
+		<zh-CN>密钥访问列表</zh-CN>
+		<en-US>Secret access tunnels</en-US>
+	</lang>
+	<lang id="ui-264">
+		<zh-CN>P2P 列表</zh-CN>
+		<en-US>P2P tunnels</en-US>
+	</lang>
+	<lang id="ui-265">
+		<zh-CN>文件服务列表</zh-CN>
+		<en-US>File server tunnels</en-US>
+	</lang>
+	<lang id="ui-266">
+		<zh-CN>P2P 接入命令</zh-CN>
+		<en-US>P2P access command</en-US>
+	</lang>
+	<lang id="ui-267">
+		<zh-CN>P2P 服务端命令</zh-CN>
+		<en-US>P2P server command</en-US>
+	</lang>
+	<lang id="ui-268">
+		<zh-CN>P2P 客户端命令</zh-CN>
+		<en-US>P2P client command</en-US>
+	</lang>
+	<lang id="ui-269">
+		<zh-CN>密钥访问命令</zh-CN>
+		<en-US>Secret access command</en-US>
+	</lang>
+</content>

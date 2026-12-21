@@ -62,7 +62,7 @@ function lineChart(id,cfg){
   var el=document.getElementById(id); if(!el) return;
   var W=640,H=cfg.height||220,ml=46,mr=14,mt=14,mb=26,times=cfg.times,series=cfg.series;
   var all=[]; series.forEach(function(s){s.data.forEach(function(v){if(isFinite(v))all.push(v);});});
-  if(!all.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+  if(!all.length){el.innerHTML='<div class="empty">'+esc(_('暂无数据'))+'</div>';return;}
   var maxV=Math.max.apply(null,all);
   var yMax=cfg.max!=null?cfg.max:niceMax(maxV<=0?1:maxV*1.15), yMin=cfg.min!=null?cfg.min:0;
   if(yMax<=yMin) yMax=yMin+1;
@@ -89,7 +89,7 @@ function lineChart(id,cfg){
 function pieChart(id,items){
   var el=document.getElementById(id); if(!el) return;
   var total=items.reduce(function(a,b){return a+b.value;},0);
-  if(total<=0){ el.innerHTML='<div class="empty">暂无数据</div>'; return; }
+  if(total<=0){ el.innerHTML='<div class="empty">'+esc(_('暂无数据'))+'</div>'; return; }
   var S=160,cx=80,cy=80,r=62,ir=38,ang=-Math.PI/2;
   var svg='<svg class="piesvg" viewBox="0 0 '+S+' '+S+'">';
   var act=items.filter(function(it){return it.value>0;});
@@ -109,46 +109,46 @@ function pieChart(id,items){
   var legend='<div class="pielegend">'+items.map(function(it){return '<div class="pi"><i style="background:'+it.color+'"></i><span class="pn">'+it.name+'</span><span class="pv">'+it.label+'</span></div>';}).join('')+'</div>';
   el.innerHTML='<div class="piebox">'+svg+legend+'</div>';
 }
-(function(){
+i18nReady(function(){
   function setBytes(id,val){ var el=document.getElementById(id); if(el) el.textContent=fmtBytes(val); }
   setBytes('inflow', {{or .data.inletFlowCount 0}});
   setBytes('outflow', {{or .data.exportFlowCount 0}});
   var lv=document.getElementById('loadv');
   if(lv){ var raw=(lv.textContent||'').trim(),s='';
-    try{ var o=JSON.parse(raw); if(o&&o.load1!==undefined) s='1 分钟 '+o.load1+' · 5 分钟 '+o.load5+' · 15 分钟 '+o.load15; }catch(e){}
-    if(!s){ var a=raw.split(/\s+/).filter(Boolean); s=a.length>=3?('1 分钟 '+a[0]+' · 5 分钟 '+a[1]+' · 15 分钟 '+a[2]):raw; }
+    try{ var o=JSON.parse(raw); if(o&&o.load1!==undefined) s=_('1 分钟')+' '+o.load1+' · '+_('5 分钟')+' '+o.load5+' · '+_('15 分钟')+' '+o.load15; }catch(e){}
+    if(!s){ var a=raw.split(/\s+/).filter(Boolean); s=a.length>=3?(_('1 分钟')+' '+a[0]+' · '+_('5 分钟')+' '+a[1]+' · '+_('15 分钟')+' '+a[2]):raw; }
     lv.textContent=s;
   }
   {{if .data.sys1}}
   var times=["{{.data.sys1.time}}","{{.data.sys2.time}}","{{.data.sys3.time}}","{{.data.sys4.time}}","{{.data.sys5.time}}","{{.data.sys6.time}}","{{.data.sys7.time}}","{{.data.sys8.time}}","{{.data.sys9.time}}","{{.data.sys10.time}}"];
   lineChart('chartLoad',{times:times,fmt:function(v){return (+v).toFixed(2);},series:[
-    {name:'平均负载 1',color:'#ee6666',data:[{{or .data.sys1.load1 0}},{{or .data.sys2.load1 0}},{{or .data.sys3.load1 0}},{{or .data.sys4.load1 0}},{{or .data.sys5.load1 0}},{{or .data.sys6.load1 0}},{{or .data.sys7.load1 0}},{{or .data.sys8.load1 0}},{{or .data.sys9.load1 0}},{{or .data.sys10.load1 0}}]},
-    {name:'平均负载 5',color:'#5470c6',data:[{{or .data.sys1.load5 0}},{{or .data.sys2.load5 0}},{{or .data.sys3.load5 0}},{{or .data.sys4.load5 0}},{{or .data.sys5.load5 0}},{{or .data.sys6.load5 0}},{{or .data.sys7.load5 0}},{{or .data.sys8.load5 0}},{{or .data.sys9.load5 0}},{{or .data.sys10.load5 0}}]},
-    {name:'平均负载 15',color:'#73c0de',data:[{{or .data.sys1.load15 0}},{{or .data.sys2.load15 0}},{{or .data.sys3.load15 0}},{{or .data.sys4.load15 0}},{{or .data.sys5.load15 0}},{{or .data.sys6.load15 0}},{{or .data.sys7.load15 0}},{{or .data.sys8.load15 0}},{{or .data.sys9.load15 0}},{{or .data.sys10.load15 0}}]}]});
+    {name:_('平均负载 1'),color:'#ee6666',data:[{{or .data.sys1.load1 0}},{{or .data.sys2.load1 0}},{{or .data.sys3.load1 0}},{{or .data.sys4.load1 0}},{{or .data.sys5.load1 0}},{{or .data.sys6.load1 0}},{{or .data.sys7.load1 0}},{{or .data.sys8.load1 0}},{{or .data.sys9.load1 0}},{{or .data.sys10.load1 0}}]},
+    {name:_('平均负载 5'),color:'#5470c6',data:[{{or .data.sys1.load5 0}},{{or .data.sys2.load5 0}},{{or .data.sys3.load5 0}},{{or .data.sys4.load5 0}},{{or .data.sys5.load5 0}},{{or .data.sys6.load5 0}},{{or .data.sys7.load5 0}},{{or .data.sys8.load5 0}},{{or .data.sys9.load5 0}},{{or .data.sys10.load5 0}}]},
+    {name:_('平均负载 15'),color:'#73c0de',data:[{{or .data.sys1.load15 0}},{{or .data.sys2.load15 0}},{{or .data.sys3.load15 0}},{{or .data.sys4.load15 0}},{{or .data.sys5.load15 0}},{{or .data.sys6.load15 0}},{{or .data.sys7.load15 0}},{{or .data.sys8.load15 0}},{{or .data.sys9.load15 0}},{{or .data.sys10.load15 0}}]}]});
   lineChart('chartCpu',{times:times,fmt:function(v){return (+v).toFixed(0)+'%';},series:[
-    {name:'处理器',color:'#ee6666',data:[{{or .data.sys1.cpu 0}},{{or .data.sys2.cpu 0}},{{or .data.sys3.cpu 0}},{{or .data.sys4.cpu 0}},{{or .data.sys5.cpu 0}},{{or .data.sys6.cpu 0}},{{or .data.sys7.cpu 0}},{{or .data.sys8.cpu 0}},{{or .data.sys9.cpu 0}},{{or .data.sys10.cpu 0}}]}]});
+    {name:_('处理器'),color:'#ee6666',data:[{{or .data.sys1.cpu 0}},{{or .data.sys2.cpu 0}},{{or .data.sys3.cpu 0}},{{or .data.sys4.cpu 0}},{{or .data.sys5.cpu 0}},{{or .data.sys6.cpu 0}},{{or .data.sys7.cpu 0}},{{or .data.sys8.cpu 0}},{{or .data.sys9.cpu 0}},{{or .data.sys10.cpu 0}}]}]});
   lineChart('chartMem',{times:times,fmt:function(v){return (+v).toFixed(0)+'%';},series:[
-    {name:'虚拟内存',color:'#5470c6',data:[{{or .data.sys1.virtual_mem 0}},{{or .data.sys2.virtual_mem 0}},{{or .data.sys3.virtual_mem 0}},{{or .data.sys4.virtual_mem 0}},{{or .data.sys5.virtual_mem 0}},{{or .data.sys6.virtual_mem 0}},{{or .data.sys7.virtual_mem 0}},{{or .data.sys8.virtual_mem 0}},{{or .data.sys9.virtual_mem 0}},{{or .data.sys10.virtual_mem 0}}]},
-    {name:'交换分区',color:'#ee6666',data:[{{or .data.sys1.swap_mem 0}},{{or .data.sys2.swap_mem 0}},{{or .data.sys3.swap_mem 0}},{{or .data.sys4.swap_mem 0}},{{or .data.sys5.swap_mem 0}},{{or .data.sys6.swap_mem 0}},{{or .data.sys7.swap_mem 0}},{{or .data.sys8.swap_mem 0}},{{or .data.sys9.swap_mem 0}},{{or .data.sys10.swap_mem 0}}]}]});
+    {name:_('虚拟内存'),color:'#5470c6',data:[{{or .data.sys1.virtual_mem 0}},{{or .data.sys2.virtual_mem 0}},{{or .data.sys3.virtual_mem 0}},{{or .data.sys4.virtual_mem 0}},{{or .data.sys5.virtual_mem 0}},{{or .data.sys6.virtual_mem 0}},{{or .data.sys7.virtual_mem 0}},{{or .data.sys8.virtual_mem 0}},{{or .data.sys9.virtual_mem 0}},{{or .data.sys10.virtual_mem 0}}]},
+    {name:_('交换分区'),color:'#ee6666',data:[{{or .data.sys1.swap_mem 0}},{{or .data.sys2.swap_mem 0}},{{or .data.sys3.swap_mem 0}},{{or .data.sys4.swap_mem 0}},{{or .data.sys5.swap_mem 0}},{{or .data.sys6.swap_mem 0}},{{or .data.sys7.swap_mem 0}},{{or .data.sys8.swap_mem 0}},{{or .data.sys9.swap_mem 0}},{{or .data.sys10.swap_mem 0}}]}]});
   lineChart('chartConn',{times:times,fmt:function(v){return (+v).toFixed(0);},series:[
-    {name:'TCP',color:'#5470c6',data:[{{or .data.sys1.tcp 0}},{{or .data.sys2.tcp 0}},{{or .data.sys3.tcp 0}},{{or .data.sys4.tcp 0}},{{or .data.sys5.tcp 0}},{{or .data.sys6.tcp 0}},{{or .data.sys7.tcp 0}},{{or .data.sys8.tcp 0}},{{or .data.sys9.tcp 0}},{{or .data.sys10.tcp 0}}]},
-    {name:'UDP',color:'#73c0de',data:[{{or .data.sys1.udp 0}},{{or .data.sys2.udp 0}},{{or .data.sys3.udp 0}},{{or .data.sys4.udp 0}},{{or .data.sys5.udp 0}},{{or .data.sys6.udp 0}},{{or .data.sys7.udp 0}},{{or .data.sys8.udp 0}},{{or .data.sys9.udp 0}},{{or .data.sys10.udp 0}}]}]});
+    {name:_('TCP'),color:'#5470c6',data:[{{or .data.sys1.tcp 0}},{{or .data.sys2.tcp 0}},{{or .data.sys3.tcp 0}},{{or .data.sys4.tcp 0}},{{or .data.sys5.tcp 0}},{{or .data.sys6.tcp 0}},{{or .data.sys7.tcp 0}},{{or .data.sys8.tcp 0}},{{or .data.sys9.tcp 0}},{{or .data.sys10.tcp 0}}]},
+    {name:_('UDP'),color:'#73c0de',data:[{{or .data.sys1.udp 0}},{{or .data.sys2.udp 0}},{{or .data.sys3.udp 0}},{{or .data.sys4.udp 0}},{{or .data.sys5.udp 0}},{{or .data.sys6.udp 0}},{{or .data.sys7.udp 0}},{{or .data.sys8.udp 0}},{{or .data.sys9.udp 0}},{{or .data.sys10.udp 0}}]}]});
   lineChart('chartBw',{times:times,fmt:function(v){return fmtBytes(v);},series:[
-    {name:'流入',color:'#5470c6',data:[{{or .data.sys1.io_recv 0}},{{or .data.sys2.io_recv 0}},{{or .data.sys3.io_recv 0}},{{or .data.sys4.io_recv 0}},{{or .data.sys5.io_recv 0}},{{or .data.sys6.io_recv 0}},{{or .data.sys7.io_recv 0}},{{or .data.sys8.io_recv 0}},{{or .data.sys9.io_recv 0}},{{or .data.sys10.io_recv 0}}]},
-    {name:'流出',color:'#91cc75',data:[{{or .data.sys1.io_send 0}},{{or .data.sys2.io_send 0}},{{or .data.sys3.io_send 0}},{{or .data.sys4.io_send 0}},{{or .data.sys5.io_send 0}},{{or .data.sys6.io_send 0}},{{or .data.sys7.io_send 0}},{{or .data.sys8.io_send 0}},{{or .data.sys9.io_send 0}},{{or .data.sys10.io_send 0}}]}]});
+    {name:_('流入'),color:'#5470c6',data:[{{or .data.sys1.io_recv 0}},{{or .data.sys2.io_recv 0}},{{or .data.sys3.io_recv 0}},{{or .data.sys4.io_recv 0}},{{or .data.sys5.io_recv 0}},{{or .data.sys6.io_recv 0}},{{or .data.sys7.io_recv 0}},{{or .data.sys8.io_recv 0}},{{or .data.sys9.io_recv 0}},{{or .data.sys10.io_recv 0}}]},
+    {name:_('流出'),color:'#91cc75',data:[{{or .data.sys1.io_send 0}},{{or .data.sys2.io_send 0}},{{or .data.sys3.io_send 0}},{{or .data.sys4.io_send 0}},{{or .data.sys5.io_send 0}},{{or .data.sys6.io_send 0}},{{or .data.sys7.io_send 0}},{{or .data.sys8.io_send 0}},{{or .data.sys9.io_send 0}},{{or .data.sys10.io_send 0}}]}]});
   {{end}}
   var inflow={{or .data.inletFlowCount 0}}, outflow={{or .data.exportFlowCount 0}};
   pieChart('chartFlow',[
-    {name:'上行',value:inflow,label:fmtBytes(inflow),color:'#5470c6'},
-    {name:'下行',value:outflow,label:fmtBytes(outflow),color:'#91cc75'}]);
+    {name:_('上行'),value:inflow,label:fmtBytes(inflow),color:'#5470c6'},
+    {name:_('下行'),value:outflow,label:fmtBytes(outflow),color:'#91cc75'}]);
   var hs={{or .data.hostCount 0}},tc={{or .data.tcpC 0}},ud={{or .data.udpCount 0}},hp={{or .data.httpProxyCount 0}},sk={{or .data.socks5Count 0}},se={{or .data.secretCount 0}},pp={{or .data.p2pCount 0}};
   pieChart('chartCounts',[
-    {name:'域名',value:hs,label:hs,color:'#5470c6'},
-    {name:'TCP',value:tc,label:tc,color:'#91cc75'},
-    {name:'UDP',value:ud,label:ud,color:'#fac858'},
-    {name:'HTTP代理',value:hp,label:hp,color:'#ee6666'},
-    {name:'SOCKS5',value:sk,label:sk,color:'#73c0de'},
-    {name:'密钥',value:se,label:se,color:'#3ba272'},
-    {name:'P2P',value:pp,label:pp,color:'#9a60b4'}]);
-})();
+    {name:_('域名'),value:hs,label:hs,color:'#5470c6'},
+    {name:_('TCP'),value:tc,label:tc,color:'#91cc75'},
+    {name:_('UDP'),value:ud,label:ud,color:'#fac858'},
+    {name:_('HTTP 代理'),value:hp,label:hp,color:'#ee6666'},
+    {name:_('SOCKS5'),value:sk,label:sk,color:'#73c0de'},
+    {name:_('密钥'),value:se,label:se,color:'#3ba272'},
+    {name:_('P2P'),value:pp,label:pp,color:'#9a60b4'}]);
+});
 </script>
