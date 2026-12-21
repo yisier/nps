@@ -4,17 +4,15 @@
     <div class="tools">
       <input id="q" placeholder="搜索备注/密钥/地址" style="width:190px" oninput="queueLoad()">
       {{if eq true .isAdmin}}<a class="btn" href="{{.web_base_url}}/client/add">+ 新增客户端</a>{{end}}
-      {{if eq true .isAdmin}}<button class="btn ghost" type="button" onclick="batchDelete('/client/del')">批量删除</button>{{end}}
       <button class="btn ghost" type="button" onclick="load()">刷新</button>
     </div>
   </div>
   <div class="tablewrap">
     <table class="grid" id="grid">
       <thead><tr>
-        {{if eq true .isAdmin}}<th class="chkcol"><input type="checkbox" onclick="toggleAll(this)" aria-label="全选"></th>{{end}}
         <th>ID</th><th>备注</th><th>版本</th><th>密钥</th><th>地址</th><th>上行</th><th>下行</th><th>速率</th><th>状态</th><th>连接</th><th class="op">操作</th>
       </tr></thead>
-      <tbody id="body"><tr><td colspan="12" class="empty">加载中…</td></tr></tbody>
+      <tbody id="body"><tr><td colspan="11" class="empty">加载中…</td></tr></tbody>
     </table>
   </div>
   <div class="pager">
@@ -24,49 +22,26 @@
   </div>
 </div>
 <script>
-var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}", WIN = "{{.win}}";
-var TLSP = "{{if .tls_enable}}{{.tls_p}}{{end}}", TLSEN = {{if .tls_enable}}true{{else}}false{{end}};
+var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}";
 var ISADMIN = {{if eq true .isAdmin}}true{{else}}false{{end}};
-var COLS = ISADMIN ? 12 : 11;
 var LIMIT = 20, offset = 0, total = 0, timer = null;
 var MODENAME = {tcp:'TCP',udp:'UDP',httpProxy:'HTTP代理',socks5:'SOCKS5',secret:'密钥',p2p:'P2P',file:'文件',hostServer:'域名'};
 function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
 function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
 function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
-function copyLine(label,text){
-  return '<div class="cmdrow"><b>'+label+'：</b><code>'+esc(text)+'</code>'
-    +'<button class="btn sm ghost" type="button" data-copy="'+esc(text)+'" onclick="copyBtn(this)">复制</button></div>';
-}
 function load(){
   var q=document.getElementById('q').value;
   nps('/client/list',{offset:offset,limit:LIMIT,search:q}).then(function(r){
     var rows=r.rows||[]; total=r.total||0;
     var b=document.getElementById('body');
-    if(!rows.length){ b.innerHTML='<tr><td colspan="'+COLS+'" class="empty">暂无数据</td></tr>'; }
+    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">暂无数据</td></tr>'; }
     else{
       b.innerHTML=rows.map(function(x){
-        var cnf=x.Cnf||{}, verifyKey=x.VerifyKey||'';
-        var vkey = x.NoStore ? '公共密钥' : esc(verifyKey);
-        var quick = encodeToBase64((x.Remark||'')+'|'+NPSIP+':'+NPSTUNNEL+'|'+verifyKey+'|false');
-        var quickTls = TLSEN ? encodeToBase64((x.Remark||'')+'|'+NPSIP+':'+TLSP+'|'+verifyKey+'|true') : '';
-        var cmd = WIN+' -server='+NPSIP+':'+NPSTUNNEL+' -vkey='+verifyKey+' -type='+BRIDGE;
-        var cmdTls = WIN+' -server='+NPSIP+':'+TLSP+' -vkey='+verifyKey+' -tls_enable=true';
-        var detail='<b>最大连接：</b>'+x.MaxConn+' &nbsp; <b>当前连接：</b>'+x.NowConn
-          +' &nbsp; <b>流量上限：</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>速率限制：</b>'+x.RateLimit+'KB/s &nbsp; <b>最大隧道：</b>'+x.MaxTunnelNum
-          +'<br><b>Web用户：</b>'+esc(x.WebUserName)+' &nbsp; <b>Web密码：</b>'+esc(x.WebPassword)
-          +' &nbsp; <b>Basic用户：</b>'+esc(cnf.U)+' &nbsp; <b>Basic密码：</b>'+esc(cnf.P)
-          +'<br><b>加密：</b>'+(cnf.Crypt?'是':'否')+' &nbsp; <b>压缩：</b>'+(cnf.Compress?'是':'否')
-          +' &nbsp; <b>按配置连接：</b>'+(x.ConfigConnAllow?'是':'否')
-          +'<br><b>地址：</b>'+esc(x.Addr)+' &nbsp; <b>本地地址：</b>'+esc(x.LocalAddr)
-          +'<br><b>IP 白名单：</b>'+(x.IpWhite?'开启':'关闭')+' &nbsp; <b>白名单授权密码：</b>'+esc(x.IpWhitePass)
-          +'<br><b>白名单列表：</b>'+esc((x.IpWhiteList||[]).join(', '))
-          +'<br><b>黑名单列表：</b>'+esc((x.BlackIpList||[]).join(', '))
-          +'<br><b>创建时间：</b>'+esc(x.CreateTime)+' &nbsp; <b>最后在线：</b>'+esc(x.LastOnlineTime)
-          +' &nbsp; <b>到期时间：</b>'+esc(x.ExpireTime||'不限')
-          +copyLine('快速命令', quick)
-          +(TLSEN ? copyLine('TLS 快速命令', quickTls) : '')
-          +copyLine('客户端命令', cmd)
-          +(TLSEN ? copyLine('客户端命令 (TLS)', cmdTls) : '')
+        var vkey = x.NoStore ? '公共密钥' : esc(x.VerifyKey);
+        var detail='<b>最大连接：</b>'+x.MaxConn+' &nbsp; <b>当前连接：</b>'+x.NowConn+' &nbsp; <b>流量上限：</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>速率限制：</b>'+x.RateLimit+'KB/s &nbsp; <b>最大隧道：</b>'+x.MaxTunnelNum
+          +'<br><b>Web用户：</b>'+esc(x.WebUserName)+' &nbsp; <b>Web密码：</b>'+esc(x.WebPassword)+' &nbsp; <b>Basic用户：</b>'+esc(x.Cnf?x.Cnf.U:'')+' &nbsp; <b>Basic密码：</b>'+esc(x.Cnf?x.Cnf.P:'')
+          +'<br><b>加密：</b>'+(x.Cnf?x.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Cnf?x.Cnf.Compress:'')+' &nbsp; <b>按配置连接：</b>'+(x.ConfigConnAllow?'是':'否')
+          +'<br>启动命令：<code>./npc -server='+esc(NPSIP+':'+NPSTUNNEL)+' -vkey='+esc(x.VerifyKey)+' -type='+esc(BRIDGE)+'</code>'
           +'<div class="cdetail" data-cid="'+x.Id+'" data-loaded="0"><div class="muted">展开后加载该客户端的隧道与域名…</div></div>';
         var ops = ISADMIN
           ? (x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/client/changestatus\',{id:'+x.Id+',status:0})">停用</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/client/changestatus\',{id:'+x.Id+',status:1})">启用</button> ')
@@ -77,13 +52,12 @@ function load(){
           +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/hostlist?client_id='+x.Id+'">域名</a> '
           +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>';
         return '<tr>'
-          +(ISADMIN?'<td class="chkcol"><input type="checkbox" class="rowchk" value="'+x.Id+'"></td>':'')
           +'<td>'+x.Id+'</td><td>'+esc(x.Remark)+'</td><td>'+esc(x.Version)+'</td><td class="mono">'+vkey+'</td><td class="mono">'+esc(x.Addr)+'</td>'
           +'<td>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+'</td><td>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)+'</td>'
           +'<td>'+fmtBytes(x.Rate?x.Rate.NowRate:0)+'/s</td>'
           +'<td>'+badge(x.Status,'启用','停用')+'</td><td>'+badge(x.IsConnect,'在线','离线')+'</td>'
           +'<td class="op">'+ops+'</td></tr>'
-          +'<tr class="detail" style="display:none"><td colspan="'+COLS+'">'+detail+'</td></tr>';
+          +'<tr class="detail" style="display:none"><td colspan="11">'+detail+'</td></tr>';
       }).join('');
     }
     document.getElementById('total').textContent='共 '+total+' 条';

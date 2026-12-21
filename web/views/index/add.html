@@ -10,7 +10,6 @@
         <option value="socks5">SOCKS5</option>
         <option value="secret">密钥访问</option>
         <option value="p2p">P2P</option>
-        <option value="file">文件服务</option>
       </select>
 
       <label>客户端 ID</label>
@@ -39,13 +38,6 @@
 
       <label id="l_password">访问密钥</label>
       <input id="f_password" name="password" placeholder="密钥访问/P2P 用">
-
-      <label id="l_proto_version">协议版本</label>
-      <select id="f_proto_version" name="proto_version">
-        <option value="">默认</option>
-        <option value="V1">V1</option>
-        <option value="V2">V2</option>
-      </select>
 
       <div class="actions">
         <button class="btn ok" type="button" onclick="submitform('add','/index/add',serialize(document.getElementById('f')))">保存</button>

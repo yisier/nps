@@ -4,17 +4,15 @@
     <div class="tools">
       <input id="q" placeholder="搜索备注/端口" style="width:180px" oninput="queueLoad()">
       <a class="btn" href="{{.web_base_url}}/index/add?type={{.type}}&amp;client_id={{.client_id}}">+ 新增</a>
-      <button class="btn ghost" type="button" onclick="batchDelete('/index/del')">批量删除</button>
       <button class="btn ghost" type="button" onclick="load()">刷新</button>
     </div>
   </div>
   <div class="tablewrap">
     <table class="grid" id="grid">
       <thead><tr>
-        <th class="chkcol"><input type="checkbox" onclick="toggleAll(this)" aria-label="全选"></th>
         <th>ID</th><th>客户端</th><th>备注</th><th>类型</th><th>端口</th><th>目标</th><th>状态</th><th>运行</th><th>客户端</th><th class="op">操作</th>
       </tr></thead>
-      <tbody id="body"><tr><td colspan="11" class="empty">加载中…</td></tr></tbody>
+      <tbody id="body"><tr><td colspan="10" class="empty">加载中…</td></tr></tbody>
     </table>
   </div>
   <div class="pager">
@@ -26,74 +24,40 @@
 <script>
 var TYPE = "{{if .type}}{{.type}}{{end}}";
 var CID = "{{if .client_id}}{{.client_id}}{{end}}";
-var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}", WIN = "{{.win}}";
-var TLSP = "{{if .tls_enable}}{{.tls_p}}{{end}}", TLSEN = {{if .tls_enable}}true{{else}}false{{end}};
-function portLink(p){ if(!p) return '-'; var host=location.hostname||NPSIP; return '<a href="http://'+esc(host)+':'+esc(p)+'" target="_blank" rel="noopener">'+esc(p)+'</a>'; }
+var NPSIP = "{{.ip}}", NPSTUNNEL = "{{.p}}", BRIDGE = "{{.bridgeType}}";
+function portLink(p){ if(!p) return '-'; var host=location.hostname||NPSIP; return '<a href="http://'+esc(host)+':'+p+'" target="_blank" rel="noopener">'+p+'</a>'; }
 var LIMIT = 20, offset = 0, total = 0, timer = null;
 var TYPENAME = {tcp:'TCP',udp:'UDP',httpProxy:'HTTP代理',socks5:'SOCKS5',secret:'密钥',p2p:'P2P',file:'文件',hostServer:'域名',webServer:'Web'};
 function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
 function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
 function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
-function cmdLine(label,cmd){
-  return '<div class="cmdrow"><b>'+label+'：</b><code>'+esc(cmd)+'</code>'
-    +'<button class="btn sm ghost" type="button" data-copy="'+esc(cmd)+'" onclick="copyBtn(this)">复制</button></div>';
-}
-function buildCmd(x,tls){
-  var port = tls ? TLSP : NPSTUNNEL;
-  return WIN+' -server='+NPSIP+':'+port+' -vkey='+((x.Client&&x.Client.VerifyKey)||'')+' -type='+BRIDGE;
-}
-function accessCmds(x){
-  var out='', base=buildCmd(x,false), pass=x.Password||'', target=x.Target?x.Target.TargetStr:'';
-  if(x.Mode==='p2p'){
-    out+=cmdLine('P2P 接入命令', base+' -password='+pass+' -target='+target);
-    out+=cmdLine('P2P 服务端命令', base+' -password='+pass+' -local_type=p2ps');
-    out+=cmdLine('P2P 客户端命令', base+' -password='+pass+' -local_type=p2pt');
-    if(TLSEN){
-      var tbase=buildCmd(x,true);
-      out+=cmdLine('P2P 接入命令 (TLS)', tbase+' -password='+pass+' -target='+target+' -tls_enable=true');
-      out+=cmdLine('P2P 服务端命令 (TLS)', tbase+' -password='+pass+' -local_type=p2ps -tls_enable=true');
-      out+=cmdLine('P2P 客户端命令 (TLS)', tbase+' -password='+pass+' -local_type=p2pt -tls_enable=true');
-    }
-  }else if(x.Mode==='secret'){
-    out+=cmdLine('密钥访问命令', base+' -password='+pass+' -local_type=secret');
-    if(TLSEN) out+=cmdLine('密钥访问命令 (TLS)', buildCmd(x,true)+' -password='+pass+' -local_type=secret -tls_enable=true');
-  }
-  return out;
-}
-function copyTunnel(id){
-  if(!confirm('确定要复制该隧道吗？')) return;
-  nps('/index/copy',{id:id}).then(function(res){
-    toast(res.msg,res.status==1);
-    if(res.status==1) setTimeout(function(){ if(res.id){ location.href=NPS_BASE+'/index/edit?id='+res.id; } else { location.reload(); } },350);
-  }).catch(function(e){ toast('复制失败：'+e,false); });
-}
 function load(){
   var q=document.getElementById('q').value;
   nps('/index/gettunnel',{offset:offset,limit:LIMIT,type:TYPE,client_id:CID,search:q}).then(function(r){
     var rows=r.rows||[]; total=r.total||0;
     var b=document.getElementById('body');
-    if(!rows.length){ b.innerHTML='<tr><td colspan="11" class="empty">暂无数据</td></tr>'; }
+    if(!rows.length){ b.innerHTML='<tr><td colspan="10" class="empty">暂无数据</td></tr>'; }
     else{
       b.innerHTML=rows.map(function(x){
         var cid=x.Client?x.Client.Id:'', online=x.Client?x.Client.IsConnect:false;
         var mode=TYPENAME[x.Mode]||x.Mode||'';
-        var cmd=accessCmds(x);
+        var cmd='';
+        if(x.Mode==='p2p'||x.Mode==='secret'){
+          cmd='<div>接入命令：<code>./npc -server='+esc(NPSIP+':'+NPSTUNNEL)+' -vkey='+esc(x.Client?x.Client.VerifyKey:'')+' -type='+esc(BRIDGE)+' -password='+esc(x.Password||'')+(x.Mode==='p2p'?' -target='+esc(x.Target?x.Target.TargetStr:''):' -local_type=secret')+'</code></div>';
+        }
         var detail='<b>上行：</b>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+' &nbsp; <b>下行：</b>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)
-          +' &nbsp; <b>协议版本：</b>'+esc(x.ProtoVersion||'')
           +' &nbsp; <b>加密：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Crypt:'')+' &nbsp; <b>压缩：</b>'+(x.Client&&x.Client.Cnf?x.Client.Cnf.Compress:'')
           +' &nbsp; <b>Basic用户：</b>'+esc(x.Client&&x.Client.Cnf?x.Client.Cnf.U:'')+' &nbsp; <b>Basic密码：</b>'+esc(x.Client&&x.Client.Cnf?x.Client.Cnf.P:'')+cmd;
         return '<tr>'
-          +'<td class="chkcol"><input type="checkbox" class="rowchk" value="'+x.Id+'"></td>'
-          +'<td>'+x.Id+'</td><td>'+esc(String(cid))+'</td><td>'+esc(x.Remark)+'</td><td>'+esc(mode)+'</td><td>'+portLink(x.Port)+'</td>'
+          +'<td>'+x.Id+'</td><td>'+cid+'</td><td>'+esc(x.Remark)+'</td><td>'+esc(mode)+'</td><td>'+portLink(x.Port)+'</td>'
           +'<td>'+esc(x.Target?x.Target.TargetStr:'')+'</td><td>'+badge(x.Status,'启用','停用')+'</td><td>'+badge(x.RunStatus,'运行','停止')+'</td><td>'+badge(online,'在线','离线')+'</td>'
           +'<td class="op">'
             +(x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/index/stop\',{id:'+x.Id+'})">停止</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/index/start\',{id:'+x.Id+'})">启动</button> ')
             +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/edit?id='+x.Id+'">编辑</a> '
-            +'<button class="btn sm ghost" type="button" onclick="copyTunnel('+x.Id+')">复制</button> '
             +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/index/del\',{id:'+x.Id+'})">删除</button> '
             +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>'
           +'</td></tr>'
-          +'<tr class="detail" style="display:none"><td colspan="11">'+detail+'</td></tr>';
+          +'<tr class="detail" style="display:none"><td colspan="10">'+detail+'</td></tr>';
       }).join('');
     }
     document.getElementById('total').textContent='共 '+total+' 条';

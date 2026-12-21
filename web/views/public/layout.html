@@ -41,10 +41,6 @@ main#main{padding:18px;max-width:1180px;margin:0 auto}
 .btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
 input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(37,99,235,.25);border-color:var(--pri)}
-input[type=checkbox]{width:auto;padding:0;vertical-align:middle;cursor:pointer}
-.cmdrow{margin:4px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cmdrow code{min-width:0;overflow-wrap:anywhere}
-.chkcol{width:28px;text-align:center!important}
 .tablewrap{overflow:auto}
 table.grid{width:100%;border-collapse:collapse;font-size:13px}
 table.grid th,table.grid td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -117,38 +113,6 @@ window.NPS_BASE = "{{.web_base_url}}";
   };
   window.serialize=function(form){ var o={}; new FormData(form).forEach(function(v,k){ if(o[k]===undefined) o[k]=v; else if(Array.isArray(o[k])) o[k].push(v); else o[k]=[o[k],v]; }); return o; };
   window.goBack=function(){ if(history.length>1&&document.referrer){history.back();} else {location.href=NPS_BASE+'/';} };
-  window.encodeToBase64=function(str){ try{ return btoa(unescape(encodeURIComponent("nps:"+str))); }catch(e){ return ''; } };
-  window.copyText=function(text,btn){
-    function done(ok){
-      toast(ok?'复制成功':'复制失败', ok);
-      if(btn){ var old=btn.textContent; btn.textContent=ok?'已复制':'失败'; setTimeout(function(){btn.textContent=old;},1200); }
-    }
-    function fallback(){
-      try{
-        var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
-        ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
-        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length);
-        var ok=document.execCommand('copy'); document.body.removeChild(ta); done(ok);
-      }catch(e){ done(false); }
-    }
-    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(function(){done(true);},fallback); }
-    else fallback();
-  };
-  window.copyBtn=function(btn){ copyText(btn.getAttribute('data-copy')||'', btn); };
-  window.toggleAll=function(el){ document.querySelectorAll('.rowchk').forEach(function(c){ c.checked=el.checked; }); };
-  window.selectedIds=function(){ return Array.prototype.map.call(document.querySelectorAll('.rowchk:checked'),function(c){return c.value;}); };
-  window.batchDelete=function(url){
-    var ids=selectedIds();
-    if(!ids.length){ toast('请先勾选要删除的项',false); return; }
-    if(!confirm('确定删除选中的 '+ids.length+' 项吗？')) return;
-    Promise.all(ids.map(function(id){
-      return nps(url,{id:id}).then(function(r){ return r.status==1; }).catch(function(){ return false; });
-    })).then(function(res){
-      var ok=res.filter(Boolean).length;
-      toast('已删除 '+ok+' 项'+(ok<ids.length?'，失败 '+(ids.length-ok)+' 项':''), ok===ids.length);
-      setTimeout(function(){ location.reload(); },500);
-    });
-  };
   window.submitform=function(action,url,data,next){
     if(action==='start'||action==='stop'||action==='delete'){
       if(!confirm('确定要执行该操作吗？')) return;
