@@ -41,9 +41,6 @@ button:disabled{opacity:.6;cursor:default}
   <div class="msg" id="m"></div>
   {{if eq true .register_allow}}<div class="foot"><a href="{{.web_base_url}}/login/register" style="color:#2563eb">注册账号</a></div>{{end}}
 </form>
-<div style="text-align:center"><select id="langsel" onchange="setLang(this.value)" style="display:none;width:auto;padding:4px 8px;border:1px solid #e5e7eb;border-radius:7px;font-size:12px;color:#374151;background:#fff"></select></div>
-<script>window.NPS_BASE = "{{.web_base_url}}";window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";</script>
-<script src="{{.web_base_url}}/static/js/i18n.js?v={{if .version}}{{.version}}{{end}}"></script>
 <script>
 function doLogin(){
   var b=document.getElementById('b'), m=document.getElementById('m');
@@ -53,8 +50,8 @@ function doLogin(){
   fetch("{{.web_base_url}}/login/verify",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,credentials:'same-origin'})
     .then(function(r){return r.json();}).then(function(res){
       if(res.status){ location.href="{{.web_base_url}}/index/index"; }
-      else { m.textContent=tr(res.msg)||_('登录失败'); b.disabled=false; }
-    }).catch(function(){ m.textContent=_('网络错误，请重试'); b.disabled=false; });
+      else { m.textContent=res.msg||'登录失败'; b.disabled=false; }
+    }).catch(function(){ m.textContent='网络错误，请重试'; b.disabled=false; });
   return false;
 }
 </script>

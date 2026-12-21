@@ -21,8 +21,6 @@ nav#nav a{color:#cbd5e1;padding:7px 10px;border-radius:7px;white-space:nowrap;fo
 nav#nav a:hover{background:#1e293b;color:#fff}
 nav#nav a.on{background:var(--pri);color:#fff}
 .who{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
-.langsel{width:auto;background:#1e293b;border:1px solid #334155;color:#cbd5e1;border-radius:7px;padding:4px 6px;font-size:12px;cursor:pointer;max-width:110px}
-.langsel option{color:#1f2937;background:#fff}
 .tag{background:#1e293b;border:1px solid #334155;color:#93c5fd;border-radius:999px;padding:2px 9px}
 .out{color:#fca5a5}
 .burger{display:none;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
@@ -106,10 +104,6 @@ code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1
 </style>
 <script>
 window.NPS_BASE = "{{.web_base_url}}";
-window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";
-</script>
-<script src="{{.web_base_url}}/static/js/i18n.js?v={{if .version}}{{.version}}{{end}}"></script>
-<script>
 (function(){
   var t;
   window.toast=function(msg,ok){ var el=document.getElementById('toast'); if(!el)return; el.textContent=msg||''; el.className='toast show '+(ok?'ok':'err'); clearTimeout(t); t=setTimeout(function(){el.className='toast';},2600); };
@@ -126,8 +120,8 @@ window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";
   window.encodeToBase64=function(str){ try{ return btoa(unescape(encodeURIComponent("nps:"+str))); }catch(e){ return ''; } };
   window.copyText=function(text,btn){
     function done(ok){
-      toast(ok?_('复制成功'):_('复制失败'), ok);
-      if(btn){ var old=btn.textContent; btn.textContent=ok?_('已复制'):_('失败'); setTimeout(function(){btn.textContent=old;},1200); }
+      toast(ok?'复制成功':'复制失败', ok);
+      if(btn){ var old=btn.textContent; btn.textContent=ok?'已复制':'失败'; setTimeout(function(){btn.textContent=old;},1200); }
     }
     function fallback(){
       try{
@@ -145,28 +139,25 @@ window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";
   window.selectedIds=function(){ return Array.prototype.map.call(document.querySelectorAll('.rowchk:checked'),function(c){return c.value;}); };
   window.batchDelete=function(url){
     var ids=selectedIds();
-    if(!ids.length){ toast(_('请先勾选要删除的项'),false); return; }
-    if(!confirm(_('确定删除选中的 {n} 项吗？').replace('{n}',ids.length))) return;
+    if(!ids.length){ toast('请先勾选要删除的项',false); return; }
+    if(!confirm('确定删除选中的 '+ids.length+' 项吗？')) return;
     Promise.all(ids.map(function(id){
       return nps(url,{id:id}).then(function(r){ return r.status==1; }).catch(function(){ return false; });
     })).then(function(res){
       var ok=res.filter(Boolean).length;
-      var msg = ok===ids.length ? _('已删除 {n} 项').replace('{n}',ok) : _('已删除 {ok} 项，失败 {fail} 项').replace('{ok}',ok).replace('{fail}',ids.length-ok);
-      toast(msg, ok===ids.length);
+      toast('已删除 '+ok+' 项'+(ok<ids.length?'，失败 '+(ids.length-ok)+' 项':''), ok===ids.length);
       setTimeout(function(){ location.reload(); },500);
     });
   };
   window.submitform=function(action,url,data,next){
     if(action==='start'||action==='stop'||action==='delete'){
-      if(!confirm(_('确定要执行该操作吗？'))) return;
-      nps(url,data).then(function(res){ toast(tr(res.msg),res.status==1); if(res.status==1) setTimeout(function(){location.reload();},350); });
+      if(!confirm('确定要执行该操作吗？')) return;
+      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(function(){location.reload();},350); });
     }else{
-      nps(url,data).then(function(res){ toast(tr(res.msg),res.status==1); if(res.status==1) setTimeout(function(){ if(next){location.href=NPS_BASE+next;} else {goBack();} },350); });
+      nps(url,data).then(function(res){ toast(res.msg,res.status==1); if(res.status==1) setTimeout(function(){ if(next){location.href=NPS_BASE+next;} else {goBack();} },350); });
     }
   };
-  document.addEventListener('DOMContentLoaded',function(){
-    var b=document.querySelector('.burger'); if(b) b.onclick=function(){ document.getElementById('nav').classList.toggle('open'); };
-  });
+  document.addEventListener('DOMContentLoaded',function(){ var b=document.querySelector('.burger'); if(b) b.onclick=function(){ document.getElementById('nav').classList.toggle('open'); }; });
 })();
 </script>
 </head>
@@ -189,7 +180,6 @@ window.NPS_VERSION = "{{if .version}}{{.version}}{{end}}";
     <a class="{{if eq "help" .menu}}on{{end}}" href="{{.web_base_url}}/index/help">帮助</a>
   </nav>
   <div class="who">
-    <select id="langsel" class="langsel" onchange="setLang(this.value)" aria-label="Language" style="display:none"></select>
     {{if eq true .isAdmin}}<span class="tag">管理员</span>{{else}}<span class="tag">{{.username}}</span>{{end}}
     <a class="out" href="{{.web_base_url}}/login/out">退出</a>
   </div>

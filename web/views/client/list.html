@@ -29,74 +29,72 @@ var TLSP = "{{if .tls_enable}}{{.tls_p}}{{end}}", TLSEN = {{if .tls_enable}}true
 var ISADMIN = {{if eq true .isAdmin}}true{{else}}false{{end}};
 var COLS = ISADMIN ? 12 : 11;
 var LIMIT = 20, offset = 0, total = 0, timer = null;
-var MODEKEYS = {tcp:'TCP',udp:'UDP',httpProxy:'HTTP 代理',socks5:'SOCKS5',secret:'密钥',p2p:'P2P',file:'文件',hostServer:'域名'};
-function modeName(mode){ return _(MODEKEYS[mode]||mode||''); }
-function badge(v,on,off){ return v ? '<span class="badge on">'+esc(on)+'</span>' : '<span class="badge off">'+esc(off)+'</span>'; }
+var MODENAME = {tcp:'TCP',udp:'UDP',httpProxy:'HTTP代理',socks5:'SOCKS5',secret:'密钥',p2p:'P2P',file:'文件',hostServer:'域名'};
+function badge(v,on,off){ return v ? '<span class="badge on">'+on+'</span>' : '<span class="badge off">'+off+'</span>'; }
 function queueLoad(){ clearTimeout(timer); timer=setTimeout(function(){offset=0;load();},250); }
 function page(d){ var n=offset+d*LIMIT; if(n<0||n>=total) return; offset=n; load(); }
 function copyLine(label,text){
-  return '<div class="cmdrow"><b>'+esc(label)+i18nColon()+'</b><code>'+esc(text)+'</code>'
-    +'<button class="btn sm ghost" type="button" data-copy="'+esc(text)+'" onclick="copyBtn(this)">'+esc(_('复制'))+'</button></div>';
+  return '<div class="cmdrow"><b>'+label+'：</b><code>'+esc(text)+'</code>'
+    +'<button class="btn sm ghost" type="button" data-copy="'+esc(text)+'" onclick="copyBtn(this)">复制</button></div>';
 }
 function load(){
   var q=document.getElementById('q').value;
   nps('/client/list',{offset:offset,limit:LIMIT,search:q}).then(function(r){
     var rows=r.rows||[]; total=r.total||0;
     var b=document.getElementById('body');
-    if(!rows.length){ b.innerHTML='<tr><td colspan="'+COLS+'" class="empty">'+esc(_('暂无数据'))+'</td></tr>'; }
+    if(!rows.length){ b.innerHTML='<tr><td colspan="'+COLS+'" class="empty">暂无数据</td></tr>'; }
     else{
       b.innerHTML=rows.map(function(x){
         var cnf=x.Cnf||{}, verifyKey=x.VerifyKey||'';
-        var vkey = x.NoStore ? esc(_('公共密钥')) : esc(verifyKey);
+        var vkey = x.NoStore ? '公共密钥' : esc(verifyKey);
         var quick = encodeToBase64((x.Remark||'')+'|'+NPSIP+':'+NPSTUNNEL+'|'+verifyKey+'|false');
         var quickTls = TLSEN ? encodeToBase64((x.Remark||'')+'|'+NPSIP+':'+TLSP+'|'+verifyKey+'|true') : '';
         var cmd = WIN+' -server='+NPSIP+':'+NPSTUNNEL+' -vkey='+verifyKey+' -type='+BRIDGE;
         var cmdTls = WIN+' -server='+NPSIP+':'+TLSP+' -vkey='+verifyKey+' -tls_enable=true';
-        var c = i18nColon();
-        var detail='<b>'+esc(_('最大连接'))+c+'</b>'+x.MaxConn+' &nbsp; <b>'+esc(_('当前连接'))+c+'</b>'+x.NowConn
-          +' &nbsp; <b>'+esc(_('流量上限'))+c+'</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>'+esc(_('速率限制'))+c+'</b>'+x.RateLimit+'KB/s &nbsp; <b>'+esc(_('最大隧道'))+c+'</b>'+x.MaxTunnelNum
-          +'<br><b>'+esc(_('Web 用户名'))+c+'</b>'+esc(x.WebUserName)+' &nbsp; <b>'+esc(_('Web 密码'))+c+'</b>'+esc(x.WebPassword)
-          +' &nbsp; <b>'+esc(_('Basic 用户名'))+c+'</b>'+esc(cnf.U)+' &nbsp; <b>'+esc(_('Basic 密码'))+c+'</b>'+esc(cnf.P)
-          +'<br><b>'+esc(_('加密'))+c+'</b>'+esc(cnf.Crypt?_('是'):_('否'))+' &nbsp; <b>'+esc(_('压缩'))+c+'</b>'+esc(cnf.Compress?_('是'):_('否'))
-          +' &nbsp; <b>'+esc(_('按配置连接'))+c+'</b>'+esc(x.ConfigConnAllow?_('是'):_('否'))
-          +'<br><b>'+esc(_('地址'))+c+'</b>'+esc(x.Addr)+' &nbsp; <b>'+esc(_('本地地址'))+c+'</b>'+esc(x.LocalAddr)
-          +'<br><b>'+esc(_('IP 白名单'))+c+'</b>'+esc(x.IpWhite?_('开启'):_('关闭'))+' &nbsp; <b>'+esc(_('白名单授权密码'))+c+'</b>'+esc(x.IpWhitePass)
-          +'<br><b>'+esc(_('白名单列表'))+c+'</b>'+esc((x.IpWhiteList||[]).join(', '))
-          +'<br><b>'+esc(_('黑名单列表'))+c+'</b>'+esc((x.BlackIpList||[]).join(', '))
-          +'<br><b>'+esc(_('创建时间'))+c+'</b>'+esc(x.CreateTime)+' &nbsp; <b>'+esc(_('最后在线'))+c+'</b>'+esc(x.LastOnlineTime)
-          +' &nbsp; <b>'+esc(_('到期时间'))+c+'</b>'+esc(x.ExpireTime||_('不限'))
-          +copyLine(_('快速命令'), quick)
-          +(TLSEN ? copyLine(_('TLS 快速命令'), quickTls) : '')
-          +copyLine(_('客户端命令'), cmd)
-          +(TLSEN ? copyLine(_('客户端命令 (TLS)'), cmdTls) : '')
-          +'<div class="cdetail" data-cid="'+x.Id+'" data-loaded="0"><div class="muted">'+esc(_('展开后加载该客户端的隧道与域名…'))+'</div></div>';
+        var detail='<b>最大连接：</b>'+x.MaxConn+' &nbsp; <b>当前连接：</b>'+x.NowConn
+          +' &nbsp; <b>流量上限：</b>'+(x.Flow?x.Flow.FlowLimit:0)+'M &nbsp; <b>速率限制：</b>'+x.RateLimit+'KB/s &nbsp; <b>最大隧道：</b>'+x.MaxTunnelNum
+          +'<br><b>Web用户：</b>'+esc(x.WebUserName)+' &nbsp; <b>Web密码：</b>'+esc(x.WebPassword)
+          +' &nbsp; <b>Basic用户：</b>'+esc(cnf.U)+' &nbsp; <b>Basic密码：</b>'+esc(cnf.P)
+          +'<br><b>加密：</b>'+(cnf.Crypt?'是':'否')+' &nbsp; <b>压缩：</b>'+(cnf.Compress?'是':'否')
+          +' &nbsp; <b>按配置连接：</b>'+(x.ConfigConnAllow?'是':'否')
+          +'<br><b>地址：</b>'+esc(x.Addr)+' &nbsp; <b>本地地址：</b>'+esc(x.LocalAddr)
+          +'<br><b>IP 白名单：</b>'+(x.IpWhite?'开启':'关闭')+' &nbsp; <b>白名单授权密码：</b>'+esc(x.IpWhitePass)
+          +'<br><b>白名单列表：</b>'+esc((x.IpWhiteList||[]).join(', '))
+          +'<br><b>黑名单列表：</b>'+esc((x.BlackIpList||[]).join(', '))
+          +'<br><b>创建时间：</b>'+esc(x.CreateTime)+' &nbsp; <b>最后在线：</b>'+esc(x.LastOnlineTime)
+          +' &nbsp; <b>到期时间：</b>'+esc(x.ExpireTime||'不限')
+          +copyLine('快速命令', quick)
+          +(TLSEN ? copyLine('TLS 快速命令', quickTls) : '')
+          +copyLine('客户端命令', cmd)
+          +(TLSEN ? copyLine('客户端命令 (TLS)', cmdTls) : '')
+          +'<div class="cdetail" data-cid="'+x.Id+'" data-loaded="0"><div class="muted">展开后加载该客户端的隧道与域名…</div></div>';
         var ops = ISADMIN
-          ? (x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/client/changestatus\',{id:'+x.Id+',status:0})">'+esc(_('停用'))+'</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/client/changestatus\',{id:'+x.Id+',status:1})">'+esc(_('启用'))+'</button> ')
-            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/client/del\',{id:'+x.Id+'})">'+esc(_('删除'))+'</button> '
+          ? (x.Status?'<button class="btn sm warn" type="button" onclick="submitform(\'stop\',\'/client/changestatus\',{id:'+x.Id+',status:0})">停用</button> ':'<button class="btn sm ok" type="button" onclick="submitform(\'start\',\'/client/changestatus\',{id:'+x.Id+',status:1})">启用</button> ')
+            +'<button class="btn sm bad" type="button" onclick="submitform(\'delete\',\'/client/del\',{id:'+x.Id+'})">删除</button> '
           : '';
-        ops += '<a class="btn sm ghost" href="'+NPS_BASE+'/client/edit?id='+x.Id+'">'+esc(_('编辑'))+'</a> '
-          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/all?client_id='+x.Id+'">'+esc(_('隧道'))+'</a> '
-          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/hostlist?client_id='+x.Id+'">'+esc(_('域名'))+'</a> '
-          +'<button class="btn sm ghost" type="button" onclick="toggle(this)">'+esc(_('详情'))+'</button>';
+        ops += '<a class="btn sm ghost" href="'+NPS_BASE+'/client/edit?id='+x.Id+'">编辑</a> '
+          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/all?client_id='+x.Id+'">隧道</a> '
+          +'<a class="btn sm ghost" href="'+NPS_BASE+'/index/hostlist?client_id='+x.Id+'">域名</a> '
+          +'<button class="btn sm ghost" type="button" onclick="toggle(this)">详情</button>';
         return '<tr>'
           +(ISADMIN?'<td class="chkcol"><input type="checkbox" class="rowchk" value="'+x.Id+'"></td>':'')
           +'<td>'+x.Id+'</td><td>'+esc(x.Remark)+'</td><td>'+esc(x.Version)+'</td><td class="mono">'+vkey+'</td><td class="mono">'+esc(x.Addr)+'</td>'
           +'<td>'+fmtBytes(x.Flow?x.Flow.InletFlow:0)+'</td><td>'+fmtBytes(x.Flow?x.Flow.ExportFlow:0)+'</td>'
           +'<td>'+fmtBytes(x.Rate?x.Rate.NowRate:0)+'/s</td>'
-          +'<td>'+badge(x.Status,_('已启用'),_('已停用'))+'</td><td>'+badge(x.IsConnect,_('在线'),_('离线'))+'</td>'
+          +'<td>'+badge(x.Status,'启用','停用')+'</td><td>'+badge(x.IsConnect,'在线','离线')+'</td>'
           +'<td class="op">'+ops+'</td></tr>'
           +'<tr class="detail" style="display:none"><td colspan="'+COLS+'">'+detail+'</td></tr>';
       }).join('');
     }
-    document.getElementById('total').textContent=_('共 {n} 条').replace('{n}', total);
+    document.getElementById('total').textContent='共 '+total+' 条';
     document.getElementById('prev').disabled = offset<=0;
     document.getElementById('next').disabled = offset+LIMIT>=total;
-  }).catch(function(e){ toast(_('加载失败：')+e,false); });
+  }).catch(function(e){ toast('加载失败：'+e,false); });
 }
 function loadClientDetail(cid, box){
   if(box.getAttribute('data-loaded')==='1' || box.getAttribute('data-loading')==='1') return;
   box.setAttribute('data-loading','1');
-  box.innerHTML='<div class="muted">'+esc(_('加载隧道/域名中…'))+'</div>';
+  box.innerHTML='<div class="muted">加载隧道/域名中…</div>';
   var types=['tcp','udp','httpProxy','socks5','secret','p2p','file'];
   var reqs=types.map(function(t){ return nps('/index/gettunnel',{offset:0,limit:200,type:t,client_id:cid}); });
   reqs.push(nps('/index/hostlist',{offset:0,limit:200,client_id:cid}));
@@ -108,19 +106,19 @@ function loadClientDetail(cid, box){
     function tunRow(r){
       var mode=r.__t||r.Mode||'';
       var port = r.Port ? '<a href="http://'+esc(host)+':'+r.Port+'" target="_blank" rel="noopener">'+esc(String(r.Port))+'</a>' : '-';
-      return '<li><span class="badge '+(r.Status?'on':'off')+'">'+esc(r.Status?_('已启用'):_('已停用'))+'</span><span>'+esc(modeName(mode))+'</span><span>'+esc(_('端口'))+' '+port+'</span><span>→ '+esc(r.Target?r.Target.TargetStr:'')+'</span>'+(r.Remark?'<span class="muted">'+esc(r.Remark)+'</span>':'')+'</li>';
+      return '<li><span class="badge '+(r.Status?'on':'off')+'">'+(r.Status?'启用':'停用')+'</span><span>'+esc(MODENAME[mode]||mode)+'</span><span>端口 '+port+'</span><span>→ '+esc(r.Target?r.Target.TargetStr:'')+'</span>'+(r.Remark?'<span class="muted">'+esc(r.Remark)+'</span>':'')+'</li>';
     }
     function hostRow(h){
       var on=h.Client?h.Client.IsConnect:false;
-      return '<li><span class="badge '+(on?'on':'off')+'">'+esc(on?_('在线'):_('离线'))+'</span><span>'+esc(h.Host)+'</span><span>'+esc(h.Scheme||'')+'</span><span>→ '+esc(h.Target?h.Target.TargetStr:'')+'</span>'+(h.Remark?'<span class="muted">'+esc(h.Remark)+'</span>':'')+'</li>';
+      return '<li><span class="badge '+(on?'on':'off')+'">'+(on?'在线':'离线')+'</span><span>'+esc(h.Host)+'</span><span>'+esc(h.Scheme||'')+'</span><span>→ '+esc(h.Target?h.Target.TargetStr:'')+'</span>'+(h.Remark?'<span class="muted">'+esc(h.Remark)+'</span>':'')+'</li>';
     }
-    box.innerHTML='<div class="cdsec"><b>'+esc(_('隧道'))+' ('+tunnels.length+')</b>'
-      +(tunnels.length?'<ul class="cdlist">'+tunnels.map(tunRow).join('')+'</ul>':'<div class="muted">'+esc(_('未配置隧道'))+'</div>')
-      +'</div><div class="cdsec"><b>'+esc(_('域名'))+' ('+hosts.length+')</b>'
-      +(hosts.length?'<ul class="cdlist">'+hosts.map(hostRow).join('')+'</ul>':'<div class="muted">'+esc(_('未配置域名'))+'</div>')
+    box.innerHTML='<div class="cdsec"><b>隧道（'+tunnels.length+'）</b>'
+      +(tunnels.length?'<ul class="cdlist">'+tunnels.map(tunRow).join('')+'</ul>':'<div class="muted">未配置隧道</div>')
+      +'</div><div class="cdsec"><b>域名（'+hosts.length+'）</b>'
+      +(hosts.length?'<ul class="cdlist">'+hosts.map(hostRow).join('')+'</ul>':'<div class="muted">未配置域名</div>')
       +'</div>';
     box.setAttribute('data-loaded','1');
-  }).catch(function(e){ box.innerHTML='<div class="muted">'+esc(_('加载失败：'))+esc(e)+'</div>'; box.removeAttribute('data-loading'); });
+  }).catch(function(e){ box.innerHTML='<div class="muted">加载失败：'+esc(e)+'</div>'; box.removeAttribute('data-loading'); });
 }
 function toggle(btn){
   var tr=btn.closest('tr'), d=tr?tr.nextElementSibling:null;
@@ -129,6 +127,6 @@ function toggle(btn){
   d.style.display = open ? 'table-row' : 'none';
   if(open){ var box=d.querySelector('.cdetail'); if(box) loadClientDetail(box.getAttribute('data-cid'), box); }
 }
-i18nReady(load);
+load();
 window.addEventListener('pageshow',function(e){ if(e.persisted) load(); });
 </script>
