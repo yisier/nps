@@ -75,14 +75,8 @@ func (s *BaseController) Prepare() {
 // 加载模板
 func (s *BaseController) display(tpl ...string) {
 	s.Data["web_base_url"] = beego.AppConfig.String("web_base_url")
-	var tplname string
 	if s.Data["menu"] == nil {
 		s.Data["menu"] = s.actionName
-	}
-	if len(tpl) > 0 {
-		tplname = strings.Join([]string{tpl[0], "html"}, ".")
-	} else {
-		tplname = s.controllerName + "/" + s.actionName + ".html"
 	}
 	ip := s.Ctx.Request.Host
 	s.Data["ip"] = common.GetIpByAddr(ip)
@@ -117,15 +111,12 @@ func (s *BaseController) display(tpl ...string) {
 	}
 
 	s.Data["proxyPort"] = beego.AppConfig.String("hostPort")
-	s.Layout = "public/layout.html"
-	s.TplName = tplname
+	renderSPA(&s.Controller, nil)
 }
 
 // 错误
 func (s *BaseController) error() {
-	s.Data["web_base_url"] = beego.AppConfig.String("web_base_url")
-	s.Layout = "public/layout.html"
-	s.TplName = "public/error.html"
+	renderSPA(&s.Controller, nil)
 }
 
 // getEscapeString

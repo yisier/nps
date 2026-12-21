@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPS Dev</title>
+  <script>
+    // Dev-only bootstrap. In production the Go `spa.html` template injects the real config.
+    window.__NPS_BOOTSTRAP__ = {
+      webBaseUrl: '',
+      version: 'dev',
+      authenticated: true,
+      isAdmin: true,
+      username: '',
+      bridgeType: 'tcp',
+      tlsEnable: false,
+      tunnelPort: '8024',
+      tlsPort: '8025',
+      bridgePortText: '8024',
+      win: 'npc.exe',
+      ip: '127.0.0.1',
+      httpProxyPort: '',
+      allowFlowLimit: true,
+      allowRateLimit: true,
+      allowConnectionNumLimit: true,
+      allowTunnelNumLimit: true,
+      allowMultiIp: true,
+      allowLocalProxy: true,
+      allowUserLogin: true,
+      allowUserRegister: true,
+      allowUserChangeUsername: true,
+      systemInfoDisplay: true,
+      openCaptcha: false,
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

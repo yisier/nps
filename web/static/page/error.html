@@ -2,9 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nps error</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 24px; margin: 0;
+            color: #18181b;
+            font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f4f4f5;
+        }
+        .error-card {
+            width: 100%; max-width: 420px; padding: 36px 32px; text-align: center;
+            background: #fff; border: 1px solid #e4e4e7; border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+        }
+        h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+        p { margin: 0 0 20px; color: #71717a; font-size: 13px; }
+        a {
+            display: inline-flex; align-items: center; justify-content: center;
+            height: 36px; padding: 0 16px; color: #fafafa; font-size: 13px; font-weight: 500;
+            text-decoration: none; background: #18181b; border-radius: 6px;
+        }
+        a:hover { background: #27272a; }
+    </style>
 </head>
 <body>
-404 not found,power by <a href="//ehang.io/nps">nps</a>
+<div class="error-card">
+    <h1>404</h1>
+    <p>404 not found, power by nps</p>
+    <a href="//ehang.io/nps">nps</a>
+</div>
 </body>
 </html>

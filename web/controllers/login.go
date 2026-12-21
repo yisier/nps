@@ -57,7 +57,15 @@ func (self *LoginController) Index() {
 	self.Data["register_allow"] = globalSettings.AllowUserRegister
 	self.Data["captcha_open"] = globalSettings.OpenCaptcha
 	self.Data["version"] = version.VERSION
-	self.TplName = "login/index.html"
+	extra := map[string]interface{}{"loginPage": true}
+	if globalSettings.OpenCaptcha && cpt != nil {
+		if id, err := cpt.CreateCaptcha(); err == nil {
+			extra["captchaId"] = id
+			extra["captchaFieldName"] = cpt.FieldIDName
+			extra["captchaImageUrl"] = cpt.URLPrefix + id + ".png"
+		}
+	}
+	renderSPA(&self.Controller, extra)
 }
 
 func (self *LoginController) Verify() {
@@ -142,7 +150,7 @@ func (self *LoginController) Register() {
 	if self.Ctx.Request.Method == "GET" {
 		self.Data["web_base_url"] = beego.AppConfig.String("web_base_url")
 		self.Data["version"] = version.VERSION
-		self.TplName = "login/register.html"
+		renderSPA(&self.Controller, map[string]interface{}{"registerPage": true})
 	} else {
 		if !file.GetDb().GetGlobalSettings().AllowUserRegister {
 			self.Data["json"] = map[string]interface{}{"status": 0, "msg": "register is not allow"}

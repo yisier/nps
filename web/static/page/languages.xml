@@ -1337,4 +1337,148 @@
 		<zh-CN>所属客户端</zh-CN>
 		<en-US>Client</en-US>
 	</lang>
+	<lang id="word-search">
+		<zh-CN>搜索</zh-CN>
+		<en-US>Search</en-US>
+	</lang>
+	<lang id="word-reset">
+		<zh-CN>重置</zh-CN>
+		<en-US>Reset</en-US>
+	</lang>
+	<lang id="word-refresh">
+		<zh-CN>刷新</zh-CN>
+		<en-US>Refresh</en-US>
+	</lang>
+	<lang id="word-columns">
+		<zh-CN>列</zh-CN>
+		<en-US>Columns</en-US>
+	</lang>
+	<lang id="word-copied">
+		<zh-CN>复制成功</zh-CN>
+		<en-US>Copied</en-US>
+	</lang>
+	<lang id="word-copyfailed">
+		<zh-CN>复制失败</zh-CN>
+		<en-US>Copy failed</en-US>
+	</lang>
+	<lang id="word-cancel">
+		<zh-CN>取消</zh-CN>
+		<en-US>Cancel</en-US>
+	</lang>
+	<lang id="word-confirm">
+		<zh-CN>确定</zh-CN>
+		<en-US>Confirm</en-US>
+	</lang>
+	<lang id="word-delete">
+		<zh-CN>删除</zh-CN>
+		<en-US>Delete</en-US>
+	</lang>
+	<lang id="word-norecords">
+		<zh-CN>暂无数据</zh-CN>
+		<en-US>No data</en-US>
+	</lang>
+	<lang id="word-loading">
+		<zh-CN>加载中...</zh-CN>
+		<en-US>Loading...</en-US>
+	</lang>
+	<lang id="word-back">
+		<zh-CN>返回</zh-CN>
+		<en-US>Back</en-US>
+	</lang>
+	<lang id="word-showing">
+		<zh-CN>显示第 {from} 到 {to} 条，共 {total} 条</zh-CN>
+		<en-US>Showing {from} to {to} of {total}</en-US>
+	</lang>
+	<lang id="word-perpage">
+		<zh-CN>每页</zh-CN>
+		<en-US>Per page</en-US>
+	</lang>
+	<lang id="word-items">
+		<zh-CN>条</zh-CN>
+		<en-US>items</en-US>
+	</lang>
+	<lang id="word-required">
+		<zh-CN>必填</zh-CN>
+		<en-US>Required</en-US>
+	</lang>
+	<lang id="word-copytoclipboard">
+		<zh-CN>点击复制</zh-CN>
+		<en-US>Click to copy</en-US>
+	</lang>
+	<lang id="word-prev">
+		<zh-CN>上一页</zh-CN>
+		<en-US>Previous</en-US>
+	</lang>
+	<lang id="word-next">
+		<zh-CN>下一页</zh-CN>
+		<en-US>Next</en-US>
+	</lang>
+	<lang id="word-select">
+		<zh-CN>请选择</zh-CN>
+		<en-US>Select</en-US>
+	</lang>
+	<lang id="word-detail">
+		<zh-CN>详情</zh-CN>
+		<en-US>Details</en-US>
+	</lang>
+	<lang id="word-actions">
+		<zh-CN>操作</zh-CN>
+		<en-US>Actions</en-US>
+	</lang>
+	<lang id="word-page">
+		<zh-CN>页</zh-CN>
+		<en-US>Page</en-US>
+	</lang>
+	<lang id="word-ipwhitelist-empty">
+		<zh-CN>留空表示不限制</zh-CN>
+		<en-US>Leave blank for no restriction</en-US>
+	</lang>
+	<lang id="word-unsaved">
+		<zh-CN>未保存</zh-CN>
+		<en-US>Unsaved</en-US>
+	</lang>
+	<lang id="info-ipwhitelistbatch">
+		<zh-CN>每行一个 IP，支持 IPv4/IPv6</zh-CN>
+		<en-US>One IP per line, IPv4/IPv6 supported</en-US>
+	</lang>
+	<lang id="info-commandcopied">
+		<zh-CN>已复制到剪贴板</zh-CN>
+		<en-US>Copied to clipboard</en-US>
+	</lang>
+	<lang id="word-server-ip">
+		<zh-CN>服务端 IP</zh-CN>
+		<en-US>Server IP</en-US>
+	</lang>
+	<lang id="word-copy">
+		<zh-CN>复制</zh-CN>
+		<en-US>Copy</en-US>
+	</lang>
+	<lang id="word-autohttps">
+		<zh-CN>自动HTTPS（301）</zh-CN>
+		<en-US>Auto HTTPS (301)</en-US>
+	</lang>
+	<lang id="info-cert-placeholder">
+		<zh-CN>请将证书文件拖拽或将内容复制粘贴到此处，证书文件格式为：xxxx_example.com.pem。
+或者配置证书文件路径。</zh-CN>
+		<en-US>Drag and drop the certificate file here, or paste its content. Expected format: xxxx_example.com.pem.
+You can also configure the certificate file path.</en-US>
+	</lang>
+	<lang id="info-key-placeholder">
+		<zh-CN>请将私钥文件拖拽或复制粘贴到此处，证书秘钥格式为：xxxx_example.com.key。
+或者配置秘钥文件路径。</zh-CN>
+		<en-US>Drag and drop the private key file here, or paste its content. Expected format: xxxx_example.com.key.
+You can also configure the key file path.</en-US>
+	</lang>
+	<lang id="info-proxyprotocol-off">
+		<zh-CN>关闭（默认，不发送）</zh-CN>
+		<en-US>Off (default, disabled)</en-US>
+	</lang>
+	<lang id="info-proxyprotocol-tip">
+		<zh-CN>开启此功能，请确保本地的服务能够支持 Proxy Protocol 协议。</zh-CN>
+		<en-US>Make sure your local service supports the Proxy Protocol before enabling this.</en-US>
+	</lang>
+	<lang id="info-proxyprotocol-host-tip">
+		<zh-CN>按 SNI 透传（未上传证书）时，向后端补发 PROXY protocol 头，让后端拿到真实客户端 IP。后端需支持并信任该头。</zh-CN>
+		<en-US>When passing through by SNI without a certificate, send a PROXY protocol header to the backend so it can see the real client IP. The backend must support and trust this header.</en-US>
+	</lang>
 </content>

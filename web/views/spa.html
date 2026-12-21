@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>NPS</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ccircle cx='19' cy='22' r='5.5' fill='%23fff'/%3E%3Ccircle cx='45' cy='21' r='5.5' fill='%23fff'/%3E%3Ccircle cx='32' cy='44' r='5.5' fill='%23fff'/%3E%3Cpath d='M24 23 40 21M22.5 27 29.5 39M43 25 36 39' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+    <link href="{{.web_base_url}}/static/app/app.css?v={{.version}}" rel="stylesheet">
+</head>
+<body>
+<div id="app"></div>
+<noscript>NPS admin requires JavaScript.</noscript>
+<script>window.__NPS_BOOTSTRAP__ = {{.spaConfig}};</script>
+<script type="module" src="{{.web_base_url}}/static/app/app.js?v={{.version}}"></script>
+</body>
+</html>

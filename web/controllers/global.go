@@ -44,6 +44,42 @@ func (s *GlobalController) Index() {
 	s.display("global/index")
 }
 
+// Get 返回全局参数 JSON 数据，供 Vue 页面使用。
+func (s *GlobalController) Get() {
+	global := file.GetDb().GetGlobal()
+	settings := file.GetDb().GetGlobalSettings()
+	blackIpList := ""
+	serverUrl := ""
+	if global != nil {
+		blackIpList = strings.Join(global.BlackIpList, "\r\n")
+		serverUrl = global.ServerUrl
+	}
+	s.Data["json"] = map[string]interface{}{
+		"status": 1,
+		"data": map[string]interface{}{
+			"globalBlackIpList":       blackIpList,
+			"serverUrl":               serverUrl,
+			"allowPorts":              settings.AllowPorts,
+			"ipLimit":                 settings.IpLimit,
+			"showHttpProxyPort":       settings.ShowHttpProxyPort,
+			"allowFlowLimit":          settings.AllowFlowLimit,
+			"allowRateLimit":          settings.AllowRateLimit,
+			"allowConnectionNumLimit": settings.AllowConnectionNumLimit,
+			"allowTunnelNumLimit":     settings.AllowTunnelNumLimit,
+			"allowMultiIp":            settings.AllowMultiIp,
+			"allowLocalProxy":         settings.AllowLocalProxy,
+			"allowUserLogin":          settings.AllowUserLogin,
+			"allowUserRegister":       settings.AllowUserRegister,
+			"allowUserChangeUsername": settings.AllowUserChangeUsername,
+			"openCaptcha":             settings.OpenCaptcha,
+			"systemInfoDisplay":       settings.SystemInfoDisplay,
+			"httpAddOriginHeader":     settings.HttpAddOriginHeader,
+		},
+	}
+	s.ServeJSON()
+	s.StopRun()
+}
+
 // Save 保存全局参数。global.json 会同时更新内存和文件，保存后相关配置立即生效。
 func (s *GlobalController) Save() {
 	if s.Ctx.Request.Method == "GET" {

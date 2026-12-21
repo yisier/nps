@@ -6,176 +6,90 @@
     <meta name="viewport" content="initial-scale=1, user-scalable=0, minimal-ui">
     <title>NPS访问验证</title>
     <style>
-        html {
-            padding: 30px 10px;
-            font-size: 20px;
-            line-height: 1.4;
-            color: #737373;
-            background: #ddd;
-            -webkit-text-size-adjust: 100%;
-            -ms-text-size-adjust: 100%;
+        :root {
+            --background: 0, 0%, 100%;
+            --foreground: 240, 10%, 3.9%;
+            --muted: 240, 4.8%, 95.9%;
+            --muted-foreground: 240, 3.8%, 46.1%;
+            --border: 240, 5.9%, 90%;
+            --input: 240, 5.9%, 90%;
+            --primary: 240, 5.9%, 10%;
+            --primary-foreground: 0, 0%, 98%;
+            --danger: 0, 72%, 51%;
+            --ring: 240, 5.9%, 10%;
+            --radius-md: 6px;
+            --radius-xl: 14px;
+            --shadow: 0 12px 32px -8px rgba(0, 0, 0, .16), 0 4px 10px -4px rgba(0, 0, 0, .08);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
         }
-
-        html,
-        input {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
         body {
-            max-width: 500px;
-            _width: 500px;
-            padding: 30px 20px 50px;
-            /* background-color: white; */
-            margin: 40px auto;
-            -webkit-border-radius: 6px;
-            -moz-border-radius: 6px;
-            border-radius: 6px;
-            -webkit-box-shadow: 0 0px 2px rgba(0, 0, 0, 0.05);
-            -moz-box-shadow: 0 0px 2px rgba(0, 0, 0, 0.1);
-            box-shadow: 0 0px 2px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+            padding: 0 16px;
+            margin: 0;
+            color: hsl(var(--foreground));
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.5;
+            background-color: hsl(var(--muted));
+            background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255, 255, 255, .95), transparent 70%);
+            -webkit-font-smoothing: antialiased;
         }
-
-        h1 {
-            margin: 0 10px;
-            font-size: 50px;
+        .container { width: 100%; max-width: 400px; margin: 0 auto; padding-top: 12vh; }
+        .login-wrap {
+            padding: 28px;
+            background: hsl(var(--background));
+            border: 1px solid hsl(var(--border));
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+        }
+        .login-wrap h2 {
+            margin: 0 0 6px;
+            color: hsl(var(--foreground));
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -.02em;
             text-align: center;
         }
-
-        h1 span {
-            color: #bbb;
-        }
-
-        h3 {
-            margin: 1.5em 0 0.5em;
-        }
-
-        p {
-            margin: 1em 0;
-        }
-
-        ul {
-            padding: 0 0 0 40px;
-            margin: 1em 0;
-        }
-
-        .container {
-            max-width: 380px;
-            _width: 380px;
-            margin: 0 auto;
-        }
-
-
-        html .login-wrap {
-            position: relative;
-            /* margin: 180px auto; */
-            background: #ecf0f1;
-            /* width: 350px; */
-            border-radius: 5px;
-            box-shadow: 3px 3px 10px #333;
-            padding: 15px;
-        }
-
-        html .login-wrap h2 {
-            text-align: center;
-            /* font-weight: 200; */
-            font-size: 1.6em;
-            margin-top: 20px;
-            color: #34495e;
-            height: 50px;
-        }
-
-        html .login-wrap .form {
-            padding-top: 20px;
-        }
-
-
-        html .login-wrap .form input[type="text"],
-        html .login-wrap .form input[type="password"],
-        html .login-wrap .form button {
-            width: 80%;
-            margin-left: 10%;
-            margin-bottom: 25px;
+        .tips { margin-bottom: 20px; color: hsl(var(--muted-foreground)); font-size: 13px; line-height: 1.6; text-align: center; }
+        .ip-addr { color: hsl(var(--foreground)); font-weight: 600; }
+        .form input[type="text"], .form input[type="password"] {
+            width: 100%;
             height: 40px;
-            border-radius: 5px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            color: hsl(var(--foreground));
+            font-family: inherit;
+            font-size: 13.5px;
+            background: hsl(var(--background));
+            border: 1px solid hsl(var(--input));
+            border-radius: var(--radius-md);
             outline: 0;
-            -moz-outline-style: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
         }
-
-
-        html .login-wrap .form input[type="text"],
-        html .login-wrap .form input[type="password"] {
-            border: 1px solid #bbb;
-            padding: 0 0 0 10px;
-            font-size: 14px;
+        .form input[type="text"]:focus, .form input[type="password"]:focus {
+            border-color: hsl(240, 5.9%, 62%);
+            box-shadow: 0 0 0 3px hsl(var(--ring) / .12);
         }
-
-        html .login-wrap .form input[type="text"]:focus,
-        html .login-wrap .form input[type="password"]:focus {
-            border: 1px solid #3498db;
-        }
-
-
-        html .login-wrap .form a {
-            text-align: center;
-            font-size: 12px;
-            color: #3498db;
-        }
-
-
-        html .login-wrap .form a {
-            text-align: center;
-            font-size: 12px;
-            color: #3498db;
-        }
-
-        html .login-wrap .form a p {
-            padding-bottom: 10px;
-        }
-
-        html .login-wrap .form button {
-            background: #e74c3c;
-            border: none;
-            color: white;
-            font-size: 18px;
-            font-weight: 200;
+        .form button {
+            width: 100%;
+            height: 40px;
+            padding: 0 16px;
+            color: hsl(var(--primary-foreground));
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 500;
             cursor: pointer;
-            transition: box-shadow .4s ease;
+            background: hsl(var(--primary));
+            border: 1px solid hsl(var(--primary));
+            border-radius: var(--radius-md);
+            transition: background-color .15s ease, box-shadow .15s ease;
         }
-
-        html .login-wrap .form button:hover {
-            box-shadow: 1px 1px 5px #555;
-        }
-
-        html .login-wrap .form button:active {
-            box-shadow: 1px 1px 7px #222;
-        }
-
-
-        html .login-wrap:after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: -webkit-linear-gradient(left, #27ae60 0%, #27ae60 20%, #8e44ad 20%, #8e44ad 40%, #3498db 40%, #3498db 60%, #e74c3c 60%, #e74c3c 80%, #f1c40f 80%, #f1c40f 100%);
-            background: -moz-linear-gradient(left, #27ae60 0%, #27ae60 20%, #8e44ad 20%, #8e44ad 40%, #3498db 40%, #3498db 60%, #e74c3c 60%, #e74c3c 80%, #f1c40f 80%, #f1c40f 100%);
-            height: 5px;
-            border-radius: 5px 5px 0 0;
-        }
-
-        .tips {
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .ip-addr {
-            font-weight: bolder;
-        }
-
-        .error {
-            text-align: center;
-            color: red;
-        }
+        .form button:hover { background: hsl(240, 5.9%, 18%); }
+        .form button:focus-visible { outline: 0; box-shadow: 0 0 0 3px hsl(var(--ring) / .15); }
+        .error { margin-top: 12px; color: hsl(var(--danger)); font-size: 12.5px; text-align: center; }
     </style>
 </head>
 
