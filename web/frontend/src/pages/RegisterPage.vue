@@ -65,7 +65,7 @@
       </div>
       <div>
         {{ t('word-readmore') }}
-        <a href="https://ehang.io/nps" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground hover:underline">{{ t('word-go') }}</a>
+        <a href="https://yisier.github.io/nps/" target="_blank" rel="noopener noreferrer" class="font-medium text-foreground hover:underline">{{ t('word-go') }}</a>
       </div>
     </footer>
   </div>

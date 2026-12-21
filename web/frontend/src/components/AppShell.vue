@@ -176,7 +176,7 @@
         <div>
           {{ t('word-readmore') }}
           <a
-            href="https://ehang.io/nps"
+            href="https://yisier.github.io/nps/"
             target="_blank"
             rel="noopener noreferrer"
             class="font-medium text-foreground hover:underline"
@@ -266,7 +266,7 @@ const primaryItems = computed(() => [
 
 const secondaryItems = computed(() => [
   { key: 'global', to: '/global', label: t('word-globalparam'), icon: Settings, menu: 'global' },
-  { key: 'help', to: '/help', label: t('word-help'), icon: Lightbulb, external: true, href: 'https://ehang.io/nps/documents' },
+  { key: 'help', to: '/help', label: t('word-help'), icon: Lightbulb, external: true, href: 'https://yisier.github.io/nps/' },
 ])
 
 function isActive(item) {
