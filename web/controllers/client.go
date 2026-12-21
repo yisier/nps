@@ -254,6 +254,7 @@ func (s *ClientController) ChangeStatus() {
 	if client.Status == false {
 		server.DelClientConnect(client.Id)
 	}
+	file.GetDb().JsonDb.StoreClientsToJsonFile()
 	s.AjaxOk("modified success")
 }
 
