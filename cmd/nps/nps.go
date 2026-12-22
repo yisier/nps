@@ -600,7 +600,7 @@ bridge_type=tcp
 bridge_port=8024
 bridge_ip=0.0.0.0
 
-public_vkey=123
+public_vkey=
 
 flow_store_interval=1
 

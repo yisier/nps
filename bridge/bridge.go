@@ -255,7 +255,7 @@ func (s *Bridge) cliProcess(c *conn.Conn) {
 	}
 	//verify
 	id, err := file.GetDb().GetIdByVerifyKey(string(buf), c.Conn.RemoteAddr().String())
-	if err != nil {
+	if err != nil || file.GetDb().IsPubClient(id) {
 		logs.Info("Current client connection validation error, close this client:", c.Conn.RemoteAddr())
 		s.verifyError(c)
 		return
@@ -432,6 +432,9 @@ func (s *Bridge) register(c *conn.Conn) {
 func (s *Bridge) SendLinkInfo(clientId int, link *conn.Link, t *file.Tunnel) (target net.Conn, err error) {
 	//if the proxy type is local
 	if link.LocalProxy {
+		if !file.GetDb().GetGlobalSettings().AllowLocalProxy {
+			return nil, errors.New("local proxy is disabled")
+		}
 		target, err = net.Dial("tcp", link.Host)
 		return
 	}
