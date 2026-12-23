@@ -316,14 +316,8 @@ func GetTunnel(start, length int, typeVal string, clientId int, search string, s
 		if (typeVal != "" && v.Mode != typeVal || (clientId != 0 && v.Client.Id != clientId)) || (typeVal == "" && clientId != v.Client.Id) {
 			return true
 		}
-		if search != "" {
-			targetStr := ""
-			if v.Target != nil {
-				targetStr = v.Target.TargetStr
-			}
-			if !(v.Id == common.GetIntNoErrByStr(search) || v.Port == common.GetIntNoErrByStr(search) || strings.Contains(v.Password, search) || strings.Contains(v.Remark, search) || strings.Contains(targetStr, search)) {
-				return true
-			}
+		if !matchesTunnelSearch(v, search) {
+			return true
 		}
 		if v.Client != nil {
 			if _, ok := Bridge.Client.Load(v.Client.Id); ok {
@@ -355,6 +349,26 @@ func GetTunnel(start, length int, typeVal string, clientId int, search string, s
 		end = cnt
 	}
 	return all_list[start:end], cnt
+}
+
+func matchesTunnelSearch(v *file.Tunnel, search string) bool {
+	if search == "" {
+		return true
+	}
+	targetStr := ""
+	if v.Target != nil {
+		targetStr = v.Target.TargetStr
+	}
+	clientVerifyKey := ""
+	if v.Client != nil {
+		clientVerifyKey = v.Client.VerifyKey
+	}
+	return v.Id == common.GetIntNoErrByStr(search) ||
+		v.Port == common.GetIntNoErrByStr(search) ||
+		strings.Contains(v.Password, search) ||
+		strings.Contains(clientVerifyKey, search) ||
+		strings.Contains(v.Remark, search) ||
+		strings.Contains(targetStr, search)
 }
 
 // get client list
