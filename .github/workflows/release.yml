@@ -225,7 +225,7 @@ jobs:
           - platform: darwin/amd64
             os_name: darwin
             arch: amd64
-            os: macos-14
+            os: macos-latest
           - platform: darwin/arm64
             os_name: darwin
             arch: arm64
