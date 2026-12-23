@@ -216,20 +216,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # ==================== macOS GUI ====================
+  # ==================== macOS GUI (cross-compile on Linux) ====================
   build_macos_gui:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         include:
           - platform: darwin/amd64
             os_name: darwin
             arch: amd64
-            os: macos-latest
           - platform: darwin/arm64
             os_name: darwin
             arch: arm64
-            os: macos-latest
     steps:
       - name: Check out code
         uses: actions/checkout@v4
