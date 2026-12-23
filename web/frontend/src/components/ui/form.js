@@ -1,4 +1,4 @@
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, mergeProps } from 'vue'
 import { cn } from '@/lib/utils'
 
 const inputClass =
@@ -14,12 +14,14 @@ export const Input = defineComponent({
   emits: ['update:modelValue'],
   setup(props, { slots, attrs, emit }) {
     return () =>
-      h('input', {
-        ...attrs,
-        value: props.modelValue,
-        class: cn(inputClass, props.class),
-        onInput: (event) => emit('update:modelValue', event.target.value),
-      })
+      h(
+        'input',
+        mergeProps(attrs, {
+          value: props.modelValue,
+          class: cn(inputClass, props.class),
+          onInput: (event) => emit('update:modelValue', event.target.value),
+        })
+      )
   },
 })
 
@@ -33,16 +35,18 @@ export const Textarea = defineComponent({
   emits: ['update:modelValue'],
   setup(props, { slots, attrs, emit }) {
     return () =>
-      h('textarea', {
-        ...attrs,
-        value: props.modelValue,
-        class: cn(
-          inputClass,
-          'min-h-20 resize-y py-2 leading-relaxed focus-visible:border-ring',
-          props.class
-        ),
-        onInput: (event) => emit('update:modelValue', event.target.value),
-      })
+      h(
+        'textarea',
+        mergeProps(attrs, {
+          value: props.modelValue,
+          class: cn(
+            inputClass,
+            'min-h-20 resize-y py-2 leading-relaxed focus-visible:border-ring',
+            props.class
+          ),
+          onInput: (event) => emit('update:modelValue', event.target.value),
+        })
+      )
   },
 })
 
