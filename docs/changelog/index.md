@@ -1,4 +1,11 @@
 ﻿# 更新日志
+- 2026-12-24  v0.26.43
+  - 安全：
+    - 禁用 `public_vkey` 默认值并拦截公共客户端认证，强制校验 `AllowLocalProxy`，修复未授权配置与本地代理拨号绕过 [#374](https://github.com/yisier/nps/pull/374)
+  - 修复：
+    - Web 管理端搜索输入失效，隧道搜索支持按客户端 VerifyKey 查询 [#376](https://github.com/yisier/nps/issues/376)
+    - 侧边栏「全局参数」菜单未显示 [#375](https://github.com/yisier/nps/pull/375)
+
 - 2026-12-21  v0.26.42
   - 新增：
     - Web 管理端重构为 Vue 3 + shadcn-vue，全新响应式界面，支持中英文切换
