@@ -240,7 +240,7 @@ func AddTask(t *file.Tunnel) error {
 		logs.Error("taskId %d task %s start error: %s", t.Id, t.Remark, err.Error())
 		return err
 	}
-	if b := tool.TestServerPort(t.Port, t.Mode); !b && t.Mode != "httpHostServer" {
+	if b := tool.TestServerPortForTask(t.Port, t.Mode, t.Id); !b && t.Mode != "httpHostServer" {
 		logs.Error("taskId %d start error port %d open failed", t.Id, t.Port)
 		return errors.New("the port open error")
 	}

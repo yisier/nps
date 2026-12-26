@@ -32,20 +32,30 @@ func allowPorts() []int {
 }
 
 func TestServerPort(p int, m string) (b bool) {
-	return testServerPort(p, m, allowPorts())
+	return TestServerPortForTask(p, m, 0)
 }
 
-func testServerPort(p int, m string, ports []int) (b bool) {
+// TestServerPortForTask 检查端口是否可用：除允许端口白名单与系统监听探测外，
+// 还会校验同协议端口是否已被已有隧道占用（包含已停止的隧道）。
+// excludeTaskId 非 0 时会跳过该 ID 对应的隧道本身。
+func TestServerPortForTask(p int, m string, excludeTaskId int) (b bool) {
+	return testServerPort(p, m, allowPorts(), excludeTaskId)
+}
+
+func testServerPort(p int, m string, ports []int, excludeTaskId int) (b bool) {
 	if m == "p2p" || m == "secret" {
 		return true
 	}
-	if p > 65535 || p < 0 {
+	if p > 65535 || p <= 0 {
 		return false
 	}
 	if len(ports) != 0 {
 		if !common.InIntArr(ports, p) {
 			return false
 		}
+	}
+	if file.GetDb().IsTaskPortUsed(p, m, excludeTaskId) {
+		return false
 	}
 	if m == "udp" {
 		b = common.TestUdpPort(p)
@@ -65,7 +75,7 @@ func GenerateServerPort(m string) int {
 			shuffled[i], shuffled[j] = shuffled[j], shuffled[i]
 		})
 		for _, p := range shuffled {
-			if testServerPort(p, m, ports) {
+			if testServerPort(p, m, ports, 0) {
 				return p
 			}
 		}
@@ -78,7 +88,7 @@ func GenerateServerPort(m string) int {
 			serverPort = 1024
 		}
 
-		if testServerPort(serverPort, m, ports) {
+		if testServerPort(serverPort, m, ports, 0) {
 			return serverPort
 		}
 	}
