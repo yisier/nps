@@ -238,6 +238,14 @@ func (s *Target) GetRandomTarget() (string, error) {
 	return addr, nil
 }
 
+// CertPair 是全局参数里维护的一对可复用 HTTPS 证书，域名解析填写证书时可直接选用。
+// Cert 与 Key 的语义和域名解析表单里的证书/私钥字段一致：既可以是 PEM 内容，也可以是文件路径。
+type CertPair struct {
+	Remark string `json:"Remark,omitempty"`
+	Cert   string `json:"Cert,omitempty"`
+	Key    string `json:"Key,omitempty"`
+}
+
 // Glob 保存管理端「全局参数」，可通过 Web 页面热更新。
 // 指针字段用于区分「尚未初始化」和「显式设置为 false/空」：
 // 首次启动时会从 nps.conf 迁移，之后以 global.json 为准。
@@ -260,6 +268,8 @@ type Glob struct {
 	OpenCaptcha             *bool   `json:"OpenCaptcha,omitempty"`
 	SystemInfoDisplay       *bool   `json:"SystemInfoDisplay,omitempty"`
 	HttpAddOriginHeader     *bool   `json:"HttpAddOriginHeader,omitempty"`
+	// CertList 是成对保存的证书/私钥列表，供域名解析表单直接选择，避免每个域名重复粘贴。
+	CertList []CertPair `json:"CertList,omitempty"`
 
 	sync.RWMutex
 }

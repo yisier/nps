@@ -62,6 +62,24 @@
                 </SelectContent>
               </Select>
             </FormField>
+
+            <FormField
+              v-if="certPairs.length"
+              :label="t('word-certfromglobal')"
+              for-id="cert_pair"
+              :hint="t('info-certfromglobal')"
+            >
+              <Select :model-value="selectedCertIndex" @update:model-value="applyCertPair">
+                <SelectTrigger id="cert_pair">
+                  <SelectValue :placeholder="t('info-certfromglobalplaceholder')" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem v-for="(pair, idx) in certPairs" :key="idx" :value="String(idx)">
+                    {{ pair.remark || `${t('word-certlist')} ${idx + 1}` }}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </FormField>
           </div>
 
           <FormField :label="t('word-httpscert')" for-id="cert_file_path">
@@ -168,7 +186,7 @@ import FormCard from '@/components/FormCard.vue'
 import FormField from '@/components/FormField.vue'
 import FormActions from '@/components/FormActions.vue'
 import { boot } from '@/lib/bootstrap'
-import { fetchClients, fetchHost, post } from '@/lib/api'
+import { fetchClients, fetchGlobal, fetchHost, post } from '@/lib/api'
 import { langreply, t } from '@/lib/i18n'
 
 const route = useRoute()
@@ -203,6 +221,38 @@ const form = reactive({
 const clients = ref([])
 const loading = ref(false)
 const saving = ref(false)
+
+// 全局参数里维护的证书对，下拉选择后自动填入证书/私钥（仍可手动修改）。
+const certPairs = ref([])
+const selectedCertIndex = computed(() => {
+  const idx = certPairs.value.findIndex(
+    (pair) => pair.cert === form.cert_file_path && pair.key === form.key_file_path
+  )
+  return idx >= 0 ? String(idx) : ''
+})
+
+function applyCertPair(value) {
+  const pair = certPairs.value[Number(value)]
+  if (!pair) return
+  form.cert_file_path = pair.cert || ''
+  form.key_file_path = pair.key || ''
+}
+
+async function loadCertPairs() {
+  try {
+    const data = await fetchGlobal()
+    certPairs.value = Array.isArray(data.certList)
+      ? data.certList.map((pair) => ({
+          remark: pair.Remark || '',
+          cert: pair.Cert || '',
+          key: pair.Key || '',
+        }))
+      : []
+  } catch (e) {
+    // 证书列表加载失败不影响手动填写证书
+    toast.error(langreply(e.message || 'load failed'))
+  }
+}
 
 async function loadClients() {
   try {
@@ -307,6 +357,7 @@ async function submit() {
 }
 
 onMounted(async () => {
+  loadCertPairs()
   if (isEdit.value) {
     await loadHost()
     await loadClients()

@@ -71,6 +71,53 @@
             </div>
           </CardContent>
         </Card>
+
+        <Card class="gap-0 py-0">
+          <CardHeader class="flex flex-row items-center justify-between border-b px-5 py-4">
+            <CardTitle class="flex items-center gap-2">
+              <LockKeyhole class="size-4 text-muted-foreground" />
+              {{ t('word-certlist') }}
+            </CardTitle>
+            <Button variant="outline" size="sm" type="button" @click="addCertPair">
+              <Plus class="size-4" />
+              {{ t('word-certadd') }}
+            </Button>
+          </CardHeader>
+          <CardContent class="px-5 py-2">
+            <p class="pt-4 text-xs text-muted-foreground">{{ t('info-certlisttips') }}</p>
+            <div v-if="!form.certList.length" class="py-6 text-center text-sm text-muted-foreground">
+              {{ t('word-norecords') }}
+            </div>
+            <div
+              v-for="(pair, index) in form.certList"
+              :key="index"
+              class="space-y-2 border-b py-4 last:border-b-0"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <Label :for="`cert_remark_${index}`">{{ t('word-remark') }}</Label>
+                <Button variant="ghost" size="icon-sm" type="button" @click="removeCertPair(index)">
+                  <Trash2 class="size-4 text-destructive" />
+                </Button>
+              </div>
+              <Input
+                :id="`cert_remark_${index}`"
+                v-model="pair.remark"
+                :placeholder="t('info-certremarkplaceholder')"
+              />
+              <Textarea
+                v-model="pair.cert"
+                rows="3"
+                :placeholder="t('info-cert-placeholder')"
+              />
+              <Textarea
+                v-model="pair.key"
+                rows="3"
+                :placeholder="t('info-key-placeholder')"
+              />
+              <p class="text-xs text-muted-foreground">{{ t('info-certpairorder') }}</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       <div class="space-y-4">
@@ -152,8 +199,11 @@ import {
   Laptop,
   LineChart,
   Loader2,
+  LockKeyhole,
+  Plus,
   Server,
   ShieldCheck,
+  Trash2,
   UserLock,
 } from 'lucide-vue-next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -181,6 +231,7 @@ const defaultForm = () => ({
   openCaptcha: false,
   systemInfoDisplay: true,
   httpAddOriginHeader: true,
+  certList: [],
 })
 
 const form = reactive(defaultForm())
@@ -214,10 +265,18 @@ async function load() {
     const data = await fetchGlobal()
     Object.assign(form, defaultForm())
     for (const key of Object.keys(form)) {
+      if (key === 'certList') continue
       if (data[key] !== undefined && data[key] !== null) {
         form[key] = typeof form[key] === 'boolean' ? Boolean(data[key]) : String(data[key])
       }
     }
+    form.certList = Array.isArray(data.certList)
+      ? data.certList.map((pair) => ({
+          remark: pair.Remark || '',
+          cert: pair.Cert || '',
+          key: pair.Key || '',
+        }))
+      : []
   } catch (e) {
     toast.error(langreply(e.message || 'load failed'))
   } finally {
@@ -225,14 +284,34 @@ async function load() {
   }
 }
 
+function addCertPair() {
+  form.certList.push({ remark: '', cert: '', key: '' })
+}
+
+function removeCertPair(index) {
+  form.certList.splice(index, 1)
+}
+
 async function save() {
   if (saving.value) return
   saving.value = true
   try {
+    const certList = form.certList
+      .map((pair) => ({
+        Remark: (pair.remark || '').trim(),
+        Cert: (pair.cert || '').trim(),
+        Key: (pair.key || '').trim(),
+      }))
+      .filter((pair) => pair.Cert || pair.Key)
+    if (certList.some((pair) => !pair.Cert || !pair.Key)) {
+      toast.error(t('info-certmustpair'))
+      return
+    }
     const payload = {
       serverUrl: form.serverUrl,
       allowPorts: form.allowPorts,
       globalBlackIpList: form.globalBlackIpList,
+      certList: JSON.stringify(certList),
     }
     const booleans = [
       'showHttpProxyPort',

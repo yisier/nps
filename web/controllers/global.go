@@ -1,6 +1,8 @@
 package controllers
 
 import (
+	"encoding/json"
+	"errors"
 	"strings"
 
 	"ehang.io/nps/lib/file"
@@ -74,6 +76,7 @@ func (s *GlobalController) Get() {
 			"openCaptcha":             settings.OpenCaptcha,
 			"systemInfoDisplay":       settings.SystemInfoDisplay,
 			"httpAddOriginHeader":     settings.HttpAddOriginHeader,
+			"certList":                certListOrEmpty(settings.CertList),
 		},
 	}
 	s.ServeJSON()
@@ -110,12 +113,55 @@ func (s *GlobalController) Save() {
 	global.OpenCaptcha = globalBoolPtr(s.GetBoolNoErr("openCaptcha"))
 	global.SystemInfoDisplay = globalBoolPtr(s.GetBoolNoErr("systemInfoDisplay"))
 	global.HttpAddOriginHeader = globalBoolPtr(s.GetBoolNoErr("httpAddOriginHeader"))
+	// certList 是 JSON 数组字符串（由前端把表单里的证书对序列化后提交）。
+	// 老页面不传这个字段时保持原有列表不变；传了空数组表示清空。
+	if raw := s.GetString("certList"); raw != "" {
+		certList, err := parseCertList(raw)
+		if err != nil {
+			s.AjaxErr(err.Error())
+			return
+		}
+		global.CertList = certList
+	}
 
 	if err := file.GetDb().SaveGlobal(global); err != nil {
 		s.AjaxErr(err.Error())
 		return
 	}
 	s.AjaxOk("save success")
+}
+
+// certListOrEmpty 保证 JSON 里返回 [] 而不是 null，方便前端直接遍历。
+func certListOrEmpty(list []file.CertPair) []file.CertPair {
+	if list == nil {
+		return []file.CertPair{}
+	}
+	return list
+}
+
+// parseCertList 解析前端提交的证书对列表。
+// 规则：证书和私钥必须成对填写；两项都空的条目直接忽略。
+func parseCertList(raw string) ([]file.CertPair, error) {
+	var list []file.CertPair
+	if err := json.Unmarshal([]byte(raw), &list); err != nil {
+		return nil, errors.New("invalid certList")
+	}
+	out := make([]file.CertPair, 0, len(list))
+	for _, item := range list {
+		pair := file.CertPair{
+			Remark: strings.TrimSpace(item.Remark),
+			Cert:   strings.TrimSpace(item.Cert),
+			Key:    strings.TrimSpace(item.Key),
+		}
+		if pair.Cert == "" && pair.Key == "" {
+			continue
+		}
+		if pair.Cert == "" || pair.Key == "" {
+			return nil, errors.New("certificate and private key must be filled in together")
+		}
+		out = append(out, pair)
+	}
+	return out, nil
 }
 
 func globalBoolPtr(value bool) *bool {
