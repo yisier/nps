@@ -171,6 +171,7 @@ func (s *IndexController) Add() {
 			return
 		}
 		if err := server.AddTask(t); err != nil {
+			_ = file.GetDb().DelTask(t.Id)
 			s.AjaxErr(err.Error())
 			return
 		}
@@ -218,6 +219,7 @@ func (s *IndexController) Copy() {
 			return
 		}
 		if err := server.AddTask(newTask); err != nil {
+			_ = file.GetDb().DelTask(newTask.Id)
 			s.AjaxErr(err.Error())
 			return
 		}
@@ -264,25 +266,24 @@ func (s *IndexController) Edit() {
 				s.AjaxErr("client is required")
 				return
 			}
-			if client, err := file.GetDb().GetClient(clientId); err != nil {
+			client, err := file.GetDb().GetClient(clientId)
+			if err != nil {
 				s.AjaxErr("modified error,the client is not exist")
 				return
-			} else {
-				t.Client = client
 			}
-			t.Mode = mode
-			if s.GetIntNoErr("port") != t.Port {
-				t.Port = s.GetIntNoErr("port")
-
-				if t.Port <= 0 {
-					t.Port = tool.GenerateServerPort(t.Mode)
+			newPort := s.GetIntNoErr("port")
+			if newPort != t.Port || file.TunnelPortProtocol(mode) != file.TunnelPortProtocol(t.Mode) {
+				if newPort <= 0 {
+					newPort = tool.GenerateServerPort(mode)
 				}
-
-				if !tool.TestServerPort(t.Port, t.Mode) {
+				if !tool.TestServerPortForTask(newPort, mode, t.Id) {
 					s.AjaxErr("The port cannot be opened because it may has been occupied or is no longer allowed.")
 					return
 				}
 			}
+			t.Client = client
+			t.Mode = mode
+			t.Port = newPort
 			t.ServerIp = s.getEscapeString("server_ip")
 			t.Target = &file.Target{TargetStr: target}
 			t.Password = password

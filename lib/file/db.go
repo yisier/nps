@@ -92,7 +92,49 @@ func (s *DbUtils) GetIdByVerifyKey(vKey string, addr string) (id int, err error)
 	return 0, errors.New("not found")
 }
 
+// TunnelPortProtocol 返回隧道模式监听的传输层协议（"tcp" 或 "udp"）。
+// p2p / secret / httpHostServer 不占用独立服务端端口，返回空字符串。
+func TunnelPortProtocol(mode string) string {
+	switch mode {
+	case "p2p", "secret", "httpHostServer":
+		return ""
+	case "udp":
+		return "udp"
+	default:
+		return "tcp"
+	}
+}
+
+// IsTaskPortUsed 检查同协议的公网端口是否已被已有隧道占用（包含已停止的隧道）。
+// 当 excludeId 非 0 时，会跳过该 ID 对应的隧道本身（用于编辑或启动已有隧道时排除自己）。
+func (s *DbUtils) IsTaskPortUsed(port int, mode string, excludeId int) bool {
+	proto := TunnelPortProtocol(mode)
+	if port <= 0 || proto == "" {
+		return false
+	}
+	used := false
+	s.JsonDb.Tasks.Range(func(key, value interface{}) bool {
+		v, ok := value.(*Tunnel)
+		if !ok || v == nil {
+			return true
+		}
+		if excludeId != 0 && v.Id == excludeId {
+			return true
+		}
+		if v.Port == port && TunnelPortProtocol(v.Mode) == proto {
+			used = true
+			return false
+		}
+		return true
+	})
+	return used
+}
+
 func (s *DbUtils) NewTask(t *Tunnel) (err error) {
+	if t.Flow == nil {
+		t.Flow = new(Flow)
+	}
+	taskIdLock.Lock()
 	s.JsonDb.Tasks.Range(func(key, value interface{}) bool {
 		v := value.(*Tunnel)
 		if (v.Mode == "secret" || v.Mode == "p2p") && v.Password == t.Password && t.Password != "" {
@@ -102,12 +144,13 @@ func (s *DbUtils) NewTask(t *Tunnel) (err error) {
 		return true
 	})
 	if err != nil {
+		taskIdLock.Unlock()
 		return
 	}
-	if t.Flow == nil {
-		t.Flow = new(Flow)
+	if s.IsTaskPortUsed(t.Port, t.Mode, t.Id) {
+		taskIdLock.Unlock()
+		return errors.New("The port cannot be opened because it may has been occupied or is no longer allowed.")
 	}
-	taskIdLock.Lock()
 	if t.Id == 0 {
 		// Same rule as clients: persisted rows use the auto-increment id,
 		// temporary rows use their own decreasing id space.
