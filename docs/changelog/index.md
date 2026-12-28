@@ -1,4 +1,13 @@
 ﻿# 更新日志
+- 2026-12-28  v0.26.44
+  - 新增：
+    - 全局参数支持维护成对 HTTPS 证书，域名解析可直接选择 [#377](https://github.com/yisier/nps/issues/377)
+  - 修复：
+    - 已停止隧道的公网端口可被其他客户端重复占用
+    - 自动 HTTPS(301) 跳转保留原始路径与 query [#379](https://github.com/yisier/nps/issues/379)
+    - 登录验证码校验未中断及验证码刷新、登录错误提示问题
+    - 域名解析列表按 Scheme 显示对应的 HTTP/HTTPS 协议和端口
+
 - 2026-12-24  v0.26.43
   - 安全：
     - 禁用 `public_vkey` 默认值并拦截公共客户端认证，强制校验 `AllowLocalProxy`，修复未授权配置与本地代理拨号绕过 [#374](https://github.com/yisier/nps/pull/374)
