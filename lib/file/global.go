@@ -22,6 +22,8 @@ type GlobalSettings struct {
 	OpenCaptcha             bool
 	SystemInfoDisplay       bool
 	HttpAddOriginHeader     bool
+	// CertList 是全局维护的证书/私钥对列表，返回副本避免调用方修改内部状态。
+	CertList []CertPair
 }
 
 func boolPtrValue(v *bool) bool {
@@ -72,6 +74,7 @@ func (s *DbUtils) GetGlobalSettings() GlobalSettings {
 	settings.OpenCaptcha = boolPtrValue(global.OpenCaptcha)
 	settings.SystemInfoDisplay = boolPtrValue(global.SystemInfoDisplay)
 	settings.HttpAddOriginHeader = boolPtrValue(global.HttpAddOriginHeader)
+	settings.CertList = append([]CertPair(nil), global.CertList...)
 	return settings
 }
 

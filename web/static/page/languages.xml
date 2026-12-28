@@ -1481,4 +1481,40 @@ You can also configure the key file path.</en-US>
 		<zh-CN>按 SNI 透传（未上传证书）时，向后端补发 PROXY protocol 头，让后端拿到真实客户端 IP。后端需支持并信任该头。</zh-CN>
 		<en-US>When passing through by SNI without a certificate, send a PROXY protocol header to the backend so it can see the real client IP. The backend must support and trust this header.</en-US>
 	</lang>
+	<lang id="word-certlist">
+		<zh-CN>证书列表</zh-CN>
+		<en-US>Certificates</en-US>
+	</lang>
+	<lang id="word-certadd">
+		<zh-CN>添加证书</zh-CN>
+		<en-US>Add certificate</en-US>
+	</lang>
+	<lang id="info-certlisttips">
+		<zh-CN>把常用的证书和私钥成对保存在这里，配置 HTTPS 域名时可直接下拉选择，不用每个域名重复粘贴。证书和私钥均支持填写内容或文件路径。</zh-CN>
+		<en-US>Save commonly used certificate and private key pairs here. When configuring an HTTPS host you can pick one from the dropdown instead of pasting it every time. Both content and file paths are accepted.</en-US>
+	</lang>
+	<lang id="info-certremarkplaceholder">
+		<zh-CN>备注（如：通配符证书）</zh-CN>
+		<en-US>Remark (e.g. wildcard certificate)</en-US>
+	</lang>
+	<lang id="info-certpairorder">
+		<zh-CN>顺序：备注、证书（或证书路径）、私钥（或私钥路径）。</zh-CN>
+		<en-US>Order: remark, certificate (or path), private key (or path).</en-US>
+	</lang>
+	<lang id="info-certmustpair">
+		<zh-CN>证书和私钥必须成对填写</zh-CN>
+		<en-US>Certificate and private key must be filled in as a pair</en-US>
+	</lang>
+	<lang id="word-certfromglobal">
+		<zh-CN>选择已保存的证书</zh-CN>
+		<en-US>Choose a saved certificate</en-US>
+	</lang>
+	<lang id="info-certfromglobal">
+		<zh-CN>从全局参数里的证书列表选择，会自动填入下方证书和私钥，也可以继续手动修改。</zh-CN>
+		<en-US>Pick from the certificate list in global settings. It fills the certificate and key below automatically, and you can still edit them manually.</en-US>
+	</lang>
+	<lang id="info-certfromglobalplaceholder">
+		<zh-CN>手动填写或选择证书</zh-CN>
+		<en-US>Type manually or choose a certificate</en-US>
+	</lang>
 </content>
