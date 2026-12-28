@@ -102,6 +102,20 @@ func (s *httpServer) Close() error {
 	return nil
 }
 
+// buildAutoHttpsRedirectURL 生成「自动 HTTPS(301)」的跳转地址。
+// 必须保留原始 path 和 query，否则部署在子路径下的站点（如 /kep-platform/）会被跳到根路径导致 404/白屏。
+// 443 是 https 的默认端口，不需要显式写进 URL。
+func buildAutoHttpsRedirectURL(host, requestURI, httpsPort string) string {
+	target := "https://" + host
+	if httpsPort != "" && httpsPort != "443" {
+		target += ":" + httpsPort
+	}
+	if requestURI == "" {
+		requestURI = "/"
+	}
+	return target + requestURI
+}
+
 func (s *httpServer) handleTunneling(w http.ResponseWriter, r *http.Request) {
 
 	var host *file.Host
@@ -114,7 +128,7 @@ func (s *httpServer) handleTunneling(w http.ResponseWriter, r *http.Request) {
 
 	// 自动 http 301 https
 	if host.AutoHttps && r.TLS == nil {
-		http.Redirect(w, r, "https://"+host.Host+":"+beego.AppConfig.String("https_proxy_port"), http.StatusMovedPermanently)
+		http.Redirect(w, r, buildAutoHttpsRedirectURL(host.Host, r.URL.RequestURI(), beego.AppConfig.String("https_proxy_port")), http.StatusMovedPermanently)
 		return
 	}
 
