@@ -934,6 +934,14 @@
 			<zh-CN>停止成功</zh-CN>
 			<en-US>Stop success</en-US>
 		</lang>
+		<lang id="theverificationcodeiswrongpleasegetitagainandtryagain">
+			<zh-CN>验证码错误，请重新获取后再试</zh-CN>
+			<en-US>The verification code is wrong, please get it again and try again</en-US>
+		</lang>
+		<lang id="usernameorpasswordincorrect">
+			<zh-CN>用户名或密码错误</zh-CN>
+			<en-US>Username or password incorrect</en-US>
+		</lang>
 		<lang id="Thenumberoftunnelsexceedsthelimit">
 			<zh-CN>隧道数量超过限制</zh-CN>
 			<en-US>The number of tunnels exceeds the limit</en-US>

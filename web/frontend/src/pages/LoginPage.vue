@@ -133,10 +133,21 @@ const form = reactive({
 })
 const loading = ref(false)
 const captchaImage = ref(boot.captchaImageUrl || '')
+const captchaId = ref(boot.captchaId || '')
+const captchaFieldName = boot.captchaFieldName || 'captcha_id'
 
-function refreshCaptcha() {
-  // Reloading the login shell refreshes the server generated captcha id.
-  window.location.href = apiUrl('/login/index')
+async function refreshCaptcha() {
+  try {
+    const res = await post('/login/captcha')
+    if (res.status) {
+      captchaId.value = res.captchaId || ''
+      captchaImage.value = res.captchaImageUrl || ''
+      form.captcha = ''
+    }
+  } catch (e) {
+    // Keep the current captcha when refreshing fails; the next submit will
+    // surface the verification error from the server.
+  }
 }
 
 async function submit() {
@@ -149,14 +160,14 @@ async function submit() {
     }
     if (boot.openCaptcha) {
       payload.captcha = form.captcha
-      payload[window.__NPS_BOOTSTRAP__?.captchaFieldName || 'captcha_id'] = boot.captchaId || ''
+      payload[captchaFieldName] = captchaId.value
     }
     const res = await post('/login/verify', payload)
     if (res.status) {
       window.location.href = apiUrl('/index/index')
     } else {
       toast.error(langreply(res.msg) || 'login failed')
-      if (boot.openCaptcha) refreshCaptcha()
+      if (boot.openCaptcha) await refreshCaptcha()
     }
   } catch (e) {
     toast.error(e.message || 'login failed')

@@ -68,6 +68,30 @@ func (self *LoginController) Index() {
 	renderSPA(&self.Controller, extra)
 }
 
+// Captcha creates a new captcha id and image URL so the login page can refresh
+// the captcha in place without reloading the whole page.
+func (self *LoginController) Captcha() {
+	globalSettings := file.GetDb().GetGlobalSettings()
+	if !globalSettings.OpenCaptcha || cpt == nil {
+		self.Data["json"] = map[string]interface{}{"status": 0, "msg": "captcha is not enabled"}
+		self.ServeJSON()
+		return
+	}
+	id, err := cpt.CreateCaptcha()
+	if err != nil {
+		self.Data["json"] = map[string]interface{}{"status": 0, "msg": "create captcha failed"}
+		self.ServeJSON()
+		return
+	}
+	self.Data["json"] = map[string]interface{}{
+		"status":           1,
+		"captchaId":        id,
+		"captchaFieldName": cpt.FieldIDName,
+		"captchaImageUrl":  cpt.URLPrefix + id + ".png",
+	}
+	self.ServeJSON()
+}
+
 func (self *LoginController) Verify() {
 	username := self.GetString("username")
 	password := self.GetString("password")
@@ -76,6 +100,7 @@ func (self *LoginController) Verify() {
 		if !cpt.VerifyReq(self.Ctx.Request) {
 			self.Data["json"] = map[string]interface{}{"status": 0, "msg": "the verification code is wrong, please get it again and try again"}
 			self.ServeJSON()
+			return
 		}
 	}
 	if self.doLogin(username, password, true) {
