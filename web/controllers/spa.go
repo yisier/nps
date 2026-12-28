@@ -15,6 +15,15 @@ import (
 	"github.com/astaxie/beego"
 )
 
+// formatProxyPort returns the URL port suffix for a proxy port.
+// Empty ports and default ports (80/443) do not need a suffix.
+func formatProxyPort(port, defaultPort string) string {
+	if port == "" || port == defaultPort {
+		return ""
+	}
+	return ":" + port
+}
+
 // newSpaConfig builds the bootstrap object embedded into the Vue shell page.
 func newSpaConfig(c *beego.Controller, extra map[string]interface{}) template.JS {
 	settings := file.GetDb().GetGlobalSettings()
@@ -48,12 +57,11 @@ func newSpaConfig(c *beego.Controller, extra map[string]interface{}) template.JS
 		win = "npc.exe"
 	}
 
-	httpProxyPort := beego.AppConfig.String("http_proxy_port")
-	if httpProxyPort != "" && httpProxyPort != "80" && settings.ShowHttpProxyPort {
-		httpProxyPort = ":" + httpProxyPort
-	} else {
-		httpProxyPort = ""
+	httpProxyPort := ""
+	if settings.ShowHttpProxyPort {
+		httpProxyPort = formatProxyPort(beego.AppConfig.String("http_proxy_port"), "80")
 	}
+	httpsProxyPort := formatProxyPort(beego.AppConfig.String("https_proxy_port"), "443")
 
 	cfg := map[string]interface{}{
 		"webBaseUrl":              beego.AppConfig.String("web_base_url"),
@@ -69,6 +77,7 @@ func newSpaConfig(c *beego.Controller, extra map[string]interface{}) template.JS
 		"win":                     win,
 		"ip":                      ip,
 		"httpProxyPort":           httpProxyPort,
+		"httpsProxyPort":          httpsProxyPort,
 		"allowFlowLimit":          settings.AllowFlowLimit,
 		"allowRateLimit":          settings.AllowRateLimit,
 		"allowConnectionNumLimit": settings.AllowConnectionNumLimit,

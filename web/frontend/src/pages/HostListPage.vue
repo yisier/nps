@@ -52,11 +52,11 @@
 
           <template #cell-Host="{ row }">
             <a
-              :href="`http://${row.Host}${boot.httpProxyPort || ''}`"
+              :href="hostUrl(row)"
               target="_blank"
               rel="noopener noreferrer"
               class="font-medium text-blue-600 hover:underline"
-            >{{ row.Host }}{{ boot.httpProxyPort || '' }}</a>
+            >{{ hostText(row) }}</a>
           </template>
 
           <template #cell-Scheme="{ row }">
@@ -273,9 +273,21 @@ function boolText(value) {
   return value ? t('word-true') : t('word-false')
 }
 
+function isHttpsHost(row) {
+  return row.Scheme === 'https'
+}
+
+function hostPort(row) {
+  return (isHttpsHost(row) ? boot.httpsProxyPort : boot.httpProxyPort) || ''
+}
+
+function hostText(row) {
+  return `${row.Host || ''}${hostPort(row)}`
+}
+
 function hostUrl(row) {
-  const scheme = row.Scheme === 'http' ? 'http://' : 'https://'
-  return `${scheme}${row.Host}${row.Location || ''}`
+  const scheme = isHttpsHost(row) ? 'https://' : 'http://'
+  return `${scheme}${hostText(row)}${row.Location || ''}`
 }
 
 async function load() {

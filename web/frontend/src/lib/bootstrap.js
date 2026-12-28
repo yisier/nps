@@ -12,6 +12,7 @@ export const boot = window.__NPS_BOOTSTRAP__ || {
   win: './npc',
   ip: '',
   httpProxyPort: '',
+  httpsProxyPort: '',
   allowFlowLimit: true,
   allowRateLimit: true,
   allowConnectionNumLimit: true,
