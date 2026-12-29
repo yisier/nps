@@ -7,6 +7,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"github.com/astaxie/beego"
 	"github.com/astaxie/beego/logs"
 	"html/template"
 	"io"
@@ -102,17 +103,65 @@ func Getverifyval(vkey string) string {
 	return crypt.Md5(vkey)
 }
 
+// headerChangeVarRe 匹配 HeaderChange 头值中支持的变量名（带词边界，避免误伤 $hostname 这类文本）
+var headerChangeVarRe = regexp.MustCompile(`\$(scheme|host|remote_addr|port)\b`)
+
+// proxyPortForScheme 返回协议对应的代理端口：优先取 nps.conf 的配置，未配置时回退 443/80
+func proxyPortForScheme(scheme string) string {
+	if scheme == "https" {
+		if port := beego.AppConfig.String("https_proxy_port"); port != "" {
+			return port
+		}
+		return "443"
+	}
+	if port := beego.AppConfig.String("http_proxy_port"); port != "" {
+		return port
+	}
+	return "80"
+}
+
+// expandHeaderChangeValue 展开 HeaderChange 头值中的变量：
+//   $scheme      当前请求协议（http/https，取 r.URL.Scheme，TLS 终止的请求由入口 handler 设好）
+//   $host        客户端请求的原始 Host（HostChange 改写前的值）
+//   $remote_addr 客户端 IP（不含端口）
+//   $port        协议对应的代理端口（nps.conf 的 http_proxy_port / https_proxy_port，未配置时回退 80/443）
+// 头值中不包含变量时不处理，保持旧行为不变。
+func expandHeaderChangeValue(value string, r *http.Request, remoteAddr, host string) string {
+	if !strings.Contains(value, "$") {
+		return value
+	}
+	scheme := "http"
+	if r.URL != nil && r.URL.Scheme != "" {
+		scheme = r.URL.Scheme
+	}
+	return headerChangeVarRe.ReplaceAllStringFunc(value, func(name string) string {
+		switch name {
+		case "$scheme":
+			return scheme
+		case "$host":
+			return host
+		case "$remote_addr":
+			return remoteAddr
+		case "$port":
+			return proxyPortForScheme(scheme)
+		}
+		return name
+	})
+}
+
 // Change headers and host of request
 func ChangeHostAndHeader(r *http.Request, host string, header string, addr string, addOrigin bool) {
+	originHost := r.Host
 	if host != "" {
 		r.Host = host
 	}
+	remoteAddr := GetIpByAddr(addr)
 	if header != "" {
 		h := strings.Split(header, "\n")
 		for _, v := range h {
 			hd := strings.Split(v, ":")
 			if len(hd) == 2 {
-				r.Header.Set(hd[0], hd[1])
+				r.Header.Set(hd[0], expandHeaderChangeValue(hd[1], r, remoteAddr, originHost))
 			}
 		}
 	}

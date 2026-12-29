@@ -674,8 +674,8 @@
 		<en-US>Already have an account?</en-US>
 	</lang>
 	<lang id="info-header">
-		<zh-CN>冒号分割，多个头部请填写多行</zh-CN>
-		<en-US>Colon separated, multiple lines please fill in</en-US>
+		<zh-CN>冒号分割，多个头部请填写多行；头值支持变量：$scheme（http/https）、$host、$remote_addr、$port</zh-CN>
+		<en-US>Colon separated, multiple lines please fill in; header values support variables: $scheme (http/https), $host, $remote_addr, $port</en-US>
 	</lang>
 	<lang id="info-identificationkey">
 		<zh-CN>P2P连接和私密代理模式需要</zh-CN>
